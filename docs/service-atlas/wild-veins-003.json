@@ -1,0 +1,304 @@
+{
+  "schema": "fourfold.wild-veins-overlay/v1",
+  "date": "2026-11-29",
+  "parent": "wild-veins-002.json",
+  "coverage": {
+    "priorOfferings": 53,
+    "addedOfferings": 8,
+    "totalOfferings": 61,
+    "addedSourceRoutes": 8,
+    "totalWildRoutes": 23,
+    "fieldAtlasAreas": 45
+  },
+  "routes": [
+    {
+      "id": "W16",
+      "repo": "PUENTE",
+      "ref": "research/misunderstanding-001",
+      "path": "research/misunderstanding/unknown-grammar/grammar.js",
+      "blob": "87d8e06a8cb755c50c1118261e11f6fab8175b11",
+      "ahead": 3,
+      "behind": 0,
+      "behavior": "Finite fictional grammar inference across 32 models; entropy-ranked discriminating queries, fixed baseline, contradiction and held-out checks.",
+      "limit": "Synthetic model space only; no real language acquisition or diagnostic accuracy claim.",
+      "url": "https://github.com/the-static-collective/PUENTE/blob/research/misunderstanding-001/research/misunderstanding/unknown-grammar/grammar.js"
+    },
+    {
+      "id": "W17",
+      "repo": "GOATnote",
+      "ref": "experiment/cad-journal-001",
+      "path": "cad-journal.mjs",
+      "blob": "ee9f33eefd346d4554f624b92facbe6ece614e00",
+      "ahead": 40,
+      "behind": 0,
+      "behavior": "Validates declared CAD decision trace and held crossing receipt, projects into versioned notebook and human-selected merge.",
+      "limit": "Receipt validation does not independently verify geometry, fabrication authority or private reasoning.",
+      "url": "https://github.com/the-static-collective/GOATnote/blob/experiment/cad-journal-001/cad-journal.mjs"
+    },
+    {
+      "id": "W18",
+      "repo": "GOATnote",
+      "ref": "experiment/lemonpress-marginalia-export-004",
+      "path": "lemonpress-margin.mjs",
+      "blob": "33dc3611601e15d4435fa17ecea120b37e52fc7d",
+      "ahead": 47,
+      "behind": 0,
+      "behavior": "Selects a single anchored margin from exact note version, optional relation, and creates private unadmitted checksum-bound carrier.",
+      "limit": "No batch export, automatic publication, source authority or signing.",
+      "url": "https://github.com/the-static-collective/GOATnote/blob/experiment/lemonpress-marginalia-export-004/lemonpress-margin.mjs"
+    },
+    {
+      "id": "W19",
+      "repo": "GOATnote",
+      "ref": "experiment/receipt-recovery-gate-003",
+      "path": "recovery.mjs",
+      "blob": "9628e6dc2aaa0e843ff7bd25399591193dd4291d",
+      "ahead": 46,
+      "behind": 0,
+      "behavior": "Inspects note/version/edge/room/walk structure, seals manual recovery bundle, validates restore and approval gates.",
+      "limit": "Bounded 8 MiB manual transfer; checksum not signer authentication or durable offsite backup.",
+      "url": "https://github.com/the-static-collective/GOATnote/blob/experiment/receipt-recovery-gate-003/recovery.mjs"
+    },
+    {
+      "id": "W20",
+      "repo": "TABLElogic",
+      "ref": "genesis/004-feast-returns",
+      "path": "src/feast.mjs",
+      "blob": "4f50250ad5547ffbf5e1fce97d61b4f7242412c5",
+      "ahead": 41,
+      "behind": 0,
+      "behavior": "Cross-validates question and original public draft receipt with separately validated native encounter; produces held question/invitation/door/song return.",
+      "limit": "Manual draft-only; no authority, transmission or invitation dispatch.",
+      "url": "https://github.com/the-static-collective/TABLElogic/blob/genesis/004-feast-returns/src/feast.mjs"
+    },
+    {
+      "id": "W21",
+      "repo": "GRAFT",
+      "ref": "graft/unfutures-007-fairness-laboratory",
+      "path": "unfutures/007/fairness_lab.py",
+      "blob": "c4eb7192d1c06ac62397340b1a2b0c672fcdb028",
+      "ahead": 56,
+      "behind": 1,
+      "behavior": "Enumerates finite discrete allocations and compares explicit objectives with exact rational measurements; optional pinned Dogram check.",
+      "limit": "Fictional finite fixture, not fairness verdict, actual inventory or allocation authority.",
+      "url": "https://github.com/the-static-collective/GRAFT/blob/graft/unfutures-007-fairness-laboratory/unfutures/007/fairness_lab.py"
+    },
+    {
+      "id": "W22",
+      "repo": "GRAFT",
+      "ref": "feature/commons-approved-feed-001",
+      "path": "scripts/commons-review-queue.mjs",
+      "blob": "91878ba11c49a07efc62892f22dbdf2edf3ab889",
+      "ahead": 6,
+      "behind": 1,
+      "behavior": "Compares declared adapter commit metadata against approved public feed and queues new/stale descriptions for editorial review.",
+      "limit": "Known adapter map only; does not fetch source, approve, publish or merge.",
+      "url": "https://github.com/the-static-collective/GRAFT/blob/feature/commons-approved-feed-001/scripts/commons-review-queue.mjs"
+    },
+    {
+      "id": "W23",
+      "repo": "vidmage",
+      "ref": "experiment/band-iq-013-candidate-tray-cross-bits",
+      "path": "bridge/band_iq_cross_bits.py",
+      "blob": "2b03954d09d962865701da9abc46f30358e6683c",
+      "ahead": 203,
+      "behind": 0,
+      "behavior": "Validates owner-local asset bindings and bounded rectangular crops, composes weighted local pixels and materializes create-only derivative during explicit story sealing; companion doc describes candidate tray and film chain.",
+      "limit": "No semantic segmentation, cloud transfer, source mutation or automatic creative acceptance; no fresh render.",
+      "url": "https://github.com/the-static-collective/vidmage/blob/experiment/band-iq-013-candidate-tray-cross-bits/bridge/band_iq_cross_bits.py"
+    }
+  ],
+  "offerings": [
+    {
+      "id": "ED08",
+      "name": "Question-design and hypothesis discrimination workshop",
+      "atlas": [
+        "RE01",
+        "RE02",
+        "RE03"
+      ],
+      "veins": [
+        "W16",
+        "W04"
+      ],
+      "inputs": "Bounded diagnostic question and explicitly declared hypotheses; fictional exercise or authorized cases.",
+      "deliverables": "Discriminating question sequence, remaining alternatives, counterexample and holdout plan.",
+      "acceptance": "Known-case replay, out-of-model refusal, human domain review.",
+      "modes": [
+        "research",
+        "exchange",
+        "gift"
+      ],
+      "exclusions": "No medical, legal or real-world diagnostic certification; finite model space only.",
+      "state": "CANDIDATE",
+      "pricing": "owner-approved sample and scope before quote"
+    },
+    {
+      "id": "OP16",
+      "name": "Design decision journal and technical handoff",
+      "atlas": [
+        "OP04",
+        "OP07",
+        "IC12"
+      ],
+      "veins": [
+        "W17",
+        "W19"
+      ],
+      "inputs": "Authorized design decision records, native evidence and receiving notebook.",
+      "deliverables": "Versioned decision journal with source links, exceptions and reviewable handoff.",
+      "acceptance": "Match trace and receipt identifiers; preserve unresolved and no-action boundaries.",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "exclusions": "Not CAD engineering approval or fabrication certification.",
+      "state": "CANDIDATE",
+      "pricing": "owner-approved sample and scope before quote"
+    },
+    {
+      "id": "AR07",
+      "name": "Annotated edition and selected commentary preparation",
+      "atlas": [
+        "IC04",
+        "IC12",
+        "RE05"
+      ],
+      "veins": [
+        "W18"
+      ],
+      "inputs": "Rights-cleared source text and selected version-anchored commentary.",
+      "deliverables": "Private selected-margin packet with exact source reference and review status.",
+      "acceptance": "Anchor quote and version match; author approves selected disclosure.",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "exclusions": "No blanket permission to disclose notebook or publish an edition.",
+      "state": "CANDIDATE",
+      "pricing": "owner-approved sample and scope before quote"
+    },
+    {
+      "id": "OP17",
+      "name": "Portable notebook recovery assessment",
+      "atlas": [
+        "OP07",
+        "IC10",
+        "EX01"
+      ],
+      "veins": [
+        "W19"
+      ],
+      "inputs": "Authorized notebook export and disposable receiving environment.",
+      "deliverables": "Validated recovery file, inventory, exception list and restore rehearsal.",
+      "acceptance": "Checksum/structure verification, test restore and explicit approval.",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "exclusions": "No guarantee of offsite durability or authentication; no overwrite of live notebook.",
+      "state": "CANDIDATE",
+      "pricing": "owner-approved sample and scope before quote"
+    },
+    {
+      "id": "CO21",
+      "name": "Question-to-proposal facilitation",
+      "atlas": [
+        "CO01",
+        "CO02",
+        "OP02"
+      ],
+      "veins": [
+        "W20",
+        "W05"
+      ],
+      "inputs": "Consented workshop or fictional intake, explicit question and reviewer.",
+      "deliverables": "Held response draft, source trail, invitation or next-step proposal.",
+      "acceptance": "Question remains bound to evidence; participant approves next step.",
+      "modes": [
+        "gift",
+        "partnership",
+        "exchange"
+      ],
+      "exclusions": "No auto dispatch, consent inference or promise of assistance.",
+      "state": "CANDIDATE",
+      "pricing": "owner-approved sample and scope before quote"
+    },
+    {
+      "id": "CO22",
+      "name": "Resource allocation policy comparison",
+      "atlas": [
+        "CO03",
+        "CO04",
+        "CO06",
+        "RE02"
+      ],
+      "veins": [
+        "W21",
+        "W06"
+      ],
+      "inputs": "Fictional or approved deidentified scenario, chosen goals and constraints.",
+      "deliverables": "Side-by-side allocation options, tradeoffs, exact measures and assumption ledger.",
+      "acceptance": "Reproduce known fixture, stakeholder chooses objectives; infeasibilities visible.",
+      "modes": [
+        "research",
+        "partnership"
+      ],
+      "exclusions": "No decision over actual benefits or aid, no universal fairness claim; human professional review.",
+      "state": "CANDIDATE",
+      "pricing": "owner-approved sample and scope before quote"
+    },
+    {
+      "id": "OP18",
+      "name": "Public portfolio and documentation freshness review",
+      "atlas": [
+        "OP04",
+        "OP06",
+        "IC08"
+      ],
+      "veins": [
+        "W22",
+        "W02"
+      ],
+      "inputs": "Authorized source registry and current public descriptions.",
+      "deliverables": "New/stale claims review queue and source-bound draft updates.",
+      "acceptance": "Each changed claim reconciles to source and human publishing approval.",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "exclusions": "No automated publication or permission to copy private source; adapter coverage bounded.",
+      "state": "CANDIDATE",
+      "pricing": "owner-approved sample and scope before quote"
+    },
+    {
+      "id": "ST11",
+      "name": "Owner-directed visual storyboard and compositing review",
+      "atlas": [
+        "CR02",
+        "CR03",
+        "CR05"
+      ],
+      "veins": [
+        "W23",
+        "W12",
+        "W13"
+      ],
+      "inputs": "Rights-cleared prepared photos, approved music, storyboard and review brief.",
+      "deliverables": "Alternative story arrangements, bounded crop composites, source manifest and selected draft.",
+      "acceptance": "Reproduce derivative hashes and source identity; human approves arrangement and separately approves release.",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "exclusions": "No semantic segmentation or generated imagery claim, automatic release or unlimited revisions.",
+      "state": "CANDIDATE",
+      "pricing": "owner-approved sample and scope before quote"
+    }
+  ],
+  "nonclaims": [
+    "No native test execution, new buyer search, applications, deployments or donor mutations.",
+    "Branch refs are mutable; observed blob identities recorded, exact head commit pins not recovered.",
+    "Public repo source only, no personal records or client data. Candidate offerings are not proof of readiness."
+  ]
+}
