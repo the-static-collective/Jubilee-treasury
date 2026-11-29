@@ -1,0 +1,684 @@
+{
+  "schema": "fourfold.service-atlas-expansion/v1",
+  "observed": "2026-11-29",
+  "parent": "catalog.json",
+  "status": "candidate service projections, not market demand or commitments",
+  "coverage": {
+    "nativeAtlasIDs": 45,
+    "covered": 45,
+    "priorOfferings": 8,
+    "addedOfferings": 36,
+    "totalOfferings": 44
+  },
+  "offerings": [
+    {
+      "id": "AR01",
+      "name": "Archive digitization and accession",
+      "atlas": [
+        "IC03",
+        "IC12"
+      ],
+      "inputs": "Authorized originals/sample, rights and capture standard",
+      "deliverables": "Page/image manifest, source hashes, reviewable transcription and exceptions",
+      "acceptance": "Known sample reconciles to originals; unresolved readings visible",
+      "evidence": "V01/V04; no physical scanner or OCR QA proof",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "AR02",
+      "name": "Editable publication recovery",
+      "atlas": [
+        "IC04"
+      ],
+      "inputs": "Legacy publication and desired editable format",
+      "deliverables": "One reconstructed edition, editable files and fidelity report",
+      "acceptance": "Compare supplied reference and output; client approves editability",
+      "evidence": "V04/V05/V06; Publisher conversion sample pending",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "AR03",
+      "name": "Oral history and media preservation",
+      "atlas": [
+        "IC06"
+      ],
+      "inputs": "Rights-cleared audio/video or approved interview",
+      "deliverables": "Original custody, derivatives, metadata and transcript review",
+      "acceptance": "Playable copies, byte inventory and reviewer signoff",
+      "evidence": "V12/V20, Fileport leads; capture/transcription quality pending",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "AR04",
+      "name": "Searchable archive and catalog exchange",
+      "atlas": [
+        "IC05",
+        "IC09",
+        "IC12",
+        "RE04"
+      ],
+      "inputs": "Authorized export, schema and access policy",
+      "deliverables": "Searchable sample, crosswalk and provenance/exception ledger",
+      "acceptance": "Round trip and restricted-record refusal",
+      "evidence": "E-DATA, V01/V18; target MARC/EAD/IIIF adapters unverified",
+      "modes": [
+        "exchange",
+        "partnership"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "AR05",
+      "name": "Migration assessment and recovery plan",
+      "atlas": [
+        "IC08",
+        "IC10"
+      ],
+      "inputs": "Authorized inventory, target and risk constraints",
+      "deliverables": "Inventory, risk register, dependency map, rollback and phased quote",
+      "acceptance": "Scope reconciliation and owner review",
+      "evidence": "E-WEB, V02/V03; no production guarantee",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "AR06",
+      "name": "Confidential records organization assessment",
+      "atlas": [
+        "IC11"
+      ],
+      "inputs": "Synthetic dataset and approved threat model only",
+      "deliverables": "Privacy/retention boundary assessment, no real case intake",
+      "acceptance": "Professional review and refusal tests before real data",
+      "evidence": "Restricted source leads; HOLD real regulated data",
+      "modes": [
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ME01",
+      "name": "Portable community recording and broadcast",
+      "atlas": [
+        "CM01",
+        "CM05"
+      ],
+      "inputs": "Venue approval, rights, recording brief, equipment",
+      "deliverables": "Bounded capture kit, local recording and editorial handoff",
+      "acceptance": "Two-device trial; editor approves release",
+      "evidence": "Static Live #44, V11/V12; physical trial pending",
+      "modes": [
+        "gift",
+        "exchange"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ME02",
+      "name": "Live event production and gathering support",
+      "atlas": [
+        "CM02",
+        "CR04"
+      ],
+      "inputs": "Venue, performers, set list and permissions",
+      "deliverables": "Run sheet, rehearsal aid and agreed production support",
+      "acceptance": "Human rehearsal and event acceptance",
+      "evidence": "V11, Fellowship; venue consent and hardware trial",
+      "modes": [
+        "gift",
+        "exchange",
+        "cooperative"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ME03",
+      "name": "Independent station programming",
+      "atlas": [
+        "CM03"
+      ],
+      "inputs": "Rights-cleared catalog and host constraints",
+      "deliverables": "Pilot schedule, player and failover runbook",
+      "acceptance": "Timed playback trial and recovery check",
+      "evidence": "V12/V20; existing source routes, current uptime unverified",
+      "modes": [
+        "exchange",
+        "cooperative"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ME04",
+      "name": "Youth creative media workshop",
+      "atlas": [
+        "CM04"
+      ],
+      "inputs": "Staff-led brief, safeguarding and guardian permissions",
+      "deliverables": "Facilitated small workshop and approved take-home artifact",
+      "acceptance": "Staff review, consent and accessibility",
+      "evidence": "V16/V15; HOLD until safeguarding and staff agreement",
+      "modes": [
+        "gift",
+        "partnership"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ST01",
+      "name": "Music release preparation and catalog organization",
+      "atlas": [
+        "CR01"
+      ],
+      "inputs": "Rights-cleared tracks, credits and distribution choices",
+      "deliverables": "Metadata sheet, release package and listening preview",
+      "acceptance": "Approved track order, formats and rights ledger",
+      "evidence": "HUMKIN, E-AUDIO; no distribution promise",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ST02",
+      "name": "Music visualizer or visual interpretation",
+      "atlas": [
+        "CR02"
+      ],
+      "inputs": "Approved audio, artwork and intended format",
+      "deliverables": "One rendered short visual and revision receipt",
+      "acceptance": "Buyer approves sync, length, format and credits",
+      "evidence": "V15; actual quality and rights review",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ST03",
+      "name": "Artwork and visual identity kit",
+      "atlas": [
+        "CR03"
+      ],
+      "inputs": "Brand brief and approved references",
+      "deliverables": "Limited concept set, export sizes and usage notes",
+      "acceptance": "Owner selects concept and approves outputs",
+      "evidence": "Creative appliance leads; verify portfolio before claiming",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ST04",
+      "name": "Interactive story or learning prototype",
+      "atlas": [
+        "CR05"
+      ],
+      "inputs": "Learning goal, approved media and audience needs",
+      "deliverables": "Small interactive specimen and test guide",
+      "acceptance": "User testing and accessible navigation",
+      "evidence": "V16; no educational outcome claim",
+      "modes": [
+        "research",
+        "exchange"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "OP11",
+      "name": "Small-team CRM workflow design",
+      "atlas": [
+        "OP01",
+        "OP02"
+      ],
+      "inputs": "Existing workflows, synthetic representative records, owner roles",
+      "deliverables": "Intake, state map, role-aware prototype and handoff",
+      "acceptance": "One approved end-to-end scenario, role refusal",
+      "evidence": "Willow/Static Workbench leads; deployment scope unverified",
+      "modes": [
+        "exchange",
+        "cooperative"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "OP12",
+      "name": "Controlled file sharing and identity pilot",
+      "atlas": [
+        "OP03"
+      ],
+      "inputs": "Disposable accounts, rights, revocation and retention rules",
+      "deliverables": "Scoped file transfer pilot with invitation and revocation tests",
+      "acceptance": "Unauthorized access refused; owner can withdraw",
+      "evidence": "Fileport/StaticID source and reported use; security review pending",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "OP13",
+      "name": "Local AI assistant and retrieval onboarding",
+      "atlas": [
+        "OP04",
+        "OP05",
+        "IC09"
+      ],
+      "inputs": "Compatible hardware, authorized small corpus, model and permissions",
+      "deliverables": "Local setup, source-linked search/chat and backup instructions",
+      "acceptance": "Offline test and retrieval answer reviewed against sources",
+      "evidence": "Nebula core source and operator-reported external delivery; exact delivered version unverified",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "OP14",
+      "name": "Owner-maintainable web presence and order intake",
+      "atlas": [
+        "OP06",
+        "OP02"
+      ],
+      "inputs": "Approved content, domain and simple order flow",
+      "deliverables": "Small accessible site and intake handoff",
+      "acceptance": "Owner edits page and receives test request",
+      "evidence": "Pies/Willow candidate routes; actual customer and licensing checks",
+      "modes": [
+        "exchange",
+        "cooperative"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "OP15",
+      "name": "Vendor-exit and interoperability assessment",
+      "atlas": [
+        "OP07"
+      ],
+      "inputs": "Authorized sample export, schema and permissions",
+      "deliverables": "Export/import crosswalk, exception report, migration recommendation",
+      "acceptance": "Round trip and policy parity on sample",
+      "evidence": "V02/V10/V14; real adapter unverified",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ED01",
+      "name": "Source-linked research dossier",
+      "atlas": [
+        "RE01"
+      ],
+      "inputs": "Bounded question, approved sources and evidence standard",
+      "deliverables": "Cited dossier with conflicts and limitations",
+      "acceptance": "Independent reviewer can reproduce sources",
+      "evidence": "Atlas ALEX.2 routes; no universal expertise claim",
+      "modes": [
+        "exchange",
+        "gift",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ED02",
+      "name": "Reproducible data and model evaluation",
+      "atlas": [
+        "RE02"
+      ],
+      "inputs": "Authorized dataset, comparison and metrics",
+      "deliverables": "Versioned analysis, baseline, metrics and negative results",
+      "acceptance": "Independent replay with known cases",
+      "evidence": "V13/V21, W04; domain-specific validation needed",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ED03",
+      "name": "Technical literacy and repair session",
+      "atlas": [
+        "RE03"
+      ],
+      "inputs": "Host, audience and equipment needs",
+      "deliverables": "One supervised workshop and take-home guide",
+      "acceptance": "Participant completes bounded task",
+      "evidence": "FIELD KIT, Workbench leads; real session pending",
+      "modes": [
+        "gift",
+        "exchange"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ED04",
+      "name": "Scripture and language collection preparation",
+      "atlas": [
+        "RE05"
+      ],
+      "inputs": "Public-domain or authorized editions and transcription standard",
+      "deliverables": "Attributable passages, version comparison and search sample",
+      "acceptance": "Source references verified, alternative readings visible",
+      "evidence": "WITNESS/Upper Room leads; rights and language review",
+      "modes": [
+        "gift",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "CO11",
+      "name": "Community resource referral mapping",
+      "atlas": [
+        "CO01"
+      ],
+      "inputs": "Confirmed public needs and consented partner sources",
+      "deliverables": "Dated resource map and referral checklist",
+      "acceptance": "Owner verifies each resource and eligibility",
+      "evidence": "FOURFOLD; no sale to volunteer leads or promise of aid",
+      "modes": [
+        "gift",
+        "partnership"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "CO12",
+      "name": "Mutual aid coordination and act receipts",
+      "atlas": [
+        "CO02"
+      ],
+      "inputs": "Recipient and steward consent, agreed scope",
+      "deliverables": "Bounded coordination workflow, confirmation and privacy review",
+      "acceptance": "Recipient confirms act; no pledge treated as settlement",
+      "evidence": "V10/V17 and Jubilee; no live payment authority",
+      "modes": [
+        "gift",
+        "cooperative"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "CO13",
+      "name": "Community space planning workshop",
+      "atlas": [
+        "CO03"
+      ],
+      "inputs": "Property authority, stakeholder brief and budget envelope",
+      "deliverables": "Needs map, options and phased feasibility questions",
+      "acceptance": "Stakeholders review; no real estate or financial commitments",
+      "evidence": "Community hub concept; physical feasibility HOLD",
+      "modes": [
+        "partnership",
+        "cooperative"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "CO14",
+      "name": "Food distribution coordination",
+      "atlas": [
+        "CO04"
+      ],
+      "inputs": "Partner approval and food-safety/logistics rules",
+      "deliverables": "Inventory and route/hand-off plan for bounded event",
+      "acceptance": "Partner confirms deliveries and exceptions",
+      "evidence": "V10/V17; food safety and real logistics trial pending",
+      "modes": [
+        "gift",
+        "cooperative",
+        "exchange"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "CO15",
+      "name": "Cooperative operations workshop",
+      "atlas": [
+        "CO05"
+      ],
+      "inputs": "Member goals and jurisdiction; counsel for legal questions",
+      "deliverables": "Nonlegal workflow and governance options worksheet",
+      "acceptance": "Members review; legal formation separately reviewed",
+      "evidence": "TRUST concepts, V17; no legal advice or formation claim",
+      "modes": [
+        "cooperative",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "CO16",
+      "name": "Nonprofit stewardship reporting prototype",
+      "atlas": [
+        "CO06"
+      ],
+      "inputs": "Synthetic transactions, fund rules and reviewer",
+      "deliverables": "Restricted-fund reconciliation and exception report",
+      "acceptance": "Reviewer validates separation of pledge and settlement",
+      "evidence": "Jubilee primitives; professional controls review before real finance",
+      "modes": [
+        "partnership",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "CO17",
+      "name": "Distributed community infrastructure pilot",
+      "atlas": [
+        "CO07",
+        "EX02"
+      ],
+      "inputs": "Two consenting hosts, least privilege, withdrawal policy",
+      "deliverables": "Isolated service handoff, revocation and recovery rehearsal",
+      "acceptance": "Independent host and expiry tests",
+      "evidence": "V10/V14, GHoT; no production resilience proof",
+      "modes": [
+        "cooperative",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "CO18",
+      "name": "Accessibility and digital inclusion review",
+      "atlas": [
+        "CO08"
+      ],
+      "inputs": "Approved site or document sample, user needs",
+      "deliverables": "Automated findings plus manual test plan and prioritized fixes",
+      "acceptance": "Keyboard/reflow review and explicit unresolved checks",
+      "evidence": "E-WEB; no full WCAG certification",
+      "modes": [
+        "gift",
+        "exchange"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "EX11",
+      "name": "Offline portable library",
+      "atlas": [
+        "EX01"
+      ],
+      "inputs": "Rights-cleared corpus, storage and target device",
+      "deliverables": "Portable catalog and offline restore guide",
+      "acceptance": "Search and restore without internet on target device",
+      "evidence": "V01/V18, FIELD KIT; real offline field trial pending",
+      "modes": [
+        "research",
+        "gift",
+        "partnership"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "EX12",
+      "name": "Legacy Mac compatibility assessment",
+      "atlas": [
+        "EX03",
+        "OP05"
+      ],
+      "inputs": "Authorized regular Mach-O file and host inventory",
+      "deliverables": "Architecture/minimum OS/dependency report and HOLDs",
+      "acceptance": "Parser and resolver reproducible; unknowns visible",
+      "evidence": "W01 AfterLife; no execution or compatibility guarantee",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ST05",
+      "name": "Page-sequence to multimedia storyboard handoff",
+      "atlas": [
+        "IC04",
+        "CR02",
+        "CR05"
+      ],
+      "inputs": "Authorized whole-page assets and declared reading order",
+      "deliverables": "Hash-bound sequence deck and slot/source map",
+      "acceptance": "Order, repeat and tamper checks; candidate state preserved",
+      "evidence": "W02 Playdeck; no panel crop, render or publication proof",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ED05",
+      "name": "Bounded visual artifact integrity sampling",
+      "atlas": [
+        "RE02",
+        "IC12"
+      ],
+      "inputs": "Synthetic deterministic pixel work and declared claims",
+      "deliverables": "Structural validation and bounded verification receipt",
+      "acceptance": "Tamper fixture triggers full declared-region check; scope explicit",
+      "evidence": "W03 Dogram; not general image authenticity",
+      "modes": [
+        "research"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    },
+    {
+      "id": "ED06",
+      "name": "Source-grounded AI contract evaluation",
+      "atlas": [
+        "RE01",
+        "RE02",
+        "OP04"
+      ],
+      "inputs": "Authorized interface contract, test cases and provider",
+      "deliverables": "Controlled prompt-arm comparisons and hashed results",
+      "acceptance": "Equal call counts, known answers, independently checked report",
+      "evidence": "W04 Iron Lung; generic client adapter and external validation pending",
+      "modes": [
+        "research",
+        "exchange"
+      ],
+      "state": "CANDIDATE",
+      "pricing": "scope and price after authorized sample; no quote",
+      "exclusions": "No unapproved access, release, live mutation, certification or open-ended delivery; evidence limitations apply."
+    }
+  ],
+  "guard": "No automatic dispatch. Existing D01 and small-fish application priorities unchanged. Gift/partnership/research modes do not imply sale. Some offerings intentionally HOLD for field proof."
+}
