@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIELD DESK 001</title><style>body{font:16px system-ui;margin:0;background:#f5f3ec;color:#253a31}main{max-width:860px;margin:auto;padding:24px}h1{font-size:2rem;margin-bottom:4px}p{line-height:1.5}section{background:white;border:1px solid #d3d9d0;border-radius:12px;padding:18px;margin:16px 0}label{display:block;font-weight:600;margin:12px 0 4px}input,select,textarea,button{font:inherit;box-sizing:border-box;padding:10px;border-radius:6px;border:1px solid #9caea3}input,select,textarea{width:100%}button{background:#254b3c;color:white;cursor:pointer;margin:6px 8px 6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#59675e}#status{font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.metric{border-left:3px solid #648472;padding:8px}strong{display:block;font-size:1.25rem}</style><main><h1>FIELD DESK 001</h1><small>FOURFOLD · OPEN WORKS · experimental local journal</small><p>Seek → Share → Serve → Sell → Witness → Reconcile. Knowledge stays open; capital stays on HOLD. Only opaque references to separately held evidence. Never enter names, personal information, customer files, credentials or actual financial account details. No network calls or automatic persistence. All evidence is operator-entered, not verified.</p><section><h2>Service card</h2><p>Document Continuity Check · proposed $150 · maximum 100 ordinary files, 10 MB each, 50 MB total. Local inventory, optional comparison, handoff and repeatable method. Authority, rights, privacy and operational readiness must be reviewed outside this desk.</p><button id="demo">Load synthetic example</button><button id="clear">Clear journal</button></section><section><h2>Engagement journal</h2><form id="entry"><label for="cid">Opaque case ID</label><input id="cid" required pattern="[a-z][a-z0-9-]{0,63}" placeholder="case-001"><label for="typ">Transition</label><select id="typ"></select><div id="fields"></div><button type="submit">Record locally</button></form><p id="status" role="status"></p></section><section><h2>Evidence overview</h2><div class="grid" id="metrics"></div><pre id="cases"></pre><p><b>CAPITAL: HOLD</b> — not a lender dossier, bank ledger or legal authorization.</p></section><section><h2>Portable journal</h2><p>Copy or save this JSON privately if needed. Import replaces the in-memory journal only after successful replay. Do not publish it.</p><textarea id="journal" rows="10" aria-label="Portable event journal"></textarea><button id="restore">Validate and import</button><button id="export">Refresh JSON from journal</button></section></main><script>
+function fieldDesk(events){
+ const fail=m=>{throw Error(m)}, id=x=>{if(typeof x!=="string"||!/^[a-z][a-z0-9-]{0,63}$/.test(x))fail("Use an opaque lowercase ID");return x}, money=x=>{if(!Number.isSafeInteger(x)||x<0||x>100000000)fail("Invalid USD cents");return x};
+ const cases=new Map(), seen=new Set();
+ const schema={seek:["need"],share:["method"],admit:["authority","scope","readiness"],quote:["variant","amount"],accept:["agreement"],decline:[],deliver:["handoff","cost"],witness:["acceptance"],invoice:["invoice"],payment:["receipt","amount"],reconcile:["record"],hold:["reason"]};
+ if(!Array.isArray(events)||events.length>2000)fail("Invalid or oversized journal");
+ for(const e of events){
+  if(!e||typeof e!=="object"||!Object.hasOwn(schema,e.type))fail("Unknown event");
+  const keys=["id","case","type",...schema[e.type]];
+  if(Object.keys(e).length!==keys.length||keys.some(k=>!Object.hasOwn(e,k)))fail("Unexpected or missing fields");
+  id(e.id);id(e.case);if(seen.has(e.id))fail("Duplicate event");seen.add(e.id);
+  if(e.type==="seek"){if(cases.has(e.case))fail("Case exists");id(e.need);cases.set(e.case,{id:e.case,stage:"SEEK",price:0,cost:0,paid:0,variant:null,accepted:false,delivered:false,witnessed:false,invoiced:false,reconciled:false,quoted:false,refs:[e.need],receipts:[]});continue;}
+  const c=cases.get(e.case);if(!c)fail("SEEK first");if(["HOLD","DECLINED","RECONCILED"].includes(c.stage))fail("Closed or held; manual review required");
+  const stage=(s)=>{if(c.stage!==s)fail("Expected "+s)};
+  switch(e.type){
+   case "share":stage("SEEK");if(e.method!=="open-works-001")fail("Only supported service");c.stage="SHARE";break;
+   case "admit":stage("SHARE");for(const k of ["authority","scope","readiness"])c.refs.push(id(e[k]));c.stage="SERVE";break;
+   case "quote":stage("SERVE");if(!["control","open"].includes(e.variant)||money(e.amount)===0)fail("Invalid commercial quote");c.price=e.amount;c.variant=e.variant;c.quoted=true;c.stage="QUOTED";break;
+   case "accept":stage("QUOTED");c.refs.push(id(e.agreement));c.accepted=true;c.stage="SELL";break;
+   case "decline":stage("QUOTED");c.stage="DECLINED";break;
+   case "deliver":stage("SELL");c.refs.push(id(e.handoff));c.cost=money(e.cost);c.delivered=true;c.stage="DELIVERED";break;
+   case "witness":stage("DELIVERED");c.refs.push(id(e.acceptance));c.witnessed=true;c.stage="WITNESS";break;
+   case "invoice":stage("WITNESS");c.refs.push(id(e.invoice));c.invoiced=true;c.stage="INVOICED";break;
+   case "payment":if(!["SELL","DELIVERED","WITNESS","INVOICED"].includes(c.stage))fail("No accepted agreement");if(money(e.amount)===0||c.paid+e.amount>c.price)fail("Payment outside agreed total");id(e.receipt);if([...cases.values()].some(x=>x.receipts.includes(e.receipt)))fail("Receipt already recorded");c.receipts.push(e.receipt);c.paid+=e.amount;break;
+   case "reconcile":stage("INVOICED");if(c.paid!==c.price)fail("Unpaid balance");c.refs.push(id(e.record));c.reconciled=true;c.stage="RECONCILED";break;
+   case "hold":c.refs.push(id(e.reason));c.stage="HOLD";break;
+  }
+ }
+ const rows=[...cases.values()];
+ const totals={cases:rows.length,quotes:0,acceptedCommitments:0,deliveredAwaitingAcceptance:0,customerAcceptedValue:0,recordedCash:0,advanceOrUnacceptedCash:0,unpaidInvoiced:0,unbilledAccepted:0,directCosts:0,reconciledCount:0,reconciledContribution:0,heldCount:0};
+ for(const c of rows){totals.quotes+=Number(c.quoted);if(c.accepted)totals.acceptedCommitments+=c.price;if(c.delivered&&!c.witnessed)totals.deliveredAwaitingAcceptance+=c.price;if(c.witnessed)totals.customerAcceptedValue+=c.price;totals.recordedCash+=c.paid;if(!c.witnessed)totals.advanceOrUnacceptedCash+=c.paid;if(c.invoiced)totals.unpaidInvoiced+=c.price-c.paid;else if(c.witnessed)totals.unbilledAccepted+=c.price-c.paid;totals.directCosts+=c.cost;if(c.reconciled){totals.reconciledCount++;totals.reconciledContribution+=c.price-c.cost;}if(c.stage==="HOLD")totals.heldCount++;}
+ return {cases:rows,totals,capital:"HOLD — recorded claims only; independent reconciliation and financing review required"};
+}
+function deskFixture(){
+ const e=[];const add=(c,type,x={})=>e.push({id:"event-"+(e.length+1),case:c,type,...x});
+ for(const c of ["demo-a","demo-b","demo-c"]){add(c,"seek",{need:"need-"+c});add(c,"share",{method:"open-works-001"});add(c,"admit",{authority:"authority-"+c,scope:"scope-"+c,readiness:"ready-"+c});add(c,"quote",{variant:c==="demo-a"?"open":"control",amount:15000});}
+ add("demo-a","accept",{agreement:"agreement-a"});add("demo-a","payment",{receipt:"advance-a",amount:5000});add("demo-a","deliver",{handoff:"handoff-a",cost:10000});add("demo-a","witness",{acceptance:"acceptance-a"});add("demo-a","invoice",{invoice:"invoice-a"});add("demo-a","payment",{receipt:"balance-a",amount:10000});add("demo-a","reconcile",{record:"reconciliation-a"});
+ add("demo-b","accept",{agreement:"agreement-b"});add("demo-b","payment",{receipt:"advance-b",amount:3000});add("demo-b","hold",{reason:"scope-review"});add("demo-c","decline");return e;
+}
+function deskTest(){
+ const f=deskFixture(),r=fieldDesk(f),checks=[];
+ const ok=(n,v)=>{if(!v)throw Error(n);checks.push(n)};
+ const reject=(n,e)=>{let threw=false;try{fieldDesk(e)}catch{threw=true}ok(n,threw)};
+ const a=(type,x={})=>({id:"bad-event",case:"demo-a",type,...x});
+ ok("three cases, one reconciled, one hold",r.totals.cases===3&&r.totals.reconciledCount===1&&r.totals.heldCount===1);
+ ok("commitments $300, accepted delivery $150",r.totals.acceptedCommitments===30000&&r.totals.customerAcceptedValue===15000);
+ ok("cash $180 including $30 unresolved advance",r.totals.recordedCash===18000&&r.totals.advanceOrUnacceptedCash===3000);
+ ok("contribution $50 after $100 direct costs",r.totals.reconciledContribution===5000&&r.totals.directCosts===10000);
+ ok("no automatic capital",r.capital.startsWith("HOLD"));
+ ok("deterministic replay",JSON.stringify(r)===JSON.stringify(fieldDesk(f)));
+ reject("duplicate event",[...f,f[0]]);
+ reject("quote before admission",[f[0],a("quote",{variant:"open",amount:15000})]);
+ reject("payment before agreement",[...f.slice(0,4),a("payment",{receipt:"payment-x",amount:1})]);
+ reject("witness before delivery",[...f.slice(0,4),a("witness",{acceptance:"accept-x"})]);
+ reject("private unexpected fields",[{...f[0],clientName:"private"}]);
+ reject("unknown service",[f[0],a("share",{method:"nutrition"})]);
+ reject("held case frozen",[...f,{id:"bad-event",case:"demo-b",type:"deliver",handoff:"x",cost:0}]);
+ reject("closed case frozen",[...f,a("payment",{receipt:"x",amount:1})]);
+ const beforeReconcile=f.filter(e=>e.type!=="reconcile"&&e.receipt!=="balance-a");
+ reject("reconcile partial payment",[...beforeReconcile,a("reconcile",{record:"x"})]);
+ reject("overpayment",[...beforeReconcile,a("payment",{receipt:"x",amount:10001})]);
+ reject("duplicate receipt across cases",[...f.filter(e=>e.type!=="hold"||e.case!=="demo-b"),{id:"bad-event",case:"demo-b",type:"payment",receipt:"advance-a",amount:1}]);
+ reject("unrecognized transition",[f[0],a("capitalize")]);
+ ok("unbilled acceptance distinct",fieldDesk(f.slice(0,16)).totals.unbilledAccepted===10000);
+ ok("unpaid invoice distinct",fieldDesk(f.slice(0,17)).totals.unpaidInvoiced===10000);
+ return {checks,totals:r.totals};
+}
+const fields={seek:["need"],share:["method"],admit:["authority","scope","readiness"],quote:["variant","amount"],accept:["agreement"],decline:[],deliver:["handoff","cost"],witness:["acceptance"],invoice:["invoice"],payment:["receipt","amount"],reconcile:["record"],hold:["reason"]};let journal=[],counter=0;const $=id=>document.getElementById(id);const say=s=>$("status").textContent=s;for(const t of Object.keys(fields)){$("typ").add(new Option(t,t))}function inputs(){const wrap=$("fields");wrap.replaceChildren();for(const k of fields[$("typ").value]){const l=document.createElement("label");l.textContent=k+(["amount","cost"].includes(k)?" (USD cents)":"");l.htmlFor="f-"+k;let inp;if(k==="variant"){inp=document.createElement("select");for(const v of ["open","control"])inp.add(new Option(v,v));}else{inp=document.createElement("input");inp.required=true;if(["amount","cost"].includes(k)){inp.type="number";inp.min="0";inp.max="100000000";inp.step="1";if($("typ").value==="quote")inp.value="15000";}else{inp.pattern="[a-z][a-z0-9-]{0,63}";if(k==="method")inp.value="open-works-001";}}inp.id="f-"+k;wrap.append(l,inp)}}function draw(){const r=fieldDesk(journal);const m=$("metrics");m.replaceChildren();for(const [label,k,currency] of [["Cases","cases",false],["Accepted commitments","acceptedCommitments",true],["Customer accepted","customerAcceptedValue",true],["Recorded cash","recordedCash",true],["Unaccepted cash","advanceOrUnacceptedCash",true],["Unpaid invoices","unpaidInvoiced",true],["Reconciled contribution","reconciledContribution",true],["Reconciled cases","reconciledCount",false]]){const d=document.createElement("div");d.className="metric";const v=document.createElement("strong");v.textContent=currency?"$"+(r.totals[k]/100).toFixed(2):r.totals[k];d.append(v,document.createTextNode(label));m.append(d)}$("cases").textContent=r.cases.map(c=>c.id+" · "+c.stage+" · paid $"+(c.paid/100).toFixed(2)).join("\n")||"No cases yet";$("journal").value=JSON.stringify(journal,null,2)}function replace(e){fieldDesk(e);journal=e;draw()}$("typ").onchange=inputs;$("entry").onsubmit=e=>{e.preventDefault();try{let n;do{n="local-"+(++counter)}while(journal.some(x=>x.id===n));const t=$("typ").value;const event={id:n,case:$("cid").value,type:t};for(const k of fields[t])event[k]=["amount","cost"].includes(k)?Number($("f-"+k).value):$("f-"+k).value;replace([...journal,event]);say("Recorded locally; evidence still requires review.")}catch(err){say("HOLD: "+err.message)}};$("demo").onclick=()=>{if(journal.length&&!confirm("Replace current journal with synthetic example?"))return;replace(deskFixture());say("Synthetic example loaded; not actual transactions.")};$("clear").onclick=()=>{if(journal.length&&!confirm("Clear the current in-memory journal?"))return;replace([]);say("Journal cleared.")};$("restore").onclick=()=>{try{replace(JSON.parse($("journal").value));say("Replay passed; evidence remains unverified.")}catch(e){say("Import refused: "+e.message)}};$("export").onclick=()=>{draw();say("JSON refreshed.")};inputs();draw();
+</script></html>
