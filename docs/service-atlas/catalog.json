@@ -1,0 +1,227 @@
+{
+  "schema": "fourfold.service-atlas/v1",
+  "date": "2026-11-29",
+  "status": "candidate offerings; scope and commercial terms require owner agreement",
+  "families": [
+    {
+      "id": "DR",
+      "name": "Data Refinery",
+      "atlas": [
+        "IC02",
+        "IC05",
+        "IC08",
+        "IC09",
+        "IC12",
+        "RE02",
+        "OP07",
+        "IC07"
+      ],
+      "evidence": [
+        "E-DATA"
+      ],
+      "services": [
+        {
+          "id": "DR01",
+          "name": "Source extraction and structured export",
+          "seeds": [
+            "D11"
+          ],
+          "inputs": "Authorized sample PDFs, spreadsheets and data dictionary; target schema.",
+          "deliverables": "Source-linked CSV/XLSX export, field mapping, unresolved rows and count reconciliation.",
+          "acceptance": "Agreed sample coverage; schema validation; each accepted row traceable; missing fields explicitly flagged.",
+          "exclusions": "Bulk OCR, unlimited manual cleanup, live CRM writes, private or inaccessible sources.",
+          "pilot": "$200 candidate listing budget; first representative batch only after scope agreement."
+        },
+        {
+          "id": "DR02",
+          "name": "Deduplication and record reconciliation",
+          "seeds": [
+            "D12"
+          ],
+          "inputs": "Representative records and vendor identity rules; approved matching policy.",
+          "deliverables": "Stable vendor-associated IDs, normalized records, merge log, conflict and missing-field queue.",
+          "acceptance": "Exact duplicates reproducible; ambiguous matches never silently merged; original-to-result mapping retained.",
+          "exclusions": "Unapproved destructive merges, inferred ownership, full corpus at pilot rate.",
+          "pilot": "$100 candidate pilot; agree sample size before acceptance."
+        },
+        {
+          "id": "DR03",
+          "name": "Scheduled multi-source data collection",
+          "seeds": [
+            "D05"
+          ],
+          "inputs": "Four actual source URLs, usage rights, date coverage, frequency, API/rate constraints.",
+          "deliverables": "Historical import, source-specific collectors, normalized Postgres schema, idempotent runs, freshness/error dashboard and operator runbook.",
+          "acceptance": "Agreed historical coverage, reconciliation of gaps, retry and duplicate tests, monitoring and recoverable run instructions.",
+          "exclusions": "Bypassing access controls, unbounded historical coverage, undocumented source fees, statistical modeling.",
+          "pilot": "$1,500 candidate total; scope after source review, funded discovery then milestones."
+        },
+        {
+          "id": "DR04",
+          "name": "Repeatable geographic data updates",
+          "seeds": [
+            "D07"
+          ],
+          "inputs": "Authorized GeoPackage, target schema, existing FME workflows, CRS and update/delete semantics.",
+          "deliverables": "Staged GIS import/update, geometry and attribute validation, reconciliation report, repeatable runbook.",
+          "acceptance": "Known-point/CRS checks, source-target counts, constraints, rollback test.",
+          "exclusions": "Survey certification, replacing existing GIS without approval, unverified native QGIS equivalence.",
+          "pilot": "$500 historical listing; one hire reported, retain as service pattern."
+        }
+      ]
+    },
+    {
+      "id": "WR",
+      "name": "Website Restoration House",
+      "atlas": [
+        "IC01",
+        "IC08",
+        "IC10",
+        "CO08",
+        "OP06"
+      ],
+      "evidence": [
+        "E-WEB"
+      ],
+      "services": [
+        {
+          "id": "WR01",
+          "name": "WordPress reconstitution and launch readiness",
+          "seeds": [
+            "D09"
+          ],
+          "inputs": "Authorized site files, DB export, media, plugin/theme licenses, staging access and target host.",
+          "deliverables": "Restored staging site, route and content checks, defect list, handoff and rollback instructions.",
+          "acceptance": "Agreed page set, forms/navigation, responsive smoke tests and restore report; unresolved blockers documented.",
+          "exclusions": "Missing database reconstruction at fixed fee, paid licenses, production cutover without approval.",
+          "pilot": "$350 candidate budget; verify completeness before quote."
+        },
+        {
+          "id": "WR02",
+          "name": "Website conversion to maintainable WordPress",
+          "seeds": [
+            "D06"
+          ],
+          "inputs": "Existing website URL, authorized assets, page inventory, functionality and editorial needs.",
+          "deliverables": "Agreed templates, migrated pages, editable content, redirect map, responsive checks, staff handoff.",
+          "acceptance": "Approved visual comparison and content parity for agreed page set; editing and navigation tested.",
+          "exclusions": "Unlimited page migration, unsupported third-party functionality, full accessibility certification.",
+          "pilot": "$1,500 candidate budget; scope templates and pages first."
+        },
+        {
+          "id": "WR03",
+          "name": "WordPress repair and final polish",
+          "seeds": [
+            "D10"
+          ],
+          "inputs": "Prioritized defect list, authorized staging and backup, launch acceptance criteria.",
+          "deliverables": "Scoped fixes, before/after evidence, regression check and unresolved issues list.",
+          "acceptance": "Agreed defects reproduced, resolved and retested; rollback available.",
+          "exclusions": "Open-ended redevelopment, unapproved updates, live changes without approval.",
+          "pilot": "$300 candidate budget; fixed defect list required."
+        }
+      ]
+    },
+    {
+      "id": "AP",
+      "name": "Audio Production House",
+      "atlas": [
+        "CR01",
+        "CR02",
+        "CM03"
+      ],
+      "evidence": [
+        "E-AUDIO"
+      ],
+      "services": [
+        {
+          "id": "AP01",
+          "name": "Radio and short-form audio production",
+          "seeds": [
+            "D08"
+          ],
+          "inputs": "Confirmed brief, duration, format, licensed assets, brand requirements, AI-use permission.",
+          "deliverables": "Agreed original audio or edit, clean master, requested alternate format, credits/rights notes.",
+          "acceptance": "Approved brief and duration, technical format, intelligibility and buyer-reviewed mix.",
+          "exclusions": "Uncleared third-party music/voice, undisclosed AI use, unlimited revisions, guaranteed broadcast acceptance.",
+          "pilot": "$400 historical candidate budget; full listing unavailable."
+        }
+      ]
+    }
+  ],
+  "seedOverlay": [
+    {
+      "id": "D05",
+      "status": "indexed snapshot; live availability unknown",
+      "budget": 1500,
+      "action": "apply after verifying listing and source-access scope"
+    },
+    {
+      "id": "D06",
+      "status": "indexed snapshot; live availability unknown",
+      "budget": 1500,
+      "action": "apply after verifying listing and site inventory"
+    },
+    {
+      "id": "D07",
+      "status": "indexed snapshot; one hire reported",
+      "budget": 500,
+      "action": "hold; use service pattern"
+    },
+    {
+      "id": "D08",
+      "status": "detail unavailable",
+      "budget": 400,
+      "action": "hold; recover brief"
+    },
+    {
+      "id": "D09",
+      "status": "indexed snapshot; live availability unknown",
+      "budget": 350,
+      "action": "priority application; US eligibility and supplied files"
+    },
+    {
+      "id": "D10",
+      "status": "indexed snapshot; live availability unknown",
+      "budget": 300,
+      "action": "apply only for fixed defect list"
+    },
+    {
+      "id": "D11",
+      "status": "indexed snapshot; live availability unknown",
+      "budget": 200,
+      "action": "scope first batch; compare D12 buyer identity"
+    },
+    {
+      "id": "D12",
+      "status": "indexed snapshot; live availability unknown",
+      "budget": 100,
+      "action": "scope pilot; possible shared buyer with D11, unconfirmed"
+    }
+  ],
+  "dispatchOrder": [
+    "D09",
+    "D05",
+    "D12",
+    "D11",
+    "D06",
+    "D10"
+  ],
+  "hold": [
+    "D08",
+    "D07"
+  ],
+  "crossSell": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D13"
+  ],
+  "nonclaims": [
+    "advertised budgets are not revenue, quotes or committed funds",
+    "no applications submitted",
+    "no automatic outreach or client data",
+    "no donor merge or new production certification"
+  ]
+}
