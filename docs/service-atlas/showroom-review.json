@@ -1,0 +1,435 @@
+{
+  "schema": "fourfold.showroom-review/v1",
+  "date": "2026-11-29",
+  "policy": "PROXIMITY-001.md",
+  "status": "provisional planning classifications, no timing or client-readiness claims",
+  "records": [
+    {
+      "id": "DR01",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Extract a representative text-layer batch; reconcile rows and source references.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "DR02",
+      "proximity": "D1",
+      "evidence": "tested-specimen",
+      "next": "Review a fictional merge log against approved identity rules; then pilot.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "DR03",
+      "proximity": "DX",
+      "evidence": "tested-specimen",
+      "next": "Obtain source URLs, access terms and historical coverage before quoting.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "DR04",
+      "proximity": "DX",
+      "evidence": "source-inspected",
+      "next": "Obtain sample GeoPackage, CRS and native update parity.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "WR01",
+      "proximity": "D1",
+      "evidence": "tested-specimen",
+      "next": "Inspect complete archive and license inventory; restore one disposable site.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "WR02",
+      "proximity": "D1",
+      "evidence": "tested-specimen",
+      "next": "Inventory target pages and functionality; agree finite migration.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "WR03",
+      "proximity": "D1",
+      "evidence": "tested-specimen",
+      "next": "Reproduce a finite defect list in staging with rollback.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "AP01",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Obtain brief and authorized audio; audition an existing sample.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "AR01",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Run capture and transcription QA on one authorized page.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "AR02",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Recover one editable publication sample and compare fidelity.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "AR03",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Test rights-cleared recording and review transcription.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "AR04",
+      "proximity": "DX",
+      "evidence": "tested-specimen",
+      "next": "Confirm target catalog schema, access controls and round-trip.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "AR05",
+      "proximity": "D1",
+      "evidence": "tested-specimen",
+      "next": "Inventory an authorized sample and produce recovery options.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "AR06",
+      "proximity": "DX",
+      "evidence": "concept",
+      "next": "Professional privacy review; fictional data only.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ME01",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Rehearse a local recording and two-device handoff.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ME02",
+      "proximity": "DX",
+      "evidence": "operator-reported",
+      "next": "Confirm venue, performers, equipment and consent.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ME03",
+      "proximity": "D1",
+      "evidence": "operator-reported",
+      "next": "Review rights-cleared schedule and timed playback pilot.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ME04",
+      "proximity": "DX",
+      "evidence": "concept",
+      "next": "Confirm safeguarding, staff and guardian consent.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST01",
+      "proximity": "D1",
+      "evidence": "operator-reported",
+      "next": "Prepare a rights-cleared release sample for human review.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST02",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Render a bounded authorized audio-visual sample.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST03",
+      "proximity": "D1",
+      "evidence": "concept",
+      "next": "Agree brief; select and verify authorized portfolio sample.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST04",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Build one accessible story specimen against a learning goal.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "OP11",
+      "proximity": "D2",
+      "evidence": "operator-reported",
+      "next": "Map one synthetic intake and role-aware handoff.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "OP12",
+      "proximity": "DX",
+      "evidence": "operator-reported",
+      "next": "Run revocation and access tests on disposable accounts.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "OP13",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Confirm hardware; retrieve from one authorized corpus on local model.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "OP14",
+      "proximity": "D1",
+      "evidence": "operator-reported",
+      "next": "Agree small site scope and rehearse owner editing/intake.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "OP15",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Review one authorized export and target schema; return crosswalk.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ED01",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Agree one bounded question and source coverage.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ED02",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Reproduce a known baseline on authorized data.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ED03",
+      "proximity": "DX",
+      "evidence": "concept",
+      "next": "Confirm host, audience and device availability.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ED04",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Select authorized passage, edition and attribution standard.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO11",
+      "proximity": "D1",
+      "evidence": "concept",
+      "next": "Confirm current resource details and referral consent.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO12",
+      "proximity": "DX",
+      "evidence": "source-inspected",
+      "next": "Agree recipient and steward consent; no financial authority.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO13",
+      "proximity": "DX",
+      "evidence": "concept",
+      "next": "Confirm property authority, stakeholders and workshop scope.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO14",
+      "proximity": "DX",
+      "evidence": "concept",
+      "next": "Obtain partner, food safety and logistics approval.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO15",
+      "proximity": "D1",
+      "evidence": "concept",
+      "next": "Agree nonlegal educational workshop and counsel boundary.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO16",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Compare synthetic fund rules and reviewer controls.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO17",
+      "proximity": "DX",
+      "evidence": "source-inspected",
+      "next": "Obtain independently authorized physical hosts and withdrawal policy.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO18",
+      "proximity": "D1",
+      "evidence": "tested-specimen",
+      "next": "Inspect an approved sample; keyboard/reflow and manual review plan.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "EX11",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Test offline search and restore on a target device.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "EX12",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Inspect an authorized executable and host inventory; report unknowns.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST05",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Bind approved whole-page assets and verify slot mapping.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ED05",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Reproduce bounded deterministic tamper fixture; no authenticity claim.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ED06",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Choose authorized contract and test cases; replay known answers.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO19",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Rehearse local workshop cards with fictional inputs.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO20",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Compare fictional power constraints; no hardware control.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ED07",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Run simulated beacon exercise; physical work separate.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST06",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Render rights-cleared 30-second local sample before full quote.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST07",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Review one authorized video and compare one bounded edit.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST08",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Render a short approved puppet and timing sample.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST09",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Render one approved illustrated scene with lineage.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST10",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Verify target renderer and compare short candidate passage.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "AP02",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Select two authorized compatible stems and audition private mix.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ED08",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Use fictional hypothesis exercise with known-case replay.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "OP16",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Project one authorized declared decision trace into notebook.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "AR07",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Verify exact selected annotation and author disclosure.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "OP17",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Rehearse bounded recovery with disposable notebook.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO21",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Rehearse one held response draft with fictional intake.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "CO22",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Compare fictional allocation objectives; report tradeoffs.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "OP18",
+      "proximity": "D1",
+      "evidence": "source-inspected",
+      "next": "Compare authorized public registry and source descriptions.",
+      "publication": "HOLD"
+    },
+    {
+      "id": "ST11",
+      "proximity": "D2",
+      "evidence": "source-inspected",
+      "next": "Reproduce approved crop derivative and review selected storyboard.",
+      "publication": "HOLD"
+    }
+  ]
+}
