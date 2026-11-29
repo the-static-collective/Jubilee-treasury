@@ -1,0 +1,351 @@
+{
+  "schema": "fourfold.wild-veins-overlay/v1",
+  "date": "2026-11-29",
+  "parent": "expansion-002.json",
+  "coverage": {
+    "priorOfferings": 44,
+    "addedOfferings": 9,
+    "totalOfferings": 53,
+    "addedSourceRoutes": 11,
+    "fieldAtlasAreas": 45
+  },
+  "routes": [
+    {
+      "id": "W05",
+      "repo": "MSyoU",
+      "ref": "feature/civic-stack-field-kit-001",
+      "path": "src/field-kit.mjs",
+      "blob": "4f33da03d4a5b63cab60fa7b693356c02ee84cc2",
+      "ahead": 3,
+      "behind": 4,
+      "behavior": "Typed need/offer/question/build cards, bounded fields, staged local hold and portable handoff packet validation.",
+      "limit": "Local rehearsal, no authenticated identity or actual network dispatch.",
+      "url": "https://github.com/the-static-collective/MSyoU/blob/feature/civic-stack-field-kit-001/src/field-kit.mjs"
+    },
+    {
+      "id": "W06",
+      "repo": "MSyoU",
+      "ref": "feature/ghot-energy-commons-002",
+      "path": "src/resource-router.mjs",
+      "blob": "b68866676e46c67f198c0836e7a7294f413d14d2",
+      "ahead": 9,
+      "behind": 3,
+      "behavior": "Synthetic opt-in compute routing over declared power source, surplus, battery, thermal, watts, watt-hours and capability constraints.",
+      "limit": "Fictional resource board, no hardware monitoring or job execution.",
+      "url": "https://github.com/the-static-collective/MSyoU/blob/feature/ghot-energy-commons-002/src/resource-router.mjs"
+    },
+    {
+      "id": "W07",
+      "repo": "MSyoU",
+      "ref": "experiment/morse-cone-001-offline-discovery",
+      "path": "src/morse-cone.mjs",
+      "blob": "92f809395636934508a60274a1a70e22435d2057",
+      "ahead": 9,
+      "behind": 2,
+      "behavior": "Morse encoding/decoding, CRC-framed beacon, modeled cone/observation and lookup of a local candidate.",
+      "limit": "Simulation only; checksum is not authentication, no actual radio.",
+      "url": "https://github.com/the-static-collective/MSyoU/blob/experiment/morse-cone-001-offline-discovery/src/morse-cone.mjs"
+    },
+    {
+      "id": "W08",
+      "repo": "MSyoU",
+      "ref": "feature/field-crossing-003-two-body-proof",
+      "path": "docs/TWO-BODY-FIELD-003.md",
+      "blob": "6b57811a318b329128c704d1662bc8bd3f990f06",
+      "ahead": 7,
+      "behind": 1,
+      "behavior": "Prepared two independently owned Linux host field protocol using pinned GHoT implementation, independent key confirmation, restricted connection and worker consent.",
+      "limit": "Documentation-only source read; physical field trial not performed; no university affiliation or authority.",
+      "url": "https://github.com/the-static-collective/MSyoU/blob/feature/field-crossing-003-two-body-proof/docs/TWO-BODY-FIELD-003.md"
+    },
+    {
+      "id": "W09",
+      "repo": "the-haunted-blender",
+      "ref": "integration/franken-blender-008e-zero-dollar-film-mill",
+      "path": "haunted_blender/zero_dollar_mill.py",
+      "blob": "8ad1671c8b3ed70d2402820a026fc38d90eada52",
+      "ahead": 189,
+      "behind": 0,
+      "behavior": "Build duration-complete film plan from existing local clips and deterministic FFmpeg transformations; render and source receipts.",
+      "limit": "No external generation required for that path, not zero labor/hardware cost; rights and visual quality review.",
+      "url": "https://github.com/the-static-collective/the-haunted-blender/blob/integration/franken-blender-008e-zero-dollar-film-mill/haunted_blender/zero_dollar_mill.py"
+    },
+    {
+      "id": "W10",
+      "repo": "the-haunted-blender",
+      "ref": "integration/franken-blender-008p-owned-pixel-manga-film",
+      "path": "haunted_blender/weakest_window_doctor.py",
+      "blob": "ea1a175a54dde2253cdd2a146f7950ddb24648b9",
+      "ahead": 345,
+      "behind": 0,
+      "behavior": "Samples rendered frames, ranks weak windows by stasis, reuse, repetition, novelty deficit and transition jolt; prescribes deterministic edits and compares rescans.",
+      "limit": "Heuristic scores are not aesthetic judgment; no provider purchases or new run.",
+      "url": "https://github.com/the-static-collective/the-haunted-blender/blob/integration/franken-blender-008p-owned-pixel-manga-film/haunted_blender/weakest_window_doctor.py"
+    },
+    {
+      "id": "W11",
+      "repo": "the-haunted-blender",
+      "ref": "integration/franken-blender-008p-owned-pixel-manga-film",
+      "path": "haunted_blender/puppet_factory.py",
+      "blob": "9e72eb5f18a58060b8dfd8c0ff9dae0326a44ffc",
+      "ahead": 345,
+      "behind": 0,
+      "behavior": "Builds cutout puppet rig and room, mouth atlas, lyric/pose events and keyframed performance; renders through cutout stage.",
+      "limit": "Limited animation; word-to-mouth heuristic, no phoneme-perfect lip sync or quality guarantee.",
+      "url": "https://github.com/the-static-collective/the-haunted-blender/blob/integration/franken-blender-008p-owned-pixel-manga-film/haunted_blender/puppet_factory.py"
+    },
+    {
+      "id": "W12",
+      "repo": "the-haunted-blender",
+      "ref": "integration/franken-blender-008p-owned-pixel-manga-film",
+      "path": "haunted_blender/owned_pixel_film.py",
+      "blob": "970d978feda7a7425d2c3f7d95612700e277ded9",
+      "ahead": 345,
+      "behind": 0,
+      "behavior": "Verifies exact derivative bytes, editorial crop windows and timed narrative plan, renders frames/audio and receipt. Companion doc describes donor-bound moving film.",
+      "limit": "Staging crop not semantic segmentation; source rights owner-asserted; no actual media retrieved or public permission inferred.",
+      "url": "https://github.com/the-static-collective/the-haunted-blender/blob/integration/franken-blender-008p-owned-pixel-manga-film/haunted_blender/owned_pixel_film.py"
+    },
+    {
+      "id": "W13",
+      "repo": "the-haunted-toaster",
+      "ref": "agent/180-second-six-up",
+      "path": "src/full-measure/src/renderer/candidate-move-deck.js",
+      "blob": "083635913b4c3021193a824e794dfc671972a3f7",
+      "ahead": 23,
+      "behind": 159,
+      "behavior": "Candidate move deck renderer module with deterministic identity machinery, connected candidate-UI and test paths in comparison.",
+      "limit": "Partial source inspection; no proof six-up playback or packaged UI on target device.",
+      "url": "https://github.com/the-static-collective/the-haunted-toaster/blob/agent/180-second-six-up/src/full-measure/src/renderer/candidate-move-deck.js"
+    },
+    {
+      "id": "W14",
+      "repo": "the-haunted-toaster",
+      "ref": "agent/201-resolution-timeline-seam-fix",
+      "path": "src/full-measure/src/render/topology-event-seam.cjs",
+      "blob": "b041dca0862ce60d5b221949dc0f13311d6f6fe2",
+      "ahead": 42,
+      "behind": 152,
+      "behavior": "Geometry-validated bounded crop/scale composite seam for topology events, compile and apply to render execution; FFmpeg smoke and integration test paths present.",
+      "limit": "No fresh rendered comparison, no guarantee of artistic timing or release compatibility.",
+      "url": "https://github.com/the-static-collective/the-haunted-toaster/blob/agent/201-resolution-timeline-seam-fix/src/full-measure/src/render/topology-event-seam.cjs"
+    },
+    {
+      "id": "W15",
+      "repo": "the-haunted-phonography",
+      "ref": "feat/phonograph-humkin-stem-orchard-001",
+      "path": "src/stem-orchard.mjs",
+      "blob": "fafd7a74c876ce13fb4735a8e9207224721c6a69",
+      "ahead": 12,
+      "behind": 1,
+      "behavior": "Plans owner-declared compatible stems, validates bytes, duration and paths, aligns/gains/layers/limits with FFmpeg, writes private candidate and HOLD handoff.",
+      "limit": "No actual stems auditioned per docs; no time stretch, transposition, automatic music understanding or publication.",
+      "url": "https://github.com/the-static-collective/the-haunted-phonography/blob/feat/phonograph-humkin-stem-orchard-001/src/stem-orchard.mjs"
+    }
+  ],
+  "offerings": [
+    {
+      "id": "CO19",
+      "name": "Civic discovery and community intake workshop",
+      "atlas": [
+        "CO01",
+        "CO02",
+        "OP02"
+      ],
+      "veins": [
+        "W05"
+      ],
+      "inputs": "Host-approved fictional or consented needs and offers; owner workflow.",
+      "deliverables": "Local needs/offers board, review stages and portable handoff rehearsal.",
+      "acceptance": "One participant creates, holds and reviews a packet without exposing private information.",
+      "modes": [
+        "gift",
+        "partnership",
+        "exchange"
+      ],
+      "exclusions": "Not emergency dispatch, fundraising or automated referral.",
+      "state": "CANDIDATE",
+      "pricing": "authorized sample and scope before quote"
+    },
+    {
+      "id": "CO20",
+      "name": "Energy-aware compute resource planning",
+      "atlas": [
+        "CO07",
+        "EX02"
+      ],
+      "veins": [
+        "W06",
+        "W08"
+      ],
+      "inputs": "Declared device constraints, authorized public workload and participating owners.",
+      "deliverables": "Synthetic workload routing comparison and energy/thermal budget checklist.",
+      "acceptance": "Test opted-out, low-battery and thermal constraint refusals; owners review.",
+      "modes": [
+        "research",
+        "cooperative"
+      ],
+      "exclusions": "No live power control, actual savings or deployment.",
+      "state": "CANDIDATE",
+      "pricing": "authorized sample and scope before quote"
+    },
+    {
+      "id": "ED07",
+      "name": "Offline discovery and distributed computing learning lab",
+      "atlas": [
+        "RE03",
+        "CO07",
+        "EX02"
+      ],
+      "veins": [
+        "W07",
+        "W08"
+      ],
+      "inputs": "Instructor, fictional beacon catalog and optional independently authorized two-host environment.",
+      "deliverables": "Offline discovery exercise and separate signed-work field-trial checklist.",
+      "acceptance": "Explain collision, weak/missing channels, checksum vs identity; any real trial separately verified.",
+      "modes": [
+        "gift",
+        "research",
+        "partnership"
+      ],
+      "exclusions": "No radio transmission, automatic peer enrollment or access to institutional computers.",
+      "state": "CANDIDATE",
+      "pricing": "authorized sample and scope before quote"
+    },
+    {
+      "id": "ST06",
+      "name": "Local full-length music video assembly",
+      "atlas": [
+        "CR02",
+        "CR01"
+      ],
+      "veins": [
+        "W09",
+        "W10"
+      ],
+      "inputs": "Approved song, licensed local clips, duration and format brief.",
+      "deliverables": "Duration-complete rough cut, source/edit manifest and agreed polish pass.",
+      "acceptance": "Full audio/video duration, playable export, reviewed source rights and mix.",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "exclusions": "No promise of zero total cost or generative footage; sample and quote first.",
+      "state": "CANDIDATE",
+      "pricing": "authorized sample and scope before quote"
+    },
+    {
+      "id": "ST07",
+      "name": "Video review and targeted repair",
+      "atlas": [
+        "CR02"
+      ],
+      "veins": [
+        "W10"
+      ],
+      "inputs": "Authorized video and any existing source/edit manifest.",
+      "deliverables": "Timestamped weak-window report, before/after proposed edits and rescan.",
+      "acceptance": "Human reviews flagged sections; agreed edit preserves intended timing and content.",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "exclusions": "Heuristic diagnostics not objective artistic quality; avoid altering originals.",
+      "state": "CANDIDATE",
+      "pricing": "authorized sample and scope before quote"
+    },
+    {
+      "id": "ST08",
+      "name": "Cutout character and lyric animation",
+      "atlas": [
+        "CR02",
+        "CR05"
+      ],
+      "veins": [
+        "W11"
+      ],
+      "inputs": "Rights-cleared character design, dialogue/lyrics, timing and room brief.",
+      "deliverables": "Bounded puppet rig, timed pose and mouth events, rendered sample.",
+      "acceptance": "Approved silhouette, timing, visual style and playback; explicit revision allowance.",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "exclusions": "No photorealism, perfect lip-sync or unlimited character animation.",
+      "state": "CANDIDATE",
+      "pricing": "authorized sample and scope before quote"
+    },
+    {
+      "id": "ST09",
+      "name": "Illustrated story to moving manga film",
+      "atlas": [
+        "CR02",
+        "CR05",
+        "IC04"
+      ],
+      "veins": [
+        "W12",
+        "W02"
+      ],
+      "inputs": "Authorized page art or exact derivative, declared reading order and narrative/voice plan.",
+      "deliverables": "Short moving illustrated sequence with source and timeline receipts.",
+      "acceptance": "Approved framing, order, sound, export and documented attribution.",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "exclusions": "No automatic segmentation, character recognition or rights assignment.",
+      "state": "CANDIDATE",
+      "pricing": "authorized sample and scope before quote"
+    },
+    {
+      "id": "ST10",
+      "name": "Music-responsive visual direction and candidate review",
+      "atlas": [
+        "CR02",
+        "CR04"
+      ],
+      "veins": [
+        "W13",
+        "W14"
+      ],
+      "inputs": "Approved audio, visual brief and agreed comparison window.",
+      "deliverables": "Limited visual alternatives and selected render recipe, if target runtime passes sample.",
+      "acceptance": "Human chooses direction; render test shows selected effect and playback.",
+      "modes": [
+        "exchange",
+        "research"
+      ],
+      "exclusions": "Prototype route; no claim older branch matches packaged release.",
+      "state": "CANDIDATE",
+      "pricing": "authorized sample and scope before quote"
+    },
+    {
+      "id": "AP02",
+      "name": "Stem-based arrangement and private remix proposals",
+      "atlas": [
+        "CR01",
+        "CR04"
+      ],
+      "veins": [
+        "W15"
+      ],
+      "inputs": "Rights-cleared stems with owner-confirmed BPM/key, durations and intended use.",
+      "deliverables": "Bounded private stereo mix, source/processing receipt and audition copy.",
+      "acceptance": "Actual byte/format checks and human listening approval.",
+      "modes": [
+        "exchange",
+        "gift"
+      ],
+      "exclusions": "No automatic beat/key adaptation, voice cloning or distribution; rights review first.",
+      "state": "CANDIDATE",
+      "pricing": "authorized sample and scope before quote"
+    }
+  ],
+  "nonclaims": [
+    "No new donor tests executed, deployment, buyer demand verification, application or contact.",
+    "Source branch comparison counts are snapshots, not immutable head pins; blob identity recorded separately.",
+    "No private media or collaborator data copied. No donor branch changed."
+  ]
+}
