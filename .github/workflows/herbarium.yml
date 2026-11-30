@@ -1,0 +1,41 @@
+name: HERBARIUM 002
+on:
+  pull_request:
+    paths:
+      - 'labs/static-asset-002/**'
+      - '.github/workflows/herbarium.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/HUMKIN
+          ref: de27fdb7681b1c7052eeced2788a894750cfe144
+          path: _hum_main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/HUMKIN
+          ref: 1188184c1847db153c3cf9ae5e184c381062a821
+          path: _hum_tower
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/static-os
+          ref: 2833ee03e26a4492138d2167f2102c674bf91970
+          path: _os_main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/static-os
+          ref: c75218dec43b82d3c3e7fc43b823df130c1dc540
+          path: _os_recomposer
+          persist-credentials: false
+      - run: node labs/static-asset-002/replay.mjs _hum_main _hum_tower _os_main _os_recomposer

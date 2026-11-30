@@ -1,0 +1,256 @@
+{
+  "schema": "herbarium-1",
+  "parent": "sa-001-maddlib",
+  "specimens": [
+    {
+      "id": "sa-002-humkin",
+      "name": "HUMKIN",
+      "kind": "media",
+      "sourceOwner": "the-static-collective/HUMKIN",
+      "sources": [
+        {
+          "id": "readme",
+          "repository": "the-static-collective/HUMKIN",
+          "commit": "de27fdb7681b1c7052eeced2788a894750cfe144",
+          "path": "README.md",
+          "blob": "51b96a039f3dd4f1dba9776ec7e8452d7fab89b6"
+        },
+        {
+          "id": "tracks",
+          "repository": "the-static-collective/HUMKIN",
+          "commit": "de27fdb7681b1c7052eeced2788a894750cfe144",
+          "path": "tracks.json",
+          "blob": "85a07c4ed4a4135ca5674e409269bf920aff6489"
+        },
+        {
+          "id": "player",
+          "repository": "the-static-collective/HUMKIN",
+          "commit": "de27fdb7681b1c7052eeced2788a894750cfe144",
+          "path": "player.js",
+          "blob": "d7aafd03a1e6d478cf1eb571023f7737b4cb08ed"
+        },
+        {
+          "id": "tower",
+          "repository": "the-static-collective/HUMKIN",
+          "commit": "1188184c1847db153c3cf9ae5e184c381062a821",
+          "path": "docs/TOWER-UNIFIED-DESK-002.md",
+          "blob": "9f8a4ce5d09d6bc975fece26232f0235a5bf9360"
+        }
+      ],
+      "rights": {
+        "status": "unverified",
+        "license": null,
+        "dimensions": [
+          "composition",
+          "recording",
+          "artwork",
+          "software",
+          "distribution",
+          "broadcast",
+          "synchronization",
+          "platform_terms"
+        ],
+        "note": "Free listening/download offer described by owner is not blanket commercial permission. Verify per-work generation and human contribution, applicable provider terms, third-party rights and each intended use; root LICENSE lookup returned 404, not a rights conclusion."
+      },
+      "capabilities": [
+        {
+          "id": "catalog",
+          "sources": [
+            "tracks",
+            "readme"
+          ],
+          "description": "Bounded 12-track public album manifest",
+          "limit": "Not an inventory of entire catalog or proof of rights"
+        },
+        {
+          "id": "player",
+          "sources": [
+            "player",
+            "readme"
+          ],
+          "description": "Browser playback and track selection code",
+          "limit": "No current playback test"
+        },
+        {
+          "id": "radio-desk",
+          "sources": [
+            "tower"
+          ],
+          "description": "Proposed unified radio operating desk",
+          "limit": "Draft branch, no live activation inferred"
+        }
+      ],
+      "observations": [
+        {
+          "id": "catalog-count",
+          "source": "tracks",
+          "status": "observed_metadata",
+          "note": "12 track entries at the pinned manifest"
+        },
+        {
+          "id": "tower-ci",
+          "source": "tower",
+          "status": "mixed_reported_ci",
+          "note": "9 successful workflows and 1 failed Night Shift larger cloud HOUSE workflow at this head; do not collapse to production readiness"
+        }
+      ],
+      "services": [
+        {
+          "id": "media-catalog",
+          "capability": "catalog",
+          "description": "Non-sensitive catalog metadata preparation and handoff",
+          "state": "hold"
+        },
+        {
+          "id": "radio-configuration",
+          "capability": "radio-desk",
+          "description": "Bounded technical station-desk configuration with rights-cleared sample material",
+          "state": "hold"
+        }
+      ],
+      "registers": {
+        "root": "proposal_only",
+        "fruit": "hold",
+        "witness": "unverified_contributor_chain",
+        "meaning": "hold",
+        "seed": "proposal_only",
+        "perennial": "proposal_only"
+      },
+      "gates": [
+        "Per-recording, composition, artwork and provider permission review",
+        "Current browser/audio and operator authority verification",
+        "Actual service scope, customer consent, capacity and terms"
+      ],
+      "valuation": null,
+      "collateralValue": null,
+      "issuedLegalShares": 0,
+      "operationsAuthorized": false,
+      "shareIssuanceAuthorized": false,
+      "transferAuthorized": false
+    },
+    {
+      "id": "sa-003-static-os",
+      "name": "Static OS",
+      "kind": "software",
+      "sourceOwner": "the-static-collective/static-os",
+      "sources": [
+        {
+          "id": "readme",
+          "repository": "the-static-collective/static-os",
+          "commit": "2833ee03e26a4492138d2167f2102c674bf91970",
+          "path": "README.md",
+          "blob": "f9764ae41680a30ab070057806cb0d9af3c4e51b"
+        },
+        {
+          "id": "recomposer",
+          "repository": "the-static-collective/static-os",
+          "commit": "c75218dec43b82d3c3e7fc43b823df130c1dc540",
+          "path": "question_first/recomposer.py",
+          "blob": "8b6c8ec2de2dc6a6b0e75c7b8d6d9e9abc254f33"
+        },
+        {
+          "id": "tests",
+          "repository": "the-static-collective/static-os",
+          "commit": "c75218dec43b82d3c3e7fc43b823df130c1dc540",
+          "path": "tests/test_recomposer_001.py",
+          "blob": "8d1631f2e80326198194a949b8d06a8645130a3e"
+        },
+        {
+          "id": "doc",
+          "repository": "the-static-collective/static-os",
+          "commit": "c75218dec43b82d3c3e7fc43b823df130c1dc540",
+          "path": "docs/RECOMPOSER-001.md",
+          "blob": "78452bb64c2da17f939a133b92ebeeecad1edb7b"
+        }
+      ],
+      "rights": {
+        "status": "unverified",
+        "license": null,
+        "dimensions": [
+          "authorship",
+          "dependency",
+          "distribution",
+          "third_party",
+          "hardware",
+          "trademark"
+        ],
+        "note": "Root LICENSE lookup returned 404; no blanket permission inferred. Verify component-specific licenses and distribution duties separately."
+      },
+      "capabilities": [
+        {
+          "id": "routing",
+          "sources": [
+            "recomposer",
+            "doc"
+          ],
+          "description": "Deterministic bounded typed question-to-route compilation",
+          "limit": "Proposal only, not execution authority or an AI model"
+        },
+        {
+          "id": "adaptation",
+          "sources": [
+            "recomposer",
+            "tests",
+            "doc"
+          ],
+          "description": "Explicit consented feedback and reusable macro composition",
+          "limit": "Structural compression only; no measured intelligence improvement"
+        },
+        {
+          "id": "habitat",
+          "sources": [
+            "readme"
+          ],
+          "description": "Proposed modular Linux habitat",
+          "limit": "Main README expressly does not establish verified bootable OS"
+        }
+      ],
+      "observations": [
+        {
+          "id": "recomposer-ci",
+          "source": "tests",
+          "status": "successful_reported_ci",
+          "note": "Three completed successful workflows at exact RECOMPOSER-001 branch head, including its dedicated workflow; no physical boot or deployment inferred"
+        }
+      ],
+      "services": [
+        {
+          "id": "workflow-prototype",
+          "capability": "routing",
+          "description": "Bounded question-routing demonstration using synthetic inputs",
+          "state": "hold"
+        },
+        {
+          "id": "macro-training",
+          "capability": "adaptation",
+          "description": "Technical training and repeatable macro-feedback workflow",
+          "state": "hold"
+        }
+      ],
+      "registers": {
+        "root": "proposal_only",
+        "fruit": "hold",
+        "witness": "unverified_contributor_chain",
+        "meaning": "hold",
+        "seed": "proposal_only",
+        "perennial": "proposal_only"
+      },
+      "gates": [
+        "Contributor and dependency license review",
+        "Separate native build, hardware and physical boot evidence before OS claims",
+        "Actual operator, customer, capacity and agreed technical scope"
+      ],
+      "valuation": null,
+      "collateralValue": null,
+      "issuedLegalShares": 0,
+      "operationsAuthorized": false,
+      "shareIssuanceAuthorized": false,
+      "transferAuthorized": false
+    }
+  ],
+  "restrictedFixture": {
+    "kind": "restricted_resource",
+    "status": "owner_local_only",
+    "publicDisclosureAuthorized": false
+  }
+}
