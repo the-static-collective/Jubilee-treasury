@@ -1,0 +1,206 @@
+{
+  "schema": "fourfold.direct-harvest/v1",
+  "observed": "2026-11-29",
+  "parent": "FIRST-FRUITS-001.md",
+  "status": "public solicitation leads, not awards or guaranteed openings",
+  "leads": [
+    {
+      "id": "D14",
+      "name": "Central District Community Preservation & Development Authority",
+      "source": "https://centraldistrictcpda.org/wp-content/uploads/2026/11/Vendor-form.pdf",
+      "sourceStatus": "issuer RFP PDF retrieved; title/content checked visually; no award status check",
+      "deadline": "2026-12-18",
+      "budget": null,
+      "start": "2027-02",
+      "services": [
+        "WR02",
+        "AR05",
+        "OP14",
+        "CO18",
+        "AR03"
+      ],
+      "next": "Two professional references, 2–3 comparable sites, named team, itemized scope; verify current procurement and accessibility requirements.",
+      "contact": "info@cdcpda.org",
+      "disposition": "QUALIFY"
+    },
+    {
+      "id": "D15",
+      "name": "IHRB JUST Stories film series",
+      "source": "https://ihrb.teamtailor.com/jobs/8757907-video-editor-just-stories-practitioner-film-series-request-for-proposals",
+      "sourceStatus": "issuer recruitment application page observed; rolling until filled, supersedes secondary Dec 2 date",
+      "deadline": null,
+      "budget": {
+        "currency": "GBP",
+        "min": 20000,
+        "max": 30000,
+        "scope": "all seven films including pilot, taxes, translation and expenses; continuation conditional"
+      },
+      "start": "2027-01 (indicative; timeline inconsistency in source)",
+      "services": [
+        "ST06",
+        "ST07",
+        "AR03",
+        "ME01"
+      ],
+      "next": "Confirm pilot footage date, two references, interview-led samples, translator rates/capacity, rights and costed pilot; no full-series commitment.",
+      "disposition": "QUALIFY"
+    },
+    {
+      "id": "D16",
+      "name": "Constructive Dialogue Institute",
+      "source": "https://constructivedialogue.org/careers/",
+      "sourceStatus": "issuer career announcement",
+      "notice": "2026-12-17",
+      "deadline": "2027-01-12T18:00:00-08:00",
+      "budget": {
+        "currency": "USD",
+        "min": 50000,
+        "max": 75000,
+        "scope": "full website project"
+      },
+      "start": "2027-02",
+      "services": [
+        "WR02",
+        "AR05",
+        "AR04",
+        "ED01",
+        "CO18"
+      ],
+      "next": "Recover full RFP, confirm full-service agency staffing, references and actual qualifications.",
+      "disposition": "QUALIFY"
+    },
+    {
+      "id": "D17",
+      "name": "Housing Assistance Council",
+      "source": "https://ruralhome.org/wp-content/uploads/2026/11/HAC-2026-Website-Redesign-RFP.pdf",
+      "sourceStatus": "issuer PDF retrieved; announcement 404; current status requires confirmation",
+      "deadline": "2026-12-15",
+      "budget": null,
+      "start": "2027-02-01",
+      "services": [
+        "WR02",
+        "AR05",
+        "AR04",
+        "OP14",
+        "CO18"
+      ],
+      "contact": "lt@ruralhome.org",
+      "next": "Confirm still soliciting; two similar-project references, AI disclosure, ownership and confidential data restrictions.",
+      "disposition": "HOLD_STATUS"
+    },
+    {
+      "id": "D18",
+      "name": "IACET phase 2 website",
+      "source": "https://www.iacet.org/about-iacet/announcements/articles/iacet-issues-request-for-proposals-for-marketing-strategy-and-website-services/",
+      "sourceStatus": "issuer announcement; full RFP not reviewed",
+      "questions": "2026-11-30T09:00:00-05:00",
+      "deadline": "2026-12-21T09:00:00-05:00",
+      "budget": null,
+      "services": [
+        "WR02",
+        "AR05",
+        "CO18"
+      ],
+      "contact": "rfp@iacet.org",
+      "next": "Read full RFP first, send only necessary clarification by question deadline with human approval; phase 2 separately allowed.",
+      "disposition": "URGENT_QUALIFY"
+    },
+    {
+      "id": "D19",
+      "name": "Sonder Recovery communications contractor",
+      "source": "https://jobs.minnesotanonprofits.org/job/communications-social-media-contractor-112013",
+      "sourceStatus": "organization job listing on MCN",
+      "deadline": "2026-12-15",
+      "budget": {
+        "currency": "USD",
+        "min": 100,
+        "max": 150,
+        "unit": "hour",
+        "scope": "advertised hourly range; six-month term, hours proposed"
+      },
+      "services": [
+        "OP14",
+        "ST06",
+        "ED01"
+      ],
+      "next": "Assess fit to identity-affirming communications brief, Circle/platform skills, two references and capacity; no implied expertise.",
+      "disposition": "CONDITIONAL"
+    },
+    {
+      "id": "D20",
+      "name": "Ramsey County digitization and indexing",
+      "source": "https://opendata.ramseycountymn.gov/Solicitations-and-Addenda/RFP-PRR07436/w87m-btan",
+      "sourceStatus": "owner open data record indexed; detailed document not retrieved; secondary deadlines conflict",
+      "deadline": null,
+      "budget": null,
+      "services": [
+        "AR01",
+        "AR05",
+        "DR01"
+      ],
+      "next": "Recover official RFP, verify actual deadline, custody/storage/scanning volume, insurance and staffing. May require qualified physical scanning partner.",
+      "disposition": "HOLD_SCOPE"
+    }
+  ],
+  "referrals": [
+    {
+      "id": "R01",
+      "name": "Waseca Area Chamber",
+      "url": "https://www.wasecachamber.com/contact",
+      "contact": "info@wasecachamber.com",
+      "services": [
+        "WR01",
+        "WR03",
+        "OP14",
+        "DR01"
+      ],
+      "status": "referral route only; no paid need verified"
+    },
+    {
+      "id": "R02",
+      "name": "South Central SBDC",
+      "url": "https://mn.gov/deed/business/help/sbdc/find-sbdcs/sbdc-sc.jsp",
+      "contact": "info@southcentralmnsbdc.com",
+      "services": [
+        "OP14",
+        "WR03",
+        "DR02"
+      ],
+      "status": "business advising and voluntary referrals only; no paid need verified"
+    },
+    {
+      "id": "R03",
+      "name": "Greater Mankato Growth",
+      "url": "https://greatermankato.com/invest-grow/business-growth-expansion/resources/",
+      "services": [
+        "WR03",
+        "OP14",
+        "DR01"
+      ],
+      "status": "business connection route only; no paid need verified"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "MassHire website vendor RFQ",
+      "reason": "Indexed Nov 30 deadline but owner current procurement page no longer lists it; do not pursue as open."
+    },
+    {
+      "name": "Onward Foundation website",
+      "reason": "Owner deadline October 15 2026 passed."
+    },
+    {
+      "name": "Hennepin History Museum digital archivist",
+      "reason": "Full-time position requires MLIS; not a direct service contract."
+    },
+    {
+      "name": "Chamber Music America content creator",
+      "reason": "Conflicting current careers page says no open positions; verify before treating as open."
+    }
+  ],
+  "rules": [
+    "Preserve D01 Dec 1 priority and six existing Upwork drafts; no spend.",
+    "No recipient contacts, submissions, new client work, public Showroom approval, guaranteed timing or revenue.",
+    "Direct referral routes are not confirmed buying signals."
+  ]
+}
