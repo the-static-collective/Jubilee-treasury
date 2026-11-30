@@ -53,14 +53,15 @@ function germinate(engines){
  const {market,portfolio,field,capital,economy}=engines;
  const checks=[];const ok=(label,value)=>{if(!value)throw Error("FAIL "+label);checks.push(label)};
  const parentChecks={market:market.verify(market.cards).length,portfolio:portfolio.test(portfolio.registry).length,field:field.deskTest().checks.length,capital:capital.capitalTest().checks.length,economy:economy.verify().checks.length};
- const candidate={channel:"direct",query:"document inventory checksum",sourceFresh:true,scopeReviewed:true,capacityReviewed:true,rightsReviewed:true,channelTermsReviewed:true,economicsReviewed:true,ownerReview:true};
+ const candidate={channel:"cooperative",query:"document inventory checksum",sourceFresh:true,scopeReviewed:true,capacityReviewed:true,rightsReviewed:true,channelTermsReviewed:true,economicsReviewed:true,ownerReview:true};
  const discovery=market.route(market.cards,candidate);
  ok("market maps bounded need to existing service",discovery.matches[0]?.id==="open-works-001");
  ok("market draft is not a submission",discovery.disposition==="READY FOR HUMAN DRAFT REVIEW"&&!discovery.submissionAuthorized);
  ok("missing rights halts routing",market.route(market.cards,{...candidate,rightsReviewed:false}).disposition==="HOLD");
  ok("excluded opportunity cannot proceed",market.route(market.cards,{...candidate,excluded:true}).disposition==="EXCLUDED");
- const packet=portfolio.compose(portfolio.registry,["cp-001"],"cooperative");
+ const packet=portfolio.compose(portfolio.registry,["cp-001"],candidate.channel);
  ok("portfolio uses matching file verification exhibit",packet.claims.length===1&&packet.claims[0].id==="cp-001"&&packet.claims[0].limit.length>0);
+ ok("portfolio channel matches market channel",packet.channel===candidate.channel);
  ok("portfolio stays draft, no customer references",!packet.submissionAuthorized&&packet.customerReferences.length===0);
  // Synthetic owner/authority/agreement and delivery references supplied explicitly by the fixture, not inferred from routing.
  const events=[];const add=(type,x={})=>events.push({id:"sim-event-"+(events.length+1),case:"sim-case",type,...x});
@@ -87,7 +88,7 @@ function germinate(engines){
  let stopped=false;try{capital.capitalDesk({...scenario,commonsPledged:true})}catch{stopped=true}ok("commons pledge rejected by original capital engine",stopped);
  const held=field.fieldDesk(events.slice(0,6).concat({id:"sim-hold",case:"sim-case",type:"hold",reason:"sim-scope-review"}));
  ok("held advance not reconciled",held.totals.reconciledCount===0&&held.totals.advanceOrUnacceptedCash===5000);
- return {mode:"synthetic-only",channel:"direct",service:"open-works-001",parentChecks,crossChecks:checks,portfolio:{claims:packet.claims.map(x=>x.id),status:packet.status},financial:{quoteCents:15000,advanceCents:5000,finalPaymentCents:10000,actualCostFixtureCents:10000,reconciledContributionCents:5000,baselineClosingCashCents:cash.baseline.closingCash,downsideClosingCashCents:cash.downside.closingCash},capital:cash.disposition,realCustomer:false,submissionAuthorized:false};
+ return {mode:"synthetic-only",channel:candidate.channel,service:"open-works-001",parentChecks,crossChecks:checks,portfolio:{claims:packet.claims.map(x=>x.id),status:packet.status},financial:{quoteCents:15000,advanceCents:5000,finalPaymentCents:10000,actualCostFixtureCents:10000,reconciledContributionCents:5000,baselineClosingCashCents:cash.baseline.closingCash,downsideClosingCashCents:cash.downside.closingCash},capital:cash.disposition,realCustomer:false,submissionAuthorized:false};
 }
 const engines={};
 for(const s of specs){
