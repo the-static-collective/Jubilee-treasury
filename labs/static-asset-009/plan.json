@@ -1,0 +1,127 @@
+{
+  "schema": "hummus-1",
+  "parent": "1515a9950aff4675e0f778c6eb6bb7dbaf97e467",
+  "pilot": {
+    "id": "open-works-001",
+    "title": "Document continuity — one bounded folder",
+    "mode": "internal_public_source_rehearsal",
+    "priceHypothesisCents": 15000,
+    "maxFiles": 100,
+    "maxFileBytes": 10000000,
+    "maxTotalBytes": 50000000,
+    "targetHours": 3,
+    "sourceFiles": [
+      {
+        "path": "docs/STATIC_HARVEST_006.md",
+        "blob": "85904eef14edade523370967465b50895873a72b"
+      },
+      {
+        "path": "docs/STATIC_COMPOST_007.md",
+        "blob": "48d90393f3ef9ad1e9b16878150b2ac974217c66"
+      },
+      {
+        "path": "docs/STATIC_HUMUS_008.md",
+        "blob": "53c594de736b7adb986fafb487f63cac7ff87564"
+      }
+    ],
+    "acceptance": [
+      "Repeat source inventory exactly",
+      "Compare verified copy with zero differences",
+      "Detect deliberate same-length modification, missing file and added file",
+      "Hold ambiguous normalized-label lookup; retain unique and missing results",
+      "Return restricted report privately in any real engagement"
+    ]
+  },
+  "links": [
+    [
+      "Static Asset",
+      "labs/static-asset-001/maddlib.json"
+    ],
+    [
+      "HERBARIUM",
+      "labs/static-asset-002/catalog.json"
+    ],
+    [
+      "GRAFTING",
+      "labs/static-asset-003/compositions.json"
+    ],
+    [
+      "POLLINATION",
+      "labs/static-asset-004/plan.json"
+    ],
+    [
+      "GERMINATION",
+      "docs/STATIC_GERMINATION_005.md"
+    ],
+    [
+      "HARVEST",
+      "docs/STATIC_HARVEST_006.md"
+    ],
+    [
+      "COMPOST",
+      "docs/STATIC_COMPOST_007.md"
+    ],
+    [
+      "HUMUS",
+      "docs/STATIC_HUMUS_008.md"
+    ],
+    [
+      "Original operating desk",
+      "labs/germination-008/index.html"
+    ],
+    [
+      "Market",
+      "labs/open-market-001/index.html"
+    ],
+    [
+      "Portfolio",
+      "labs/commons-portfolio-001/index.html"
+    ],
+    [
+      "Field Desk",
+      "labs/field-desk-001/index.html"
+    ],
+    [
+      "Capital Desk",
+      "labs/capital-desk-001/index.html"
+    ],
+    [
+      "Open Works service",
+      "docs/OPEN_WORKS_001.md"
+    ]
+  ],
+  "gates": [
+    {
+      "id": "operator",
+      "label": "Named authorized operator and business/tax/insurance readiness"
+    },
+    {
+      "id": "need",
+      "label": "Consenting institution, documented bounded need and permitted contact"
+    },
+    {
+      "id": "rights",
+      "label": "Rights, confidentiality, security and permitted local custody reviewed"
+    },
+    {
+      "id": "host",
+      "label": "Actual operator host verified and stable ordinary-file sample approved"
+    },
+    {
+      "id": "scope",
+      "label": "Written scope, exclusions, price or gift terms and acceptance agreed"
+    },
+    {
+      "id": "handoff",
+      "label": "Return, retention, deletion and independent acceptance procedure agreed"
+    },
+    {
+      "id": "capacity",
+      "label": "Actual available labor and costs reviewed"
+    }
+  ],
+  "actualCustomer": false,
+  "contactAuthorized": false,
+  "operationsAuthorized": false,
+  "submissionAuthorized": false
+}
