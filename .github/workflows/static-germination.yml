@@ -1,0 +1,17 @@
+name: STATIC GERMINATION 005
+on:
+  pull_request:
+    paths:
+      - 'labs/static-asset-005/**'
+      - '.github/workflows/static-germination.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node labs/static-asset-005/replay.mjs
