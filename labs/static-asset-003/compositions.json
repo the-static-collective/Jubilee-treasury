@@ -1,0 +1,122 @@
+{
+  "schema": "static-grafting-1",
+  "parent": "1c9cb6b4abd5cd887f6a279902eb2608bd86bae6",
+  "compositions": [
+    {
+      "id": "community-broadcast",
+      "title": "Portable community broadcasting",
+      "inputs": [
+        {
+          "asset": "sa-002-humkin",
+          "capability": "radio-desk",
+          "use": "Station configuration proposal"
+        },
+        {
+          "asset": "sa-003-static-os",
+          "capability": "routing",
+          "use": "Local question-to-workflow routing"
+        }
+      ],
+      "steps": [
+        {
+          "id": "intake",
+          "input": 1,
+          "depends": []
+        },
+        {
+          "id": "station-plan",
+          "input": 0,
+          "depends": [
+            "intake"
+          ]
+        }
+      ],
+      "output": "Offline candidate station-desk setup and routing plan",
+      "acceptance": "Synthetic setup plan reproducible; no stream activation or audio rights asserted",
+      "mode": "candidate_only",
+      "consent": "unverified",
+      "rights": "unverified",
+      "transferAuthorized": false,
+      "operationsAuthorized": false
+    },
+    {
+      "id": "formation-workshop",
+      "title": "Portable institutional workshop",
+      "inputs": [
+        {
+          "asset": "sa-001-maddlib",
+          "capability": "packet",
+          "use": "Generate draft review materials"
+        },
+        {
+          "asset": "sa-003-static-os",
+          "capability": "routing",
+          "use": "Route bounded intake questions"
+        }
+      ],
+      "steps": [
+        {
+          "id": "intake",
+          "input": 1,
+          "depends": []
+        },
+        {
+          "id": "packet-plan",
+          "input": 0,
+          "depends": [
+            "intake"
+          ]
+        }
+      ],
+      "output": "Synthetic workshop intake and formation review packet",
+      "acceptance": "Repeatable local packet and limitations; no legal opinion or trust creation",
+      "mode": "candidate_only",
+      "consent": "unverified",
+      "rights": "unverified",
+      "transferAuthorized": false,
+      "operationsAuthorized": false
+    },
+    {
+      "id": "media-continuity",
+      "title": "Media catalog continuity kit",
+      "inputs": [
+        {
+          "asset": "sa-002-humkin",
+          "capability": "catalog",
+          "use": "Bounded catalog metadata"
+        },
+        {
+          "asset": "sa-001-maddlib",
+          "capability": "continuity",
+          "use": "Local snapshot and recovery method"
+        }
+      ],
+      "steps": [
+        {
+          "id": "inventory",
+          "input": 0,
+          "depends": []
+        },
+        {
+          "id": "recovery-plan",
+          "input": 1,
+          "depends": [
+            "inventory"
+          ]
+        }
+      ],
+      "output": "Candidate metadata handoff and snapshot-recovery procedure",
+      "acceptance": "Synthetic catalog and recovery procedure independently reproducible; no recording transfer or rights grant",
+      "mode": "candidate_only",
+      "consent": "unverified",
+      "rights": "unverified",
+      "transferAuthorized": false,
+      "operationsAuthorized": false
+    }
+  ],
+  "restrictedFixture": {
+    "kind": "restricted_resource",
+    "status": "owner_local_only",
+    "publicDisclosureAuthorized": false
+  }
+}
