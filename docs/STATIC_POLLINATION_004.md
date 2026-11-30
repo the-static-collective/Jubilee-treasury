@@ -1,0 +1,17 @@
+# STATIC ASSET 004 — POLLINATION / need meets capacity
+
+Parent GRAFTING 003 at 9538739f8799d7da41347b165bbff9f05627fccc. Demand-side source snapshot DANDELION 005 at 642273217239971cda0343d663387b673d1eb822. Use the existing DANDELION and SERVICE ATLAS as source owners; no new solicitation register, buyer database, private data or replacement dispatch system.
+
+## Source recovery and actual result
+
+Read thirteen initial seed literals (JSON parse only; do not execute donor matcher), seven direct-harvest lead records, three referral routes, four excluded records, existing Atlas service descriptions and twelve FIRST FRUITS cards. Five exact donor blobs pinned; existing GRAFTING compositions remain in their source-owned parent. No fresh issuer-page verification or marketplace account access in this build. The recorded observation date is November 29, 2026; review date November 30. Deadlines are source strings, not current eligibility. Date comparison intentionally does not resolve same-day cutoff times. Preserve D01 as the prior dispatch priority; do not displace it with a new graft. D13 remains source-held, not a promoted opportunity.
+
+Four curated partial-method crosswalks: community broadcasting / ME01; formation workshop / CO15; media continuity / AR03 and ST01. These are narrower than the Atlas deliverables; every crosswalk records missing capabilities, rights and acceptance. An internal service tag is not a buyer requirement. D15 IHRB JUST Stories is adjacent to two routes, not a verified fit: recording handoff and media continuity would need independently confirmed demand, and neither replaces the requested interview-led film editing. One additional tagged overlap is unreviewed. Twenty leads retained, two clarification-only cards, three referral hypotheses, zero verified full fits and zero verified current openings. Do not convert unmatched leads into unsuitable offers; do not reject the existing independent service pathways.
+
+## Field discipline
+
+A referral is not a buyer, a documented solicitation is not confirmed present availability, an adjacent capability is not a complete solution, a proposal is not consent, and a completed gift is not a receivable. Each candidate clarification card retains source, partial scope, missing requirements and acceptance from Atlas. No actual pricing, commitments, applications, outreach or payment. A future human-reviewed need intake must distinguish a volunteered gift, agreed exchange, cooperative participation and research, with explicit consent and separate financial evidence. No inferred demand from aid requests. Preserve buyer confidentiality and avoid applicant displacement or platform bypass. Actual technical integration, available labor, legal rights and customer acceptance remain unverified.
+
+## Reproduce
+
+Run node labs/static-asset-004/replay.mjs /pinned/dandelion-worktree. Exact donor blobs are checked by native Git blob hashing; existing SA-001, HERBARIUM and GRAFTING validators run before the new compiler. No donor execution. Twenty-four new assertions pass in isolated JS, including no false fit, no referral-as-need, no invalid source mapping, no automatic dispatch or price. Dedicated native CI added. The curated schema is intentionally bounded, not a general matching engine, live job monitor, private-data scanner or production CRM. No private asset records or source locators. No deployment, merge or actual commercial activity.

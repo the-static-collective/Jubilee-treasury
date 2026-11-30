@@ -1,0 +1,104 @@
+{
+  "schema": "static-pollination-1",
+  "graftingParent": "9538739f8799d7da41347b165bbff9f05627fccc",
+  "demandSnapshot": "642273217239971cda0343d663387b673d1eb822",
+  "sources": [
+    {
+      "key": "seeds",
+      "path": "labs/dandelion-001/match.mjs",
+      "blob": "5f1a81aa05c6c9dace33574349775c353ce6c13d"
+    },
+    {
+      "key": "harvest",
+      "path": "labs/dandelion-005/direct-harvest.json",
+      "blob": "9ddf93c9eab02dc9bf3d18fca31117823b9e767b"
+    },
+    {
+      "key": "atlas",
+      "path": "docs/service-atlas/expansion-002.json",
+      "blob": "a1cf3e20211de6a9f05584d1da5d0d4e0f8da574"
+    },
+    {
+      "key": "first-fruits",
+      "path": "docs/service-atlas/first-fruits-001.json",
+      "blob": "96e6dca90f0f03bed7afe20c05939840d182f01a"
+    },
+    {
+      "key": "dispatch",
+      "path": "labs/dandelion-005/dispatch.md",
+      "blob": "b5ee319ef3baa8b493224740b3f9c17f67816688"
+    }
+  ],
+  "asOf": "2026-11-30",
+  "crosswalk": [
+    {
+      "composition": "community-broadcast",
+      "service": "ME01",
+      "overlap": "Station setup and bounded routing plan",
+      "missing": "Physical capture kit, venue and media permissions, two-device trial and editor approval",
+      "relation": "partial_method"
+    },
+    {
+      "composition": "formation-workshop",
+      "service": "CO15",
+      "overlap": "Technical intake and draft review packet",
+      "missing": "Actual member goals, nonlegal workshop facilitation, member review and independent counsel",
+      "relation": "partial_method"
+    },
+    {
+      "composition": "media-continuity",
+      "service": "AR03",
+      "overlap": "Catalog metadata and snapshot-recovery procedure",
+      "missing": "Authorized media custody, actual playable derivatives, transcript review and reviewer signoff",
+      "relation": "partial_method"
+    },
+    {
+      "composition": "media-continuity",
+      "service": "ST01",
+      "overlap": "Music catalog metadata and continuity method",
+      "missing": "Rights-cleared tracks, credits, release-package formats and listening-preview acceptance",
+      "relation": "partial_method"
+    }
+  ],
+  "rules": {
+    "directFitAuthorized": false,
+    "contactAuthorized": false,
+    "submissionAuthorized": false,
+    "valuation": null
+  },
+  "needReviews": [
+    {
+      "need": "D15",
+      "composition": "community-broadcast",
+      "service": "ME01",
+      "status": "adjacent_only",
+      "reason": "Recorded film-series lead includes ME01 as a service suggestion, but station planning is not evidence of interview-led film editing.",
+      "next": "Confirm whether producer actually wants a separately scoped recording handoff; do not substitute broadcasting for editing."
+    },
+    {
+      "need": "D15",
+      "composition": "media-continuity",
+      "service": "AR03",
+      "status": "adjacent_only",
+      "reason": "Recorded film-series lead includes AR03 as a service suggestion, but metadata and recovery are not film editing or completed media preservation.",
+      "next": "Confirm whether an independently accepted footage/metadata handoff is needed; verify rights, references and actual pilot scope."
+    }
+  ],
+  "referralHypotheses": [
+    {
+      "referral": "R01",
+      "composition": "formation-workshop",
+      "question": "Is there a consenting local organization already seeking a nonlegal technical workflow or cooperative operations workshop?"
+    },
+    {
+      "referral": "R02",
+      "composition": "formation-workshop",
+      "question": "Is a nonlegal workflow workshop appropriate for a voluntary referral, separate from business or legal advice?"
+    },
+    {
+      "referral": "R03",
+      "composition": "community-broadcast",
+      "question": "Is there a consenting community organization with a documented need for bounded recording or station planning?"
+    }
+  ]
+}
