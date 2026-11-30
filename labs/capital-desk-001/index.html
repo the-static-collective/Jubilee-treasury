@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capital Desk 001</title><style>body{font:16px system-ui;background:#f4f2eb;color:#273b31;margin:0}main{max-width:1000px;margin:auto;padding:24px}h1{font:bold 2.6rem Georgia,serif}p{line-height:1.5}section{background:white;border:1px solid #d4d9d0;border-radius:12px;padding:18px;margin:14px 0}textarea{width:100%;box-sizing:border-box;font:14px monospace}button{font:inherit;background:#254b3c;color:white;padding:10px;border:0;border-radius:6px;margin:8px 8px 8px 0}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:right;padding:8px;border-bottom:1px solid #ddd}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><main><small>FOURFOLD / SOIL / CAPITAL</small><h1>Capital Desk</h1><p>Finance productive capacity without enclosing the commons. Illustrative scenarios only. No real financial account data, names, documents or credentials. All amounts are integer USD cents. This is not a ledger, underwriting model, financial statement, loan offer or application.</p><section><h2>Scenario input</h2><p>Opening cash includes restricted cash; restricted cash is excluded from spendable liquidity. Enter monthly collections, advances, costs, tax reserves, refunds, existing debt and equipment outlays; proposed loan must be fully repaid within the modeled horizon. Use synthetic values only. Collections exclude separately listed advances.</p><textarea id="input" rows="24" aria-label="Illustrative scenario JSON"></textarea><button id="reset">Load example</button><button id="run">Compare scenarios</button><p id="status" role="status"></p></section><section><h2>Cash scenarios</h2><div class="scroll"><table><thead><tr><th>Month</th><th>No new debt</th><th>Financed</th><th>Downside financed</th></tr></thead><tbody id="rows"></tbody></table></div><p>Downside: 30% lower collections, no new advances and 20% higher direct costs, with other outlays unchanged. This is an illustrative stress, not a probability forecast.</p><pre id="result"></pre></section><section><h2>Evidence gates</h2><p>CAPITAL: HOLD regardless of modeled results. Obtain independent review of contracts, books, liabilities, rights, repayment capacity, actual financing terms and entity authority. Replacement cost is a memo, never collateral. Commons pledge refused.</p><p><a href="../commons-portfolio-001/index.html">Commons Portfolio</a> · <a href="../field-desk-001/index.html">Field Desk</a></p></section></main><script>
+function capitalDesk(s){
+ const fail=m=>{throw Error(m)};
+ const integer=(x,min=0,max=100000000)=>{if(!Number.isSafeInteger(x)||x<min||x>max)fail("Invalid integer or cents");return x};
+ const exact=(o,keys)=>{if(!o||Object.keys(o).length!==keys.length||keys.some(k=>!Object.hasOwn(o,k)))fail("Unexpected or missing fields");};
+ exact(s,["openingCash","restrictedCash","reserveFloor","months","replacementCost","commonsPledged","loan","reviews"]);
+ const opening=integer(s.openingCash),restricted=integer(s.restrictedCash),floor=integer(s.reserveFloor),replacement=integer(s.replacementCost);
+ if(restricted>opening||s.commonsPledged!==false)fail("Restricted cash or commons pledge boundary");
+ if(!Array.isArray(s.months)||s.months.length<1||s.months.length>36)fail("Use 1–36 months");
+ const gates=["entity","contracts","books","liabilities","rights","repayment","terms","owner"];
+ exact(s.reviews,gates);if(gates.some(k=>typeof s.reviews[k]!=="boolean"))fail("Review gates required");
+ const l=s.loan;exact(l,["principal","fee","month","payments"]);
+ const principal=integer(l.principal),fee=integer(l.fee),month=integer(l.month,0,s.months.length-1);
+ if(fee>principal||!Array.isArray(l.payments)||l.payments.length!==s.months.length)fail("Invalid loan schedule");
+ let totalPay=0;for(let i=0;i<l.payments.length;i++){const p=integer(l.payments[i]);if(i<month&&p>0)fail("Payment before funding");totalPay+=p;}
+ if((principal===0&&totalPay!==0)||(principal>0&&totalPay<principal))fail("Full repayment schedule required within horizon");
+ const mf=["collections","advances","directCosts","overhead","taxReserve","advanceRefunds","existingDebt","equipment"];
+ for(const m of s.months){exact(m,mf);for(const k of mf)integer(m[k]);}
+ function run(useLoan,stress){
+  let cash=opening-restricted,peakGap=Math.max(0,floor-cash),minCash=cash,operating=0,debt=0,advanceNet=0;
+  const rows=s.months.map((m,i)=>{
+   const collections=stress?Math.floor(m.collections*7/10):m.collections,advances=stress?0:m.advances,cost=stress?Math.ceil(m.directCosts*12/10):m.directCosts;
+   const op=collections-cost-m.overhead-m.taxReserve;operating+=op;advanceNet+=advances-m.advanceRefunds;
+   const borrowed=useLoan&&i===month?principal-fee:0,service=m.existingDebt+(useLoan?l.payments[i]:0);debt+=service;
+   cash+=op+advances-m.advanceRefunds-m.equipment+borrowed-service;
+   peakGap=Math.max(peakGap,floor-cash);minCash=Math.min(minCash,cash);
+   return {month:i+1,collections,advances,directCosts:cost,operatingCashProxy:op,debtService:service,netLoanProceeds:borrowed,closingUnrestrictedCash:cash,reserveShortfall:Math.max(0,floor-cash)};
+  });
+  return {rows,closingCash:cash,minimumCash:minCash,peakReserveGap:peakGap,operatingCashProxy:operating,totalDebtService:debt,coverageProxy:debt===0?null:operating/debt,netAdvanceCash:advanceNet};
+ }
+ const base=run(false,false),financed=run(true,false),stress=run(true,true);
+ return {mode:"illustrative-scenario-only",replacementCostMemo:replacement,collateralValue:null,restrictedCashExcluded:restricted,baseline:base,financed,downside:stress,missingReviews:gates.filter(k=>!s.reviews[k]),disposition:"HOLD — independent evidence and lender review required",submissionAuthorized:false,loanTotalPayments:totalPay,loanFinancingCost:totalPay-principal+fee};
+}
+function capitalFixture(){
+ const m=(collections,advances,directCosts,overhead,equipment=0)=>({collections,advances,directCosts,overhead,taxReserve:5000,advanceRefunds:0,existingDebt:0,equipment});
+ return {openingCash:50000,restrictedCash:20000,reserveFloor:20000,replacementCost:500000,commonsPledged:false,months:[m(20000,10000,15000,10000,30000),m(75000,0,30000,10000),m(90000,0,35000,10000)],loan:{principal:30000,fee:1000,month:0,payments:[0,16000,16000]},reviews:{entity:false,contracts:false,books:false,liabilities:false,rights:false,repayment:false,terms:false,owner:false}};
+}
+function capitalTest(){
+ const f=capitalFixture(),r=capitalDesk(f),checks=[];
+ const ok=(n,v)=>{if(!v)throw Error(n);checks.push(n)};
+ const reject=(n,s)=>{let failed=false;try{capitalDesk(s)}catch{failed=true}ok(n,failed)};
+ ok("restricted cash excluded",r.restrictedCashExcluded===20000&&r.baseline.rows[0].closingUnrestrictedCash===0);
+ ok("baseline reserve gap",r.baseline.peakReserveGap===20000);
+ ok("loan net fee proceeds",r.financed.rows[0].netLoanProceeds===29000);
+ ok("loan costs include fee",r.loanFinancingCost===3000);
+ ok("financed closing cash lower by full financing cost",r.financed.closingCash===r.baseline.closingCash-3000);
+ ok("downside reserve failure",r.downside.peakReserveGap===34500&&r.downside.closingCash===-14500);
+ ok("advances excluded from operating coverage proxy",r.baseline.operatingCashProxy===60000);
+ ok("no debt coverage represented as null",r.baseline.coverageProxy===null);
+ ok("no collateral from replacement memo",r.replacementCostMemo===500000&&r.collateralValue===null);
+ ok("all reviews missing",r.missingReviews.length===8);
+ ok("review does not authorize loan",!capitalDesk({...f,reviews:Object.fromEntries(Object.keys(f.reviews).map(k=>[k,true]))}).submissionAuthorized);
+ ok("deterministic",JSON.stringify(r)===JSON.stringify(capitalDesk(f)));
+ reject("commons pledge refused",{...f,commonsPledged:true});
+ reject("restricted cash exceeds cash",{...f,restrictedCash:50001});
+ reject("incomplete repayment refused",{...f,loan:{...f.loan,payments:[0,100,100]}});
+ reject("payment before borrowing refused",{...f,loan:{...f.loan,month:2}});
+ reject("negative cost refused",{...f,months:[{...f.months[0],directCosts:-1},...f.months.slice(1)]});
+ reject("unrecognized input refused",{...f,personalName:"private"});
+ return {checks,receipt:r};
+}
+const $=x=>document.getElementById(x),usd=x=>x===null?"N/A":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(x/100);function run(){try{const r=capitalDesk(JSON.parse($("input").value));$("rows").replaceChildren();for(let i=0;i<r.baseline.rows.length;i++){const tr=document.createElement("tr");for(const v of [i+1,usd(r.baseline.rows[i].closingUnrestrictedCash),usd(r.financed.rows[i].closingUnrestrictedCash),usd(r.downside.rows[i].closingUnrestrictedCash)]){const td=document.createElement("td");td.textContent=v;tr.append(td)}$("rows").append(tr)}$("result").textContent=["Baseline peak reserve gap: "+usd(r.baseline.peakReserveGap),"Financed peak reserve gap: "+usd(r.financed.peakReserveGap),"Downside peak reserve gap: "+usd(r.downside.peakReserveGap),"New financing cost: "+usd(r.loanFinancingCost),"Financed operating cash / debt service proxy: "+(r.financed.coverageProxy===null?"N/A":r.financed.coverageProxy.toFixed(2)+"x"),"Missing reviews: "+r.missingReviews.join(", "),r.disposition].join("\n");$("status").textContent="Scenario calculated; no approval inferred."}catch(e){$("rows").replaceChildren();$("result").textContent="";$("status").textContent="HOLD: "+e.message}}$("reset").onclick=()=>{$("input").value=JSON.stringify(capitalFixture(),null,2);run()};$("run").onclick=run;$("reset").click();</script></html>
