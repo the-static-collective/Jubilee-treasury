@@ -1,0 +1,241 @@
+{
+  "schema": "fourfold.first-fruits/v1",
+  "date": "2026-11-29",
+  "status": "candidate draft copy; not approved public cards or quote",
+  "offers": [
+    {
+      "id": "WR01",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Recover a WordPress website",
+        "summary": "Have a site backup or files but no working website? We can assess the supplied archive and reconstruct an agreed staging site.",
+        "inputs": "One supplied archive, database export, media, licensed plugins and authorized staging",
+        "deliverables": "Staged restore for agreed pages; navigation/form checks, issue list and rollback notes",
+        "acceptance": "Working agreed routes and owner-approved smoke test; report missing assets",
+        "limitations": "Missing database or licenses may require separate work. No live cutover without permission."
+      },
+      "internal": {
+        "evidence": "E-WEB; previously observed successful synthetic native WordPress CI; independent concept demo not verified live this pass",
+        "buyer": "D09; architecture and engineering firms, small nonprofits",
+        "price": "$350 D09 advertised budget; scope after archive inspection",
+        "proximity": "D1",
+        "next": "Inspect complete archive and license inventory; restore one disposable site."
+      }
+    },
+    {
+      "id": "WR03",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Finish or repair your WordPress site",
+        "summary": "Resolve a bounded list of defects without turning a repair into an uncontrolled rebuild.",
+        "inputs": "Prioritized defects, approved staging, backup and theme/plugin information",
+        "deliverables": "Reproduced and repaired agreed defects, regression notes and rollback instructions",
+        "acceptance": "Each agreed defect retested or documented as blocked",
+        "limitations": "No unlimited maintenance, licenses or live changes without approval."
+      },
+      "internal": {
+        "evidence": "E-WEB; synthetic CMS and browser tests, historical professional production experience may be stated privately",
+        "buyer": "D10; agencies and small businesses",
+        "price": "$300 D10 advertised budget; finite defect list",
+        "proximity": "D1",
+        "next": "Reproduce a finite defect list in staging with rollback."
+      }
+    },
+    {
+      "id": "WR02",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Convert an existing site to WordPress",
+        "summary": "Preserve the content and intended appearance of an existing site while enabling owner editing.",
+        "inputs": "Authorized site snapshot, page inventory, design assets and feature list",
+        "deliverables": "One representative editable template/page first; agreed migration, redirects and handoff separately scoped",
+        "acceptance": "Owner edits representative page and approves parity criteria",
+        "limitations": "No promise of exact parity for unreviewed plugins, commerce or custom integrations."
+      },
+      "internal": {
+        "evidence": "E-WEB; synthetic migration/restore demonstration; professional experience human-attested",
+        "buyer": "D06; website owners and agencies",
+        "price": "$1,500 D06 advertised budget; agree pages/features before fixed quote",
+        "proximity": "D1",
+        "next": "Inventory target pages and functionality; agree finite migration."
+      }
+    },
+    {
+      "id": "DR01",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Turn scattered documents into structured data",
+        "summary": "Convert a representative set of PDFs or spreadsheets into a consistent, source-linked export.",
+        "inputs": "Authorized text-layer documents or spreadsheets, required fields and sample records",
+        "deliverables": "CSV/XLSX sample, field map, row counts and unresolved-field list",
+        "acceptance": "Accepted rows traceable to source; agreed schema and counts reconcile",
+        "limitations": "Scanned OCR, inaccessible links and whole-corpus manual cleanup separately scoped."
+      },
+      "internal": {
+        "evidence": "E-DATA; ALEX.2 BOOKROOM V01 source inspected, synthetic PALIMPSEST",
+        "buyer": "D11; property managers, archives and small teams",
+        "price": "$200 D11 advertised budget; bounded pilot",
+        "proximity": "D1",
+        "next": "Extract a representative text-layer batch; reconcile rows and source references."
+      }
+    },
+    {
+      "id": "DR02",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Clean and reconcile duplicate records",
+        "summary": "Produce one reviewable set of records while retaining original identities and every proposed merge.",
+        "inputs": "Authorized representative records, vendor identifiers, duplicate rules",
+        "deliverables": "Normalized sample, permanent vendor-associated IDs, merge log and exceptions",
+        "acceptance": "Every merge reversible from log; ambiguous matches held for review",
+        "limitations": "No silent destructive merges or guessed values; actual matching accuracy depends on sample."
+      },
+      "internal": {
+        "evidence": "E-DATA; Institutional Refinery 14 historical isolated-JS synthetic assertions, not real property matching proof",
+        "buyer": "D12; likely related D11 buyer, unconfirmed; property and catalog teams",
+        "price": "$100 D12 advertised pilot; sample size agreed",
+        "proximity": "D1",
+        "next": "Review a fictional merge log against approved identity rules; then pilot."
+      }
+    },
+    {
+      "id": "AR05",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Plan a safe website or archive migration",
+        "summary": "Understand what must move, what could break and how to recover before undertaking a full migration.",
+        "inputs": "Authorized inventory or representative export and target constraints",
+        "deliverables": "Inventory, mapping gaps, risk register, recovery sequence and phased scope",
+        "acceptance": "Owner verifies inventory and accepts next decision; unknowns explicit",
+        "limitations": "Assessment not complete migration, formal security audit or restoration guarantee."
+      },
+      "internal": {
+        "evidence": "E-WEB/E-DATA; CRATER synthetic restore; V02 source recovery",
+        "buyer": "D01 D02 D03; historical societies, nonprofits and libraries",
+        "price": "Quote after sample; paid assessment distinct from full project",
+        "proximity": "D1",
+        "next": "Inventory an authorized sample and produce recovery options."
+      }
+    },
+    {
+      "id": "AR02",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Recover an editable publication",
+        "summary": "Reconstruct a representative page or section of a legacy publication into an agreed editable format.",
+        "inputs": "Authorized source file/pages, desired format and visual reference",
+        "deliverables": "Editable sample and fidelity comparison; larger edition separately scoped",
+        "acceptance": "Client checks text, layout and editability",
+        "limitations": "No perfect fidelity or OCR claim for unseen material."
+      },
+      "internal": {
+        "evidence": "GOLD VEINS V04/V05/V06; source routes for page intake, composition, translation; sample recovery pending",
+        "buyer": "Publishers, local historians, churches",
+        "price": "Sample-specific quote",
+        "proximity": "D1",
+        "next": "Recover one editable publication sample and compare fidelity."
+      }
+    },
+    {
+      "id": "OP14",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Build a small owner-maintainable web intake",
+        "summary": "Give a small organization a clear web presence and a simple way to receive requests.",
+        "inputs": "Approved copy, branding, owner account, request fields and privacy constraints",
+        "deliverables": "Bounded small site and intake flow with owner editing/handoff",
+        "acceptance": "Owner edits page and receives test request",
+        "limitations": "No payment, sensitive data or CRM integration unless separately scoped."
+      },
+      "internal": {
+        "evidence": "Pies/Static web routes, operator-reported; live endpoint recheck failed",
+        "buyer": "Local artisans, small service businesses and community organizations",
+        "price": "Quote after page and intake scope",
+        "proximity": "D1",
+        "next": "Agree small site scope and rehearse owner editing/intake."
+      }
+    },
+    {
+      "id": "OP13",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Set up a local document assistant",
+        "summary": "Explore local retrieval-assisted chat on compatible hardware using a small approved document collection.",
+        "inputs": "Compatible device, approved corpus, local model and access boundary",
+        "deliverables": "Local setup, source-linked retrieval demonstration and backup guide",
+        "acceptance": "Known questions retrieve expected sources; offline check on target device",
+        "limitations": "No guarantee of model accuracy, hardware compatibility or enterprise security; no confidential corpus by default."
+      },
+      "internal": {
+        "evidence": "Nebula core source previously inspected; exact collaborator delivery unverified; private source not shared",
+        "buyer": "Small teams, independent researchers, libraries",
+        "price": "Paid setup assessment and bounded pilot after compatibility review",
+        "proximity": "D1",
+        "next": "Confirm hardware; retrieve from one authorized corpus on local model."
+      }
+    },
+    {
+      "id": "ST06",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Make a music video from approved media",
+        "summary": "Assemble a music-driven video using existing authorized footage and a clear creative brief.",
+        "inputs": "Approved song and media, target duration, format and rights",
+        "deliverables": "Short rough-cut sample and edit/source list; full video separately scoped",
+        "acceptance": "Playback, intended timing and human visual approval",
+        "limitations": "No free-total-cost guarantee, automatic generated footage or rights transfer."
+      },
+      "internal": {
+        "evidence": "W09 local FFmpeg film assembly; W10 review; no new render or audition",
+        "buyer": "Independent musicians, labels and small organizations",
+        "price": "Quote after 30-second sample and revision scope",
+        "proximity": "D1",
+        "next": "Render rights-cleared 30-second local sample before full quote."
+      }
+    },
+    {
+      "id": "ST07",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Review and improve an existing video",
+        "summary": "Identify passages that need attention and propose a specific revision rather than replacing the whole video.",
+        "inputs": "Authorized video and edit intent, source/edit manifest if available",
+        "deliverables": "Timestamped review, proposed treatment and one agreed comparison",
+        "acceptance": "Human review of flagged windows and before/after timing",
+        "limitations": "Heuristic metrics do not determine artistic quality; no modification of originals."
+      },
+      "internal": {
+        "evidence": "W10 Weakest Window Doctor source inspected, no fresh playback/quality proof",
+        "buyer": "Independent musicians, video editors and agencies",
+        "price": "Quote for one video and bounded edit",
+        "proximity": "D1",
+        "next": "Review one authorized video and compare one bounded edit."
+      }
+    },
+    {
+      "id": "ED01",
+      "publication": "HOLD",
+      "publicDraft": {
+        "title": "Produce a source-linked research brief",
+        "summary": "Turn a focused question into a concise evidence-backed dossier with uncertainties visible.",
+        "inputs": "Question, agreed sources, audience and scope",
+        "deliverables": "Cited findings, source list, conflicts and unresolved questions",
+        "acceptance": "Reviewer can follow sources and inspect limits",
+        "limitations": "No regulated professional advice, exhaustive search or guaranteed certainty."
+      },
+      "internal": {
+        "evidence": "ALEX.2 V01 and source-recovery V02/V18; independent source-linked research practice",
+        "buyer": "Nonprofits, researchers, small organizations",
+        "price": "Quote per bounded question and evidence depth",
+        "proximity": "D1",
+        "next": "Agree one bounded question and source coverage."
+      }
+    }
+  ],
+  "nonclaims": [
+    "No automatic publishing; separate individual editorial approval required.",
+    "No public endpoint recheck succeeded during this pass. No claim that public candidates are inaccessible to normal browsers.",
+    "No new buyer contact or proposal submission; account-specific data excluded.",
+    "Existing source evidence and observed prior checks, no donor execution."
+  ]
+}
