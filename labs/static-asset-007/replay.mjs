@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {resolve} from 'node:path';
+import {verifyCompost} from './compost.mjs';
+const pins=[["../static-asset-006/harvest.mjs","4808edbf00001a6720a762a70730a7ef9bf26aae"],["../static-asset-005/germination.mjs","8109a714d4747d01f376bc50a16d10336b14a23a"],["../static-asset-003/compositions.json","a72bb69bb77e37cdd1e2449232ecb2f0102a7825"],["../field-desk-001/index.html","8b508cf29700e071c49cddd93f63dbe85ab6b2d7"],["../static-asset-002/catalog.json","4cc70d3726857c6547733ce3f8e35b7ed2e22e99"]];
+const hash=b=>createHash('sha1').update('blob '+b.length).update(Buffer.from([0])).update(b).digest('hex');
+const read=p=>readFileSync(new URL(p,import.meta.url));
+for(const [p,blob] of pins)if(hash(read(p))!==blob)throw Error('HOLD: source pin '+p);
+if(process.argv.length!==3)throw Error('Supply pinned public DANDELION worktree');
+const d=readFileSync(resolve(process.argv[2],'labs/dandelion-005/direct-harvest.json'));if(hash(d)!=='9ddf93c9eab02dc9bf3d18fca31117823b9e767b')throw Error('HOLD: demand snapshot mismatch');
+const he=await import('../static-asset-006/harvest.mjs'),eng=await import('../static-asset-005/germination.mjs');
+const field=new Function(read(pins[3][0]).toString('utf8').split('<script>')[1].split('\nconst fields=')[0]+'\nreturn {fieldDesk,deskTest};')();
+console.log(JSON.stringify(verifyCompost(JSON.parse(read(pins[2][0])),eng,field,he,JSON.parse(read(pins[4][0])),JSON.parse(d)),null,2));
