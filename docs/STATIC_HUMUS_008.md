@@ -1,0 +1,14 @@
+# STATIC ASSET 008 — HUMUS / tested learning returns to the soil
+
+Parent COMPOST 007 at cf6d336e6e76ee49f793acc25d03593fce6461a9. Recover the four existing return tickets, not a new archive, general learning engine or canon. Follow owner-local recovery practice and GRAFT source boundaries. Public inputs only; no private source pointers or corpus copied.
+
+## Four experiments
+1. Negative mapping observation -> bounded regression. Authored first-match control vs ambiguity-hold candidate using exact normalized ASCII labels. Development fixture has three queries; additional challenge fixture has four. Across seven queries, control makes three unsupported ambiguous assignments, candidate holds all three. Both correctly resolve two unique matches and hold two missing results. Candidate output unchanged when record order reversed in both suites. This is a new bounded candidate rule, not an actual donor bug reproduction, external holdout, semantic identity resolver, production accuracy or causal productivity estimate.
+2. Duplicate method -> replay original HARVEST exact-content grouping. Two artifact aliases become one group while two attributable observation links remain. Inherited invariant, not new algorithm, release or measured maintenance savings.
+3. Partial workshop -> replay original HARVEST outcome guard. Four acknowledged acts remain; two explicitly fulfilled outcomes with supplied records; zero fulfilled when outcome observations removed. Inherited invariant, not completion of the workshop.
+4. Unattributed idea -> retirement remains HOLD: owner authorization, dependencies and retention not reviewed. No deletion or disposal performed.
+
+Each experiment binds to a corresponding COMPOST return ticket and exact review reference. Missing or mismatched reviews, duplicate experiments, arbitrary experiment code and claimed admissions fail. The bounded fixture permits only four predefined experiment routes. Three candidate lessons remain unadmitted; seven other remnants remain unreviewed. No source-owner adoption or automatic feedback into a live system.
+
+## Reproduce
+Run node labs/static-asset-008/replay.mjs /pinned/dandelion-worktree. Six exact local source blobs plus one exact public donor blob checked before loading original engines. 27 new assertions and 112 inherited assertions passed in isolated JS. Dedicated native CI added. No donor matcher executed; no changes to original COMPOST, HARVEST, GERMINATION or Field Desk. Synthetic results only; no private data, actual economic activity, share issuance, measured capacity addition, valuation, actual retirement, deployment or merge. Test success is not rights clearance, evidence authentication, production readiness or owner admission. The next step is independently reviewed application to a real bounded task, not automatic promotion.

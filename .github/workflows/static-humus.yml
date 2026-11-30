@@ -1,0 +1,22 @@
+name: STATIC HUMUS 008
+on:
+  pull_request:
+    paths:
+      - 'labs/static-asset-008/**'
+      - '.github/workflows/static-humus.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          ref: 642273217239971cda0343d663387b673d1eb822
+          path: _humus_demand
+          persist-credentials: false
+      - run: node labs/static-asset-008/replay.mjs _humus_demand
