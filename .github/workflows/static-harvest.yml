@@ -1,0 +1,17 @@
+name: STATIC HARVEST 006
+on:
+  pull_request:
+    paths:
+      - 'labs/static-asset-006/**'
+      - '.github/workflows/static-harvest.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node labs/static-asset-006/replay.mjs
