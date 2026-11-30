@@ -1,0 +1,262 @@
+{
+  "schema": "static-asset-1",
+  "id": "sa-001-maddlib",
+  "name": "MADDlib Trust Machine",
+  "revision": "TELEIOS 037",
+  "sourceOwner": "the-static-collective/trust",
+  "sourceRef": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+  "sources": [
+    {
+      "id": "license",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": "LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "level": "license_text_observed"
+    },
+    {
+      "id": "compiler",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": "apps/maddlib/compiler.mjs",
+      "blob": "38a35abe7d7a7f39f6d2f68cc0758a5f29f09654",
+      "level": "source_observed"
+    },
+    {
+      "id": "teleios",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": "apps/maddlib/teleios.mjs",
+      "blob": "95972fec680a61004199566f2951fb5bedd0fdee",
+      "level": "source_observed"
+    },
+    {
+      "id": "synaxis",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": "apps/maddlib/synaxis.mjs",
+      "blob": "2095a8bcccf8fe6899f8ddfbc14d2065f1061b4a",
+      "level": "source_observed"
+    },
+    {
+      "id": "kairos",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": "apps/maddlib/kairos.mjs",
+      "blob": "317e10e67154b892a3d6add969f8de7ef6e48475",
+      "level": "source_observed"
+    },
+    {
+      "id": "dialectica",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": "apps/maddlib/dialectica.mjs",
+      "blob": "1ed779d5e018b5ae52c39fe9651c3f50c1af61fc",
+      "level": "source_observed"
+    },
+    {
+      "id": "portico",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": "apps/maddlib/portico.html",
+      "blob": "560d8c4ed48ccba97ad6c872912b7020372529a8",
+      "level": "source_observed"
+    },
+    {
+      "id": "tests",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": "apps/maddlib/teleios.test.mjs",
+      "blob": "81413af267cf8d1724c18cae900456871600247a",
+      "level": "source_observed"
+    },
+    {
+      "id": "workflow",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": ".github/workflows/maddlib.yml",
+      "blob": "3d752fd7bb57a4d4ef67413b494301b122765d17",
+      "level": "source_observed"
+    },
+    {
+      "id": "lineage",
+      "repository": "the-static-collective/trust",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "path": "docs/MADDLIB.md",
+      "blob": "473600db03dd65bee95da0da5d9e15e19e1fa674",
+      "level": "source_observed"
+    },
+    {
+      "id": "rhizome",
+      "repository": "the-static-collective/Jubilee-treasury",
+      "commit": "d03fcdca7bb6aa4b7d1879e832d36424d20302d0",
+      "path": "docs/RHIZOME_SHARES_001_003.md",
+      "blob": "fba8c1f9f4c9c69bdc322133acb4990997ddd4ea",
+      "level": "source_observed"
+    },
+    {
+      "id": "metabolism",
+      "repository": "the-static-collective/Jubilee-treasury",
+      "commit": "d03fcdca7bb6aa4b7d1879e832d36424d20302d0",
+      "path": "docs/METABOLISM_001.md",
+      "blob": "0f19bdce9884b4ed1b2a363db64c55d9f16e55bc",
+      "level": "source_observed"
+    },
+    {
+      "id": "lvs",
+      "repository": "the-static-collective/Jubilee-treasury",
+      "commit": "d03fcdca7bb6aa4b7d1879e832d36424d20302d0",
+      "path": "docs/LVS_LEV_FIRST_FRUITS_001.md",
+      "blob": "81abf8af923e09aaa2ab030306958be745e75949",
+      "level": "source_observed"
+    }
+  ],
+  "ci": [
+    {
+      "id": "maddlib-ci",
+      "source": "workflow",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "run": 46336072172,
+      "conclusion": "success"
+    },
+    {
+      "id": "trust-ci",
+      "source": "workflow",
+      "commit": "cbff6c4f4feb8dda831e866eab34e380c069feb1",
+      "run": 46336072131,
+      "conclusion": "success"
+    }
+  ],
+  "commons": {
+    "license": "Apache-2.0",
+    "evidence": "license",
+    "status": "license_text_observed",
+    "scope": "Only material validly covered by the license; contributor, third-party and release-specific coverage remains to be checked.",
+    "exclusiveRightsCreated": false,
+    "pledgeAllowed": false
+  },
+  "capabilities": [
+    {
+      "id": "drafting",
+      "description": "Structured discussion-draft compiler",
+      "sources": [
+        "compiler",
+        "portico"
+      ],
+      "limits": "Not legal drafting approval or execution"
+    },
+    {
+      "id": "comparison",
+      "description": "Source-linked comparative review and hypothetical scenarios",
+      "sources": [
+        "dialectica"
+      ],
+      "limits": "Not source authentication or legal opinion"
+    },
+    {
+      "id": "planning",
+      "description": "Dependency-aware formation discussion agenda",
+      "sources": [
+        "kairos"
+      ],
+      "limits": "Not legal prerequisites or formation authorization"
+    },
+    {
+      "id": "packet",
+      "description": "Repeatable institutional review packet and exact comparison",
+      "sources": [
+        "teleios",
+        "tests"
+      ],
+      "limits": "Plaintext; not anonymization or legal certification"
+    },
+    {
+      "id": "continuity",
+      "description": "Encrypted local project snapshot and recovery",
+      "sources": [
+        "synaxis",
+        "portico"
+      ],
+      "limits": "Browser and independent security review outstanding"
+    }
+  ],
+  "registers": {
+    "root": {
+      "status": "proposal_only",
+      "hypothesis": {
+        "founderBps": 1000,
+        "stewardshipBps": 9000
+      },
+      "issuer": null,
+      "holderEvidence": null,
+      "issuedLegalShares": 0
+    },
+    "fruit": {
+      "status": "hold",
+      "policy": "metabolism",
+      "actualContracts": [],
+      "actualReceipts": [],
+      "actualAllocations": [],
+      "additionalFounderDividendAllowed": false
+    },
+    "witness": {
+      "status": "unverified_contributor_chain",
+      "contributions": []
+    },
+    "meaning": {
+      "status": "hold",
+      "capacityDeclarations": [],
+      "exchanges": []
+    },
+    "seed": {
+      "status": "proposal_only",
+      "proposals": [
+        {
+          "id": "seed-field-pilot",
+          "purpose": "Rights-cleared technical review-packet pilot; no legal advice or sensitive client records"
+        }
+      ]
+    },
+    "perennial": {
+      "status": "proposal_only",
+      "steward": null,
+      "successor": null,
+      "authorityCarrier": null
+    }
+  },
+  "services": [
+    {
+      "id": "svc-packet",
+      "capability": "packet",
+      "scope": "Configure and demonstrate review-packet workflow with synthetic or approved nonsensitive data",
+      "acceptance": "Repeatable packet export and explicit limitations",
+      "state": "hold"
+    },
+    {
+      "id": "svc-workshop",
+      "capability": "drafting",
+      "scope": "Technical orientation and workflow training; refer legal questions to qualified professionals",
+      "acceptance": "Participant can repeat local workflow",
+      "state": "hold"
+    },
+    {
+      "id": "svc-continuity",
+      "capability": "continuity",
+      "scope": "Technical evaluation of snapshot export and recovery using synthetic data",
+      "acceptance": "Exact recovery and documented platform limitations",
+      "state": "hold"
+    }
+  ],
+  "gates": [
+    "Verify contributor identities, rights and applicable license scope",
+    "Independent browser and security review",
+    "Independent legal and tax review; establish actual operator and permitted scope",
+    "Confirm prospective customer, capacity, consent, acceptance criteria and agreed terms",
+    "Keep actual contracts, obligations and settled receipts in restricted independent records"
+  ],
+  "valuation": null,
+  "collateralValue": null,
+  "transferAuthorized": false,
+  "shareIssuanceAuthorized": false,
+  "operationsAuthorized": false
+}
