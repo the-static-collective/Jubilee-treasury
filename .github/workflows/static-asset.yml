@@ -1,0 +1,28 @@
+name: Static Asset specimen
+on:
+  pull_request:
+    paths:
+      - 'labs/static-asset-001/**'
+      - '.github/workflows/static-asset.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/trust
+          ref: cbff6c4f4feb8dda831e866eab34e380c069feb1
+          path: _static_asset_trust
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d03fcdca7bb6aa4b7d1879e832d36424d20302d0
+          path: _static_asset_parent
+          persist-credentials: false
+      - run: node labs/static-asset-001/replay.mjs _static_asset_trust _static_asset_parent
