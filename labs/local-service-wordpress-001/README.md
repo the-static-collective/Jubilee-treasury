@@ -31,3 +31,14 @@ For the public homepage phone checks, install Python Playwright and Chromium, th
 ## Printable site cards
 
 The [optional six-card print pack](print-pack/) generates a one-page PDF with a direct QR and readable URL for an owner-approved, live site. It runs offline and is separate from the theme. Use the reserved-domain demo until a real destination is approved and verified.
+
+## Optional: carry one opportunity into Invitation Chain
+
+After a meeting, turn only an **approved** task into a short public invitation. State what someone can do, whether it is paid or volunteer, and the time or deadline the organizer actually confirmed. Leave “maybe” work and disputed or unassigned items in the private follow-through list. Never paste private notes, personal contacts, exact private addresses, or sensitive details into an invitation.
+
+1. At [Invitation Chain](https://abundent.org/invites/), create a link from the approved public wording and choose the stated timing. **Copy the shareable link**, not the composer address or a public thread. It starts with the Invitation Chain address followed by #i=, and anyone with it can read the words.
+2. In the WordPress page editor, insert **Meeting to Momentum: One Open Invitation** after the relevant update. Replace the fictional headline, type and details; paste the copied link into **Open the invitation**; remove the editor note. The pattern is optional and its button has no destination until you paste one. If there is no approved invitation, leave the block out.
+3. Give readers a public way to return an offer or question (the organization's contact page, or reply to the original newsletter). Invitation Chain prepares a response; it does not deliver it to the organizer. Open the exact copied URL in a fresh tab and check the text and timing before publishing the page. For email, paste that same link into the reviewed newsletter draft.
+4. When the opening closes, remove or update the block and tell the organizer. Removing it does not recall links already shared. A public conversation, if wanted, is an independent opt-in action in webZ; this theme does not publish posts there, store replies or add a backend.
+
+The WordPress smoke test creates two **local-only fictional** pages and checks the unlinked default and a saved link built with the pinned webZ engine. It never posts, opens the fixture link, or contacts Invitation Network.

@@ -9,6 +9,7 @@ FILES = frozenset({
     "style.css", "theme.json", "parts/header.html", "parts/footer.html",
     "templates/index.html", "templates/page.html", "templates/front-page.html",
     "patterns/auto-repair.php", "patterns/appliance-repair.php", "patterns/septic-service.php",
+    "patterns/one-open-invitation.php",
 })
 
 def package(source, destination):

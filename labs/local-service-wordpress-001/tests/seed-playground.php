@@ -27,6 +27,25 @@ foreach ($expected as $slug => $name) {
     ], true);
     jubilee_smoke_require(is_int($ids[$slug]) && $ids[$slug] > 0, 'Could not create page: ' . $slug);
 }
+$invite = $registry->get_registered('jubilee-local-service/one-open-invitation');
+jubilee_smoke_require(is_array($invite), 'Optional invitation pattern not registered');
+$ids['invitation-draft'] = wp_insert_post([
+    'post_title' => 'Unlinked fictional invitation fixture', 'post_type' => 'page',
+    'post_status' => 'publish', 'post_content' => $invite['content'],
+], true);
+$edited_invite = str_replace(
+    'class="wp-block-button__link wp-element-button"',
+    'class="wp-block-button__link wp-element-button" href="' . esc_url($jubilee_invitation_url) . '"',
+    $invite['content'], $link_edits
+);
+jubilee_smoke_require($link_edits === 1, 'Expected exactly one editable invite button');
+$ids['invitation-linked'] = wp_insert_post([
+    'post_title' => 'Linked fictional invitation fixture', 'post_type' => 'page',
+    'post_status' => 'publish', 'post_content' => $edited_invite,
+], true);
+foreach (['invitation-draft', 'invitation-linked'] as $case) {
+    jubilee_smoke_require(is_int($ids[$case]) && $ids[$case] > 0, 'Could not save ' . $case);
+}
 update_option('blogname', 'Jubilee local smoke test');
 update_option('show_on_front', 'page');
 update_option('page_on_front', $ids['auto-repair']);

@@ -26,7 +26,8 @@ class ThemePackage(unittest.TestCase):
                 names = set(archive.namelist())
                 self.assertIn(f"{SLUG}/style.css", names)
                 self.assertIn(f"{SLUG}/templates/index.html", names)
-                self.assertEqual(len([n for n in names if "/patterns/" in n]), 3)
+                self.assertIn(f"{SLUG}/patterns/one-open-invitation.php", names)
+                self.assertEqual(len([n for n in names if "/patterns/" in n]), 4)
                 self.assertIsNone(archive.testzip())
             self.assertEqual(hashlib.sha256(one.read_bytes()).digest(),
                              hashlib.sha256(two.read_bytes()).digest())
