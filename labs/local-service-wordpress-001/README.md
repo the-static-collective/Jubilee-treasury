@@ -27,3 +27,7 @@ Run `python3 -B -m unittest discover -s tests -v` for the package contract.
 For a real WordPress integration check, install the official `@wp-playground/cli@3.1.71` outside this repo and run `python3 tests/smoke.py --cli /path/to/wp-playground-cli`. It starts a disposable instance on a local port, uploads and activates the ZIP, inserts the three registered patterns, serves them through WordPress, and checks that edited page content renders. It does not publish to a host.
 
 For the public homepage phone checks, install Python Playwright and Chromium, then add `--phone` to the same smoke command (or specify an existing browser with `--chromium /path/to/chromium`). The phone test opens all three demos at 320px and 390px, checks their first call action and actual dialer link, and fails on horizontal overflow, undersized call targets, browser errors or third-party requests. It does not dial the demo number or verify Site Editor interactions. A real-device, screen-reader and editor walkthrough still belongs in staging.
+
+## Printable site cards
+
+The [optional six-card print pack](print-pack/) generates a one-page PDF with a direct QR and readable URL for an owner-approved, live site. It runs offline and is separate from the theme. Use the reserved-domain demo until a real destination is approved and verified.
