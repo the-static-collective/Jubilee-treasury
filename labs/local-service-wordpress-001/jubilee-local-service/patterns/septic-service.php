@@ -5,22 +5,22 @@
  * Categories: featured, about
  */
 ?>
-<!-- wp:group {"align":"wide","backgroundColor":"fog","style":{"spacing":{"padding":{"top":"2.25rem","bottom":"2.25rem","left":"1.5rem","right":"1.5rem"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignwide has-fog-background-color has-background" style="padding-top:2.25rem;padding-right:1.5rem;padding-bottom:2.25rem;padding-left:1.5rem">
+<!-- wp:group {"align":"wide","backgroundColor":"fog","style":{"spacing":{"padding":{"top":"1.5rem","bottom":"1.5rem","left":"1.5rem","right":"1.5rem"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide has-fog-background-color has-background" style="padding-top:1.5rem;padding-right:1.5rem;padding-bottom:1.5rem;padding-left:1.5rem">
 <!-- wp:paragraph -->
 <p><strong>Fictional demo · Prairie Lantern Septic</strong></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Know who to call before the tank is overdue.</h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Ask about routine pumping and availability. Have the property ZIP code and tank location handy.</p>
-<!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+12025550103">Call the shop (demo number)</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+12025550103">Call to check availability (demo)</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
+<!-- wp:paragraph -->
+<p>Have the property ZIP code and what you need: pumping or a portable restroom rental.</p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 

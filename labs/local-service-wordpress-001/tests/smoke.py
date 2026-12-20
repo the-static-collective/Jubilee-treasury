@@ -18,6 +18,8 @@ def main():
     p.add_argument("--cli", default="wp-playground-cli")
     p.add_argument("--wp", default="6.6")
     p.add_argument("--port", type=int, default=19466)
+    p.add_argument("--phone", action="store_true", help="Run mobile Chromium checks too")
+    p.add_argument("--chromium", help="Optional path to an installed Chromium browser")
     args = p.parse_args()
     base = f"http://127.0.0.1:{args.port}"
     with tempfile.TemporaryDirectory(prefix="jubilee-wp-smoke-") as tmp:
@@ -45,20 +47,23 @@ def main():
                         time.sleep(0.7)
                 else:
                     raise RuntimeError("Playground startup timed out")
-                for slug, heading, phone, hours in [
-                    ("auto-repair", "Straightforward auto care", "2025550101", "8 a.m."),
-                    ("appliance-repair", "Get the everyday essentials", "2025550102", "9 a.m."),
-                    ("septic-service", "Know who to call", "2025550103", "8 a.m."),
+                for slug, heading, phone, hours, action in [
+                    ("auto-repair", "Straightforward auto care", "2025550101", "8 a.m.", "Call to schedule service (demo)"),
+                    ("appliance-repair", "Get the everyday essentials", "2025550102", "9 a.m.", "Call with your appliance model (demo)"),
+                    ("septic-service", "Know who to call", "2025550103", "8 a.m.", "Call to check availability (demo)"),
                 ]:
                     url = base + ("/" if slug == "auto-repair" else f"/?page_id={result['ids'][slug]}")
                     html = get(url)
-                    for needle in ("<main", "Fictional demo", heading, f"tel:+1{phone}", hours):
+                    for needle in ("<main", "Fictional demo", heading, f"tel:+1{phone}", hours, action):
                         if needle not in html:
                             raise AssertionError(f"{slug}: rendered output missing {needle!r}")
                     if html.count("<h1") != 1:
                         raise AssertionError(f"{slug}: expected exactly one H1")
                     print(f"PASS {slug}: rendered demo and contact")
                 print(f"PASS WordPress {result['version']}: ZIP activation and owner content edit")
+                if args.phone:
+                    from phone import check_phone
+                    check_phone(base, result["ids"], executable=args.chromium)
             except Exception:
                 log.seek(0)
                 print(log.read())

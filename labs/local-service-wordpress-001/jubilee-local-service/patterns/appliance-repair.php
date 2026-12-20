@@ -5,22 +5,22 @@
  * Categories: featured, about
  */
 ?>
-<!-- wp:group {"align":"wide","backgroundColor":"fog","style":{"spacing":{"padding":{"top":"2.25rem","bottom":"2.25rem","left":"1.5rem","right":"1.5rem"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignwide has-fog-background-color has-background" style="padding-top:2.25rem;padding-right:1.5rem;padding-bottom:2.25rem;padding-left:1.5rem">
+<!-- wp:group {"align":"wide","backgroundColor":"fog","style":{"spacing":{"padding":{"top":"1.5rem","bottom":"1.5rem","left":"1.5rem","right":"1.5rem"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide has-fog-background-color has-background" style="padding-top:1.5rem;padding-right:1.5rem;padding-bottom:1.5rem;padding-left:1.5rem">
 <!-- wp:paragraph -->
 <p><strong>Fictional demo · Copper Kettle Appliance Repair</strong></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Get the everyday essentials running again.</h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Call with the appliance type, make and model. We&#x27;ll confirm whether we can help before scheduling.</p>
-<!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+12025550102">Call the shop (demo number)</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+12025550102">Call with your appliance model (demo)</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
+<!-- wp:paragraph -->
+<p>Find the model number on the appliance label. Call with that number and what went wrong.</p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 
