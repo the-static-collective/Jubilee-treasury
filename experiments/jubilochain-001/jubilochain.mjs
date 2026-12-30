@@ -1,4 +1,4 @@
-// JUBILOCHAIN 001 - bounded federation specimen; Node.js 20+, no dependencies.
+// JUBILOCHAIN 001 - bounded federation specimen; Node.js 22+, no dependencies.
 import { generateKeyPairSync, createHash, createPublicKey, randomBytes, sign, verify } from 'node:crypto';
 import { resolveTxt } from 'node:dns/promises';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
@@ -14,7 +14,7 @@ const canonical = x => {
 };
 const hash = x => createHash('sha256').update(canonical(x)).digest('hex');
 const require = (ok, msg) => { if (!ok) throw Error(msg); };
-const fields = (o, keys) => o && Object.getPrototypeOf(o) === Object.prototype && Object.keys(o).sort().join(',') === keys.sort().join(',');
+const fields = (o, keys) => o && Object.getPrototypeOf(o) === Object.prototype && JSON.stringify(Object.keys(o).sort()) === JSON.stringify([...keys].sort());
 const domainOK = d => typeof d === 'string' && d.length <= 253 && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(d);
 const hex = s => typeof s === 'string' && /^[0-9a-f]{64}$/.test(s);
 export function identity() {
@@ -30,7 +30,7 @@ function authentic(e) {
     const k=createPublicKey(e.key);
     return fields(e,['body','key','signature']) && k.asymmetricKeyType==='ed25519' &&
       k.export({type:'spki',format:'pem'}).toString()===e.key &&
-      verify(null,Buffer.from(canonical(e.body)),k,Buffer.from(e.signature,'base64'));
+      verify(null,Buffer.from(canonical(e.body)),k,Buffer.from(e.signature,'base64')) && Buffer.from(e.signature,'base64').toString('base64')===e.signature;
   } catch { return false; }
 }
 export function challenge(domain, key, now=Date.now()) {
@@ -50,13 +50,13 @@ export const txtValue = c => 'jubilo-v1='+hash(c);
 
 // Static, manually admitted operators, not weighted by domains. Epoch rotation is out of scope.
 export function genesis(members) {
-  require(Array.isArray(members)&&members.length===4,'four operators required');
-  const roster=members.map(m=>({id:hash(m.key),key:m.key})).sort((a,b)=>a.id.localeCompare(b.id));
-  require(new Set(roster.map(m=>m.id)).size===4 && roster.every(m=>createPublicKey(m.key).asymmetricKeyType==='ed25519'),'distinct Ed25519 keys required');
-  return {protocol:'jubilo/001',epoch:0,quorum:3,roster};
+  require(Array.isArray(members)&&members.length===5,'five operators required');
+  const roster=members.map(m=>({id:hash(m.key),key:m.key})).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  require(new Set(roster.map(m=>m.id)).size===5 && roster.every(m=>createPublicKey(m.key).asymmetricKeyType==='ed25519'),'distinct Ed25519 keys required');
+  return {protocol:'jubilo/002',epoch:0,quorum:4,roster};
 }
 function validGenesis(g) {
-  require(fields(g,['protocol','epoch','quorum','roster'])&&g.protocol==='jubilo/001'&&g.epoch===0&&g.quorum===3,'invalid genesis');
+  require(fields(g,['protocol','epoch','quorum','roster'])&&g.protocol==='jubilo/002'&&g.epoch===0&&g.quorum===4,'invalid genesis');
   require(canonical(genesis(g.roster))===canonical(g),'invalid roster');
 }
 export function event(who, network, operation, subject, evidence, status='reported') {
@@ -77,7 +77,7 @@ export function block(g, chain, events) {
 }
 function validateBlock(g, chain, b) {
   require(canonical(block(g,chain,b.events))===canonical(b),'invalid block');
-  const ids=[...chain.flatMap(c=>c.block.events),...b.events].map(hash);
+  const ids=[...chain.flatMap(c=>c.block.events),...b.events].map(e=>hash({key:e.key,body:e.body}));
   require(new Set(ids).size===ids.length,'replayed event');
 }
 // Local sign-once journal, single writer only. Never copy an operator secret to another node.
@@ -95,7 +95,7 @@ export function validateChain(g,chain) {
   validGenesis(g);
   const accepted=[];
   for(const c of chain) {
-    require(fields(c,['block','votes'])&&Array.isArray(c.votes)&&c.votes.length<=4,'invalid certificate');
+    require(fields(c,['block','votes'])&&Array.isArray(c.votes)&&c.votes.length<=5,'invalid certificate');
     validateBlock(g,accepted,c.block);
     const ids=new Set();
     const body={type:'jubilo/vote/1',network:hash(g),height:c.block.height,block:hash(c.block)};
@@ -117,23 +117,23 @@ export function publish(bundle, trustedGenesisHash, dir, domain) {
   mkdirSync(join(dir,'.well-known'),{recursive:true});
   const put=(path, data)=>{const temp=path+'.tmp';writeFileSync(temp,data);renameSync(temp,path);};
   put(join(dir,'ledger.json'),canonical(b));
-  put(join(dir,'.well-known','jubilee.json'),canonical({protocol:'jubilo/001',domain,network:trustedGenesisHash,ledger:'/ledger.json',seed:'/seed.json',mode:'specimen'}));
+  put(join(dir,'.well-known','jubilee.json'),canonical({protocol:'jubilo/002',domain,network:trustedGenesisHash,ledger:'/ledger.json',seed:'/seed.json',mode:'specimen'}));
   put(join(dir,'seed.json'),canonical({genesis:b.genesis,chain:b.chain}));
   put(join(dir,'index.html'),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Jubilee garden</title><style>body{font:18px system-ui;max-width:42rem;margin:10vh auto;padding:1rem;background:#f3f1e7;color:#23352c}a{color:#245b42}</style><h1>A fallow field, returned to use.</h1><p>Jubilochain experimental public record. No token, payment, or custody. Signed statements are not proof of physical delivery.</p><p>Checkpoint count: '+b.chain.length+'</p><p><a href="ledger.json">Public ledger</a> · <a href="seed.json">Portable seed</a> · <a href=".well-known/jubilee.json">Node manifest</a></p></html>');
 }
 export async function demo(dir) {
   require(!existsSync(dir),'choose a fresh demo directory');
   mkdirSync(dir,{recursive:true});
-  const nodes=Array.from({length:4},identity), g=genesis(nodes), network=hash(g);
+  const nodes=Array.from({length:5},identity), g=genesis(nodes), network=hash(g);
   let count=0;
   const check=(name,fn)=>{fn();count++;console.log('PASS '+name);};
   const e=event(nodes[0],network,'UNLOCK',hash('synthetic-fragment'),hash('synthetic-match'),'unverified');
   const b=block(g,[],[e]);
-  const v=nodes.slice(0,3).map((n,i)=>vote(g,[],b,n,join(dir,'votes-'+i)));
+  const v=nodes.slice(0,4).map((n,i)=>vote(g,[],b,n,join(dir,'votes-'+i)));
   const chain=[{block:b,votes:v}], bundle={genesis:g,chain};
-  check('three independent simulated keys certify',()=>assert(validateChain(g,chain)));
-  check('two votes refused',()=>assert.throws(()=>validateChain(g,[{block:b,votes:v.slice(0,2)}])));
-  check('duplicate vote refused',()=>assert.throws(()=>validateChain(g,[{block:b,votes:[v[0],v[0],v[1]]}])));
+  check('four distinct simulated keys certify',()=>assert(validateChain(g,chain)));
+  check('three votes refused',()=>assert.throws(()=>validateChain(g,[{block:b,votes:v.slice(0,3)}])));
+  check('duplicate vote refused',()=>assert.throws(()=>validateChain(g,[{block:b,votes:[v[0],v[0],v[1],v[2]]}])));
   check('tampered claim refused',()=>{const bad=structuredClone(chain);bad[0].block.events[0].body.operation='RECOVER';assert.throws(()=>validateChain(g,bad));});
   check('outsider vote refused',()=>assert.throws(()=>vote(g,[],b,identity(),join(dir,'outsider'))));
   check('conflicting same-height vote refused after restart',()=>{const other=block(g,[],[event(nodes[1],network,'RECOVER',hash('other'),hash('evidence'))]);assert.throws(()=>vote(g,[],other,nodes[0],join(dir,'votes-0')));});
@@ -142,9 +142,14 @@ export async function demo(dir) {
   const next=block(g,chain,[event(nodes[1],network,'PROPAGATE',hash('seed'),hash('demo'))]);
   const second={block:next,votes:nodes.slice(1).map((n,i)=>vote(g,chain,next,n,join(dir,'votes-'+(i+1))))};
   const final={genesis:g,chain:[...chain,second]};
-  check('founder absent, three survivors certify next block',()=>assert(validateChain(g,final.chain)));
-  publish(final,network,join(dir,'garden'),'garden.example');
-  check('cold restore from public seed',()=>assert.deepEqual(restore(JSON.parse(readFileSync(join(dir,'garden','seed.json'),'utf8')),network),final));
+  check('founder absent, four survivors certify next block',()=>assert(validateChain(g,final.chain)));
+  check('two unavailable operators halt new certificates',()=>assert.throws(()=>validateChain(g,[...chain,{block:next,votes:second.votes.slice(0,3)}])));
+  check('all pairs of four-of-five quorums intersect in at least three keys',()=>{const sets=nodes.map((_,i)=>nodes.filter((_,j)=>i!==j).map(n=>n.id));for(const a of sets)for(const b of sets)assert(a.filter(k=>b.includes(k)).length>=3);});
+  check('old three-of-five genesis refused',()=>assert.throws(()=>validateChain({...g,quorum:3},[])));
+  check('alternate base64 encoding refused',()=>{const bad=structuredClone(b);bad.events[0].signature+='=';assert.throws(()=>validateChain(g,[{block:bad,votes:v}]));});
+  for(let i=0;i<5;i++)publish(final,network,join(dir,'garden-'+i),'garden-'+i+'.example');
+  check('five gardens restore identical history',()=>{for(let i=0;i<5;i++)assert.deepEqual(restore(JSON.parse(readFileSync(join(dir,'garden-'+i,'seed.json'),'utf8')),network),final);});
+  check('cold restore from public seed',()=>assert.deepEqual(restore(JSON.parse(readFileSync(join(dir,'garden-4','seed.json'),'utf8')),network),final));
   const c=challenge('garden.example',nodes[1].key);
   const proof=await domainProof(c,Date.now(),async()=>[[txtValue(c)]]);
   check('DNS adapter fixture explicitly simulated',()=>assert(proof.simulated));
