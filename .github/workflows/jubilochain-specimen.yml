@@ -1,0 +1,20 @@
+name: Jubilochain specimen
+on:
+  push:
+    branches: [experiment/jubilochain-001-fallow-web]
+  pull_request:
+    paths:
+      - 'experiments/jubilochain-001/**'
+      - '.github/workflows/jubilochain-specimen.yml'
+permissions:
+  contents: read
+jobs:
+  five-gardens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/jubilochain-001/jubilochain.mjs demo "$RUNNER_TEMP/jubilo-five"
