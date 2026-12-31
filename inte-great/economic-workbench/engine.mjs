@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 const HERE=dirname(fileURLToPath(import.meta.url)), ROOT=resolve(HERE,'../..');
 const TREASURY='66837f2f50f8084ed23f6bb1b0676f696e15e9a2';
@@ -89,7 +89,28 @@ async function nurseryRehearse(){
  if(control.conditionalRoutes!==0||control.realSettlementCents!==0)throw Error('Corruption control failed');
  return {schema:'jubilee.nursery-crossing/v1',mode:'SYNTHETIC_RESEARCH',gap,request,packet,verified,returned,corruptionControl:control,actualSettlementCents:0,authority:'none',disposition:'HOLD'};
 }
-function stemBuild(a){
+// Imported receipt hashes are integrity checks, never proof of author identity.
+// The independently pinned manifest authenticates only the three known tissue files.
+const carrierNames=['tool.c','tool','plan.json','receipt.json','tissue/manifest.json','tissue/grammar.py','tissue/interpreter.py','tissue/fabricator.py'];
+function inspectCarrier(c){
+ bounded(c,900000);
+ if(!object(c)||c.schema!=='jubilee.carpstem-carrier/v1'||c.mode!=='SYNTHETIC_RESEARCH'||c.authority!=='none'||c.disposition!=='HOLD'||c.admitted!==false||!object(c.files)||Object.keys(c.files).length!==carrierNames.length||!object(c.proof)||!object(c.request))throw Error('Invalid held carrier');
+ const bytes=Object.create(null);
+ for(const name of carrierNames){
+  const f=c.files[name];
+  if(!object(f)||typeof f.base64!=='string'||f.base64.length>180000||typeof f.sha256!=='string'||! /^[a-f0-9]{64}$/.test(f.sha256))throw Error('Invalid carrier file '+name);
+  const b=Buffer.from(f.base64,'base64');
+  if(b.length>128*1024||b.toString('base64')!==f.base64||sha(b)!==f.sha256)throw Error('Carrier file integrity failure: '+name);
+  bytes[name]=b;
+ }
+ if(sha(bytes['tissue/manifest.json'])!==TISSUE)throw Error('Untrusted inherited tissue anchor');
+ const manifest=JSON.parse(bytes['tissue/manifest.json'].toString('utf8'));
+ for(const name of ['grammar.py','interpreter.py','fabricator.py'])if(sha(bytes['tissue/'+name])!==manifest.sha256[name])throw Error('Untrusted inherited organ '+name);
+ const proof=JSON.parse(bytes['receipt.json'].toString('utf8')),plan=JSON.parse(bytes['plan.json'].toString('utf8'));
+ if(canonical(proof)!==canonical(c.proof)||proof.schema!=='carpstem.specialization-receipt/v1'||proof.authority!=='none'||proof.manifest_sha256!==TISSUE||proof.specimen.native_sha256!==sha(bytes.tool)||proof.specimen.native_source_sha256!==sha(bytes['tool.c'])||canonical(plan)!==canonical(proof.specimen.plan)||canonical(c.request.program)!==canonical(proof.specimen.program)||canonical(c.request.examples)!==canonical(proof.specimen.observations.map(({values,expected})=>({values,expected}))))throw Error('Carrier proof mismatch');
+ return {bytes,report:{schema:'jubilee.carrier-inspection/v1',carrierId:'sha256:'+sha(canonical(c)),tissueAnchor:TISSUE,fileCount:carrierNames.length,integrity:'MATCH',tissueIdentity:'PINNED_MATCH',originAuthentication:'NOT_ESTABLISHED',importedBinaryExecuted:false,authority:'none',disposition:'HOLD'}};
+}
+function stemBuild(a,parent=null){
  if(process.env.ECON_ENABLE_FABRICATION!=='1')throw new Unavailable('Set ECON_ENABLE_FABRICATION=1 in trusted local runtime to allow temporary native compilation');
  const root=donor('ECON_STATIC_OS',CARPSTEM);
  if(!object(a.program)||!Array.isArray(a.examples)||a.examples.length<2||a.examples.length>16)throw Error('Provide a typed CARPSTEM program and 2–16 independent expected examples');
@@ -98,7 +119,13 @@ function stemBuild(a){
  const tmp=mkdtempSync(resolve(tmpdir(),'econ-carpstem-'));
  try{
  const input=resolve(tmp,'request.json'),output=resolve(tmp,'carrier');writeFileSync(input,JSON.stringify(request),{flag:'wx',mode:0o600});
- const argv=['-I','-B',resolve(root,'scripts/carpstem-differentiate.py'),resolve(root,'carpstem/tissue'),TISSUE,input,output,'--allow-effect','LOCAL_READ','--allow-effect','LOCAL_COMPUTE','--allow-effect','CREATE_LOCAL_ARTIFACT','--allow-effect','COMPILE_SEED'];
+ let tissue=resolve(root,'carpstem/tissue');
+ if(parent){
+  const checked=inspectCarrier(parent);
+  tissue=resolve(tmp,'inherited-tissue');mkdirSync(tissue);
+  for(const name of ['manifest.json','grammar.py','interpreter.py','fabricator.py'])writeFileSync(resolve(tissue,name),checked.bytes['tissue/'+name],{flag:'wx',mode:0o600});
+ }
+ const argv=['-I','-B',resolve(root,'scripts/carpstem-differentiate.py'),tissue,TISSUE,input,output,'--allow-effect','LOCAL_READ','--allow-effect','LOCAL_COMPUTE','--allow-effect','CREATE_LOCAL_ARTIFACT','--allow-effect','COMPILE_SEED'];
  const raw=execFileSync('python3',argv,{encoding:'utf8',timeout:120000,maxBuffer:1024*1024,stdio:['ignore','pipe','pipe'],cwd:tmp});
  const proof=JSON.parse(raw);
  if(proof.schema!=='carpstem.specialization-receipt/v1'||proof.manifest_sha256!==TISSUE||proof.authority!=='none'||proof.specimen.observations.length!==a.examples.length)throw Error('Unexpected native fabrication receipt');
@@ -106,7 +133,7 @@ function stemBuild(a){
   const b=readFileSync(resolve(output,name));if(b.length>128*1024)throw Error('Carrier file budget');files[name]={sha256:sha(b),base64:b.toString('base64')};
  }
  if(files.tool.sha256!==proof.specimen.native_sha256||files['tool.c'].sha256!==proof.specimen.native_source_sha256||files['tissue/manifest.json'].sha256!==TISSUE)throw Error('Carrier receipt mismatch');
- return {schema:'jubilee.carpstem-carrier/v1',mode:'SYNTHETIC_RESEARCH',authority:'none',disposition:'HOLD',platform:{os:process.platform,arch:process.arch},request,proof,files,nativeExecuted:true,admitted:false,notes:'Temporary native compile and independent examples; portable bytes only, never automatically installed or executed from an imported receipt.'};
+ return {schema:'jubilee.carpstem-carrier/v1',mode:'SYNTHETIC_RESEARCH',authority:'none',disposition:'HOLD',platform:{os:process.platform,arch:process.arch},request,proof,files,parentCarrierId:parent?'sha256:'+sha(canonical(parent)):null,tissueOrigin:parent?'VERIFIED_INHERITED_BYTES':'PINNED_STATIC_OS_CHECKOUT',nativeExecuted:true,admitted:false,notes:'Temporary native compile and independent examples; portable bytes only, never automatically installed or executed from an imported receipt.'};
  }finally{rmSync(tmp,{recursive:true,force:true});}
 }
 async function nurseryCycle(){
@@ -137,10 +164,12 @@ const tools=[
  {name:'nursery_rehearse',description:'Run original Jubilee missing-verb detection, GRAFT artifact construction, native verification and CONCORD reentry, with corruption control.',inputSchema:blank,example:{},sources:nurserySources,call:nurseryRehearse},
  {name:'carpstem_build',description:'Explicitly compile bounded typed arithmetic/Boolean program with original Static OS CARPSTEM, independent examples and portable carrier. Requires trusted local enablement; temporary filesystem and compiler effects.',inputSchema:objSchema({program:jsonObject,examples:{type:'array',items:jsonObject,minItems:2,maxItems:16}},['program','examples']),example:{program:{schema:'carpstem.program/v1',inputs:['int','int'],tokens:['arg1','arg0','sub']},examples:[{values:[0,1],expected:1},{values:[3,1],expected:-2}]},sources:stemSources,call:stemBuild},
  {name:'nursery_cycle',description:'Native GRAFT artifact return opens a conditional CONCORD route; Static OS fabricates a reusable signed route-delta instrument and runs independent controls. Explicit fabrication opt-in required.',inputSchema:blank,example:{},sources:[...nurserySources,...stemSources],call:nurseryCycle},
+ {name:'carrier_inspect',description:'Verify portable carrier bytes and independently pinned tissue identity; no imported execution or author authentication.',inputSchema:objSchema({carrier:jsonObject},['carrier']),example:{},sources:stemSources,call:async a=>inspectCarrier(a.carrier).report},
+ {name:'carrier_descend',description:'Use verified inherited tissue to compile a new bounded instrument, with new independent examples. Never execute imported binary. Explicit local fabrication opt-in required.',inputSchema:objSchema({carrier:jsonObject,program:jsonObject,examples:{type:'array',items:jsonObject,minItems:2,maxItems:16}},['carrier','program','examples']),example:{},sources:stemSources,call:async a=>stemBuild(a,a.carrier)},
  {name:'matter_idea_compose',description:'Native Mattercraft/Ideacraft distinction: consumptive material and nonconsumptive creative descent. Does not create rights, inventory or currency.',inputSchema:objSchema({profileId:{type:'string'},topic:{type:'string',maxLength:240},claimedWood:{type:'integer'},observedWood:{type:'integer'},proposedBurn:{type:'integer'},expression:{type:'string'}}),example:{claimedWood:42,observedWood:39,proposedBurn:4,expression:'panels'},sources:[w('bridge/harmony/craft-economy.mjs')],call:async a=>(await webz()).composeMatterIdeaCraft(a)},
  {name:'matter_idea_verify',description:'Verify the native craft candidate hash; integrity only, not actual production or rights.',inputSchema:objSchema({candidate:jsonObject},['candidate']),example:{},sources:[w('bridge/harmony/craft-economy.mjs')],call:async a=>({valid:await (await webz()).verifyMatterIdeaCraft(a.candidate)})}
 ];
-export function catalog(){return {schema:'jubilee.economic-workbench.catalog/v1',mode:'SYNTHETIC_RESEARCH',instruments:tools.map(({call,...x})=>({...x,requires:x.name==='nursery_cycle'?'ECON_NURSERY + ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.name==='nursery_rehearse'?'ECON_NURSERY':x.name==='carpstem_build'?'ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.sources[0].repo==='GRAFT'?'ECON_GRAFT':x.sources[0].repo==='webZ'?'ECON_WEBZ':'Treasury checkout',authority:'none'})),threads:[
+export function catalog(){return {schema:'jubilee.economic-workbench.catalog/v1',mode:'SYNTHETIC_RESEARCH',instruments:tools.map(({call,...x})=>({...x,requires:x.name==='nursery_cycle'?'ECON_NURSERY + ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.name==='nursery_rehearse'?'ECON_NURSERY':['carpstem_build','carrier_descend'].includes(x.name)?'ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.name==='carrier_inspect'?'No external donor required':x.sources[0].repo==='GRAFT'?'ECON_GRAFT':x.sources[0].repo==='webZ'?'ECON_WEBZ':'Treasury checkout',authority:'none'})),threads:[
  {name:'PENNY / PUDDLE',kind:'conservation and circulation',state:'native research engines',source:t('labs/penny-puddle-008/README.md')},
  {name:'Mattercraft / Ideacraft',kind:'material and cultural transformation',state:'native proposal adapter',source:w('docs/HARMONY-MATTER-IDEA-CRAFT-004.md')},
  {name:'UNFUTURES',kind:'productive metabolism',state:'native planner adapter',source:g('docs/UNFUTURES-003.md')},
@@ -192,4 +221,4 @@ export async function workflow(spec){
  }
  return receipt({schema:'jubilee.economic-workbench.workflow/v1',mode:'SYNTHETIC_RESEARCH',authority:'none',input:spec,status,error,steps});
 }
-export const examples={nursery:{steps:[{id:'crossing',tool:'nursery_rehearse'}]},nativeNursery:{steps:[{id:'cycle',tool:'nursery_cycle'}]},craft:{steps:[{id:'craft',tool:'matter_idea_compose',args:{expression:'panels'}},{id:'verify',tool:'matter_idea_verify',args:{candidate:{$ref:'craft'}}}]},production:{steps:[{id:'fixture',tool:'production_fixture'},{id:'plan',tool:'production_plan',args:{fixture:{$ref:'fixture'}}},{id:'shadow',tool:'production_shadow',args:{fixture:{$ref:'fixture'}}}]},harvest:{steps:[{id:'fixture',tool:'production_fixture'},{id:'harvest',tool:'production_harvest',args:{fixture:{$ref:'fixture'}}}]},concord:{steps:[{id:'cards',tool:'concord_fixture'},{id:'plan',tool:'concord_plan',args:{fixture:{$ref:'cards'}}}]}};
+export const examples={inheritance:{steps:[{id:'parent',tool:'carpstem_build',args:{program:{schema:'carpstem.program/v1',inputs:['int','int'],tokens:['arg0','arg1','add']},examples:[{values:[2,3],expected:5},{values:[-2,3],expected:1}]}},{id:'inspection',tool:'carrier_inspect',args:{carrier:{$ref:'parent'}}},{id:'child',tool:'carrier_descend',args:{carrier:{$ref:'parent'},program:{schema:'carpstem.program/v1',inputs:['int','int'],tokens:['arg0','arg1','min']},examples:[{values:[2,3],expected:2},{values:[-2,3],expected:-2}]}}]},nursery:{steps:[{id:'crossing',tool:'nursery_rehearse'}]},nativeNursery:{steps:[{id:'cycle',tool:'nursery_cycle'}]},craft:{steps:[{id:'craft',tool:'matter_idea_compose',args:{expression:'panels'}},{id:'verify',tool:'matter_idea_verify',args:{candidate:{$ref:'craft'}}}]},production:{steps:[{id:'fixture',tool:'production_fixture'},{id:'plan',tool:'production_plan',args:{fixture:{$ref:'fixture'}}},{id:'shadow',tool:'production_shadow',args:{fixture:{$ref:'fixture'}}}]},harvest:{steps:[{id:'fixture',tool:'production_fixture'},{id:'harvest',tool:'production_harvest',args:{fixture:{$ref:'fixture'}}}]},concord:{steps:[{id:'cards',tool:'concord_fixture'},{id:'plan',tool:'concord_plan',args:{fixture:{$ref:'cards'}}}]}};
