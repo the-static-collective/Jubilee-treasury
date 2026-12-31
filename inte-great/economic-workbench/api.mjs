@@ -7,6 +7,7 @@ import {reserveReplay,fixture as photosynthesisFixture,photosynthesis} from './p
 import {metabolize} from './metabolism.mjs';
 import {cultureMetabolism} from './culture-metabolism.mjs';
 import {atlas,routes} from './ecology.mjs';
+import {openHome,readHome,updateHome,listHomes,navigateHome} from './home.mjs';
 import {workspace} from './workspace.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
@@ -35,6 +36,11 @@ export const extraTools=[
  {name:'culture_metabolism',description:'Run the source-pinned eleven-repository CANNON return loop from descendant-derived topic. Explicit local opt-in, Node 24 and installed donor dependencies required.',inputSchema:schema({recordId:{type:'string'},steps:{type:'array',items:{type:'string'}}},['recordId','steps'])},
  {name:'ecology_atlas',description:'Inspect typed transformation edges, registered tools, owner boundaries and unresolved contracts.',inputSchema:schema()},
  {name:'ecology_routes',description:'Discover bounded hypothetical paths from available types to a goal type; no automatic execution or argument binding.',inputSchema:schema({available:{type:'array',items:{type:'string'}},goal:{type:'string'},maxDepth:{type:'integer',minimum:0,maximum:8}},['available','goal'])},
+ {name:'home_open',description:'Create an explicit synthetic participant home; no authenticated account or external effects.',inputSchema:schema({participant:{type:'string'},settlement:{type:'string'},role:{type:'string',enum:['human','ai','cooperative']}},['participant','settlement','role'])},
+ {name:'home_read',description:'Replay and inspect a selected immutable home revision.',inputSchema:schema({recordId:{type:'string'}},['recordId'])},
+ {name:'home_update',description:'Save explicit participant changes as a descendant revision; competing branches are preserved.',inputSchema:schema({recordId:{type:'string'},events:{type:'array',items:{type:'object'}}},['recordId','events'])},
+ {name:'home_list',description:'Discover locally observed participant home heads, including divergent revisions.',inputSchema:schema()},
+ {name:'home_navigate',description:'Discover possible economic routes from inspected home references and explicitly declared additional types.',inputSchema:schema({recordId:{type:'string'},goal:{type:'string'},additionalTypes:{type:'array',items:{type:'string'}},maxDepth:{type:'integer'}},['recordId','goal'])},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -70,6 +76,11 @@ export async function dispatch(name,args={}){
  case 'culture_metabolism':return cultureMetabolism(args);
  case 'ecology_atlas':return atlas(toolList());
  case 'ecology_routes':return routes(args,toolList());
+ case 'home_open':return openHome(args);
+ case 'home_read':return readHome(args.recordId);
+ case 'home_update':return updateHome(args);
+ case 'home_list':return listHomes();
+ case 'home_navigate':return navigateHome(args,toolList());
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
