@@ -1,0 +1,43 @@
+// CARPCOIN grammar candidate. Registry of distinct owner laws, not a shared mint.
+const base='https://github.com/the-static-collective/';
+const t='Jubilee-treasury/blob/66837f2f50f8084ed23f6bb1b0676f696e15e9a2/';
+const p='Jubilee-treasury/blob/a36777cb87bcfb6b7706b910ba18c4c4b24c73a3/';
+const h='HUMKIN/blob/b1a08b1e29879b90575a4722ede186bb36d860e2/apps/android/app/src/main/java/org/abundent/humkinradio/';
+const src=(path)=>base+path;
+const entries=[
+ {id:'PENNY',kind:'backed-claim',unit:'penny-unit',state:'NATIVE_SYNTHETIC',owner:'Jubilee Treasury',formation:'Witnessed work creates pending allocation; independently attested physical custody and holder acceptance release active units.',circulation:'Dual consent; work and box provenance preserved.',consumption:'Surrender and redemption retire units; shortages freeze, not erase claims.',backing:'Separately witnessed physical pennies; signed assertions are not physical proof.',source:src(p+'docs/PENNY-WORK-MATTER-014.md')},
+ {id:'PUDDLE',kind:'composition',unit:null,state:'NATIVE_SYNTHETIC',owner:'Jubilee Treasury',formation:'No issue. Discover tender feasibility across reported balances.',circulation:'Merchant-confirmed split tender or eligible single source; no balance merger.',consumption:'External settlement remains separate.',backing:'Existing source-specific reported balances; no invented liquidity.',source:src(t+'labs/puddle-001/README.md')},
+ {id:'HUM',kind:'participatory-access',unit:'local-HUM',state:'SOURCE_RULE_PROJECTION',owner:'HUMKIN Android',formation:'Qualified listening: 3 at 10 minutes; 1 each at 30, 50, 80 minutes; daily maximum 6.',circulation:'Nontransferable local credit, not Station Guilds HUM.',consumption:'Ordinary recording 1; current single 2; acquisition owner logic remains separate.',backing:'Cultural access within local game; no cash redemption asserted.',source:src(h+'HumEconomy.java')},
+ {id:'NuCARP',kind:'generative-circulation',unit:null,state:'HISTORICAL_INTENT',owner:'Unresolved',formation:'User described Dec 5 2026: practical tangibles, external funding for fabrication/distribution, internal reward spawned from manifested creative capacity.',circulation:'Intended in-network use; exact transfer policy unresolved.',consumption:'Unresolved',backing:'Network productive capacity concept; no guarantee, rate or enforceable claim established.',source:null},
+ {id:'LUMEN',kind:'participatory',unit:null,state:'HISTORICAL_CONCEPT',owner:'Unresolved',formation:'Resource/labor/participation recognition concept; exact gate unresolved.',circulation:'Unresolved',consumption:'Unresolved',backing:'Unresolved',source:null},
+ {id:'LUX',kind:'impact-recognition',unit:null,state:'HISTORICAL_PROPOSAL',owner:'Unresolved',formation:'Prior proof-of-impact proposal; independent assessment and issuance authority unresolved.',circulation:'Unresolved',consumption:'Unresolved',backing:'Unresolved',source:null},
+ {id:'CARPENZYME',kind:'productive-capability',unit:null,state:'CANDIDATE_RELATION',owner:'GRAFT / Static OS / workbench',formation:'Candidate instrument and tissue records from native fabrication; no token issuance.',circulation:'Carpollination copies held capabilities; no transfer of legal rights.',consumption:'Executable use is distinct from destruction; resource dependencies remain typed.',backing:'Native receipts and independently pinned tissue; capacity not a financial guarantee.',source:src('Jubilee-treasury/pull/95')},
+ {id:'LABOR_WRIT',kind:'obligation',unit:null,state:'HISTORICAL_CONCEPT',owner:'Unresolved',formation:'Voluntary typed work commitment; not completed work.',circulation:'Unresolved; cannot infer transferability of personal obligations.',consumption:'Performance, acceptance, release and termination rules unresolved.',backing:'Explicit commitment, not automatic money or ownership.',source:null},
+ {id:'MATTER',kind:'physical-resource',unit:null,state:'NATIVE_PLANNING',owner:'UNFUTURES / Mattercraft',formation:'Typed lots and proposed transformations; no stock admitted by planning.',circulation:'Resource, quantity, location and provenance remain explicit.',consumption:'Typed recipe inputs consumed in synthetic planning; real custody separately witnessed.',backing:'Physical availability must be separately evidenced.',source:src('GRAFT/blob/b89f737490cea77869e18b85602b33f06a4e51c9/unfutures/generator.mjs')},
+ {id:'FRUIT',kind:'creative-output',unit:null,state:'CANDIDATE_RELATION',owner:'Productive Nursery / Ideacraft',formation:'Held cultural artifact from source computation.',circulation:'Reproduction does not establish ownership or license.',consumption:'No universal depletion rule; rights and actual use separately governed.',backing:'Artifact bytes and provenance, not guaranteed economic value.',source:src('Jubilee-treasury/pull/95')},
+ {id:'ROOT',kind:'productive-ancestry',unit:null,state:'CANDIDATE_RELATION',owner:'Productive Nursery',formation:'Parent/descendant lineage claims.',circulation:'Portable source coordinates and inspection receipts.',consumption:'No fungibility or retirement inferred.',backing:'Verified byte identity is not author authentication.',source:src('Jubilee-treasury/pull/95')},
+ {id:'CARPKNOX',kind:'reserve-policy',unit:null,state:'HISTORICAL_INTENT',owner:'Unresolved',formation:'Dec 5 user intent: preserve received external value as corpus; distinguish backing from productive circulation.',circulation:'No operational withdrawal or leverage policy established.',consumption:'Unresolved.',backing:'Actual reserves, claims, exposure and encumbrances must be separately evidenced.',source:null},
+ {id:'CARPRESERVE',kind:'backing-policy',unit:null,state:'HISTORICAL_PROPOSAL',owner:'Unresolved',formation:'Previously proposed committed backing separated from permanent corpus.',circulation:'No automatic claim creation.',consumption:'Unresolved.',backing:'Guarantee, redemption and general credibility must remain separate.',source:null},
+ {id:'GGC',kind:'measurement',unit:null,state:'NATIVE_RESEARCH',owner:'Economic Workbench',formation:'Six-dimensional capacity observation.',circulation:'Portable evidence cuts, not balances.',consumption:'No issuance or redemption.',backing:'Scenario projections and held records; unobserved dimensions remain null.',source:src('Jubilee-treasury/pull/95')}
+];
+export function speciesCatalog(){return {schema:'jubilee.carpcoin.species/v1',authority:'none',grammarNotCurrency:true,universalConversion:null,species:structuredClone(entries),note:'Historical intent and proposed relations do not establish owner rules or real rights.'};}
+export function humPreview({previousMask,qualifiedTodayMs,currentSingle=false}){
+ if(!Number.isSafeInteger(previousMask)||previousMask<0||previousMask>15||!Number.isSafeInteger(qualifiedTodayMs)||qualifiedTodayMs<0||typeof currentSingle!=='boolean')throw Error('Invalid local HUM preview inputs');
+ const minutes=[10,30,50,80],awards=[3,1,1,1];let mask=0,award=0;
+ for(let i=0;i<4;i++){if(qualifiedTodayMs>=minutes[i]*60000){mask|=1<<i;if(!(previousMask&(1<<i)))award+=awards[i];}}
+ return {schema:'jubilee.hum-rule-preview/v1',source:src(h+'HumEconomy.java'),implementation:'JS_PROJECTION_NOT_NATIVE_ANDROID_WALLET',newAwards:award,newMask:(previousMask|mask)&15,price:currentSingle?2:1,actualIssued:0,authority:'none'};
+}
+// A proposed crossing retains independently typed legs, not a conversion or balance.
+export function crossingProposal({legs}){
+ if(!Array.isArray(legs)||legs.length<2||legs.length>8)throw Error('Supply 2–8 explicit legs');
+ const ids=new Set();
+ const result=legs.map(l=>{
+ if(!l||Object.keys(l).some(k=>!['id','species','quantity','unit','sourceRef','from','to'].includes(k))||typeof l.id!=='string'||!l.id||ids.has(l.id)||!entries.some(e=>e.id===l.species)||!Number.isSafeInteger(l.quantity)||l.quantity<=0||!['unit','sourceRef','from','to'].every(k=>typeof l[k]==='string'&&l[k].length>0&&l[k].length<=160)||l.from===l.to)throw Error('Invalid typed crossing leg');
+ const s=entries.find(e=>e.id===l.species);ids.add(l.id);
+ if(s.unit&&l.unit!==s.unit)throw Error('Unit differs from source species');
+ if(['measurement','composition','reserve-policy','backing-policy'].includes(s.kind))throw Error('This species is not a transferable quantity');
+ if(s.id==='HUM')throw Error('Local HUM is nontransferable');
+ return {...l,owner:s.owner,ruleState:s.state,sourceVerified:false,consentVerified:false,disposition:'HOLD'};
+ });
+ return {schema:'jubilee.carpcoin.crossing-proposal/v1',legs:result,authority:'none',disposition:'HOLD',rate:null,actualSettlement:0,actualIssued:0,notice:'No conversion, reserve encumbrance, ownership, or obligation inferred. Each owner must separately accept or refuse.'};
+}
