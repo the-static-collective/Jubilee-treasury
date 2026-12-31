@@ -176,3 +176,24 @@ test('metabolism: real descendant bytes and source lineage',async()=>{
  await assert.rejects(()=>metabolize({recordId:p.recordId,steps:['execute']},store));
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('OOZE: shared grammar, local differentiation, protected floors and cold replay',async()=>{
+ if(!process.env.ECON_GRAFT)return;
+ const {fixtures,explore,compare,preserve,reenter}=await import('./ooze.mjs');
+ const pair=fixtures(),result=await compare(pair);
+ assert.ok(result.onlyLeft.includes('repair-story/slot'));
+ assert.ok(result.onlyRight.includes('listening-map/slot'));
+ assert.equal(result.left.actualStockCreated,0);
+ assert.equal(result.left.protectedGoalsNotMetAtBaseline.length,0);
+ const blocked=structuredClone(pair.left);blocked.protectedLots[0].quantity=2;
+ const loss=await explore(blocked);
+ assert.equal(loss.probes.find(p=>p.output.resource==='repair-story').status,'HOLD_UNREACHABLE');
+ const noHeat=structuredClone(pair.left);noHeat.fixture.inventory=noHeat.fixture.inventory.filter(l=>l.resource!=='heat');
+ assert.ok((await explore(noHeat)).probes.every(p=>p.status==='HOLD_PROTECTED_GOAL'));
+ const dir=mkdtempSync(join(tmpdir(),'ooze-'));
+ try{const store=workspace(dir);await assert.rejects(()=>preserve({spec:pair.left,confirm:false},store));
+ const saved=await preserve({spec:pair.left,confirm:true},store);
+ const fresh=await reenter({recordId:saved.id},workspace(dir));
+ assert.equal(fresh.field.fieldId,result.left.fieldId);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
