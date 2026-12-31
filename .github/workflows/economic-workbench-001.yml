@@ -30,6 +30,7 @@ jobs:
           git -C "$RUNNER_TEMP/graft" worktree add --detach "$RUNNER_TEMP/nursery" 94a49c4e28e4d49d4b7f80ee5ecb78f28c1334c9
           git clone https://github.com/the-static-collective/static-os.git "$RUNNER_TEMP/static-os"
           git -C "$RUNNER_TEMP/static-os" checkout --detach 906518c0f90fc1d4006284b47ccf943e72093623
+          git worktree add --detach "$RUNNER_TEMP/penny" a36777cb87bcfb6b7706b910ba18c4c4b24c73a3
       - name: Native donor tests
         run: |
           export ECON_GRAFT="$RUNNER_TEMP/graft"
@@ -37,6 +38,7 @@ jobs:
           export ECON_NURSERY="$RUNNER_TEMP/nursery"
           export ECON_STATIC_OS="$RUNNER_TEMP/static-os"
           export ECON_ENABLE_FABRICATION=1
+          export ECON_PENNY="$RUNNER_TEMP/penny"
           node --test inte-great/economic-workbench/test.mjs
       - name: Browser service smoke
         run: |
