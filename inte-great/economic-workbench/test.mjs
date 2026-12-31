@@ -197,3 +197,23 @@ test('OOZE: shared grammar, local differentiation, protected floors and cold rep
  assert.equal(fresh.field.fieldId,result.left.fieldId);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('OOZE 002: source-span interpretation and independent host rotation',async()=>{
+ const {fixtures,intake,rotation}=await import('./ooze-language.mjs');
+ const f=fixtures(),l=f.language;
+ assert.equal(l.factsVerified,false);
+ assert.throws(()=>intake({text:l.text,sourceRef:l.sourceRef,readings:[{...l.readings[0],quote:'invented'}]}));
+ const r=rotation(f.rotation);assert.equal(r.coveredDays,5);assert.deepEqual(r.uncoveredDays,['Fri','Sun']);assert.equal(r.actualBookings,0);
+ const v=structuredClone(f.rotation);v.hosts[4].status='fixture-consented';assert.equal(rotation(v).coveredDays,6);
+ const overlap={days:['Mon','Tue'],hosts:[{id:'A',available:['Mon','Tue'],protected:[],status:'fixture-consented',accessible:true,capacity:1,offerings:[]},{id:'B',available:['Mon'],protected:[],status:'fixture-consented',accessible:true,capacity:1,offerings:[]}]};
+ assert.equal(rotation(overlap).coveredDays,2);
+});
+test('OOZE 002: new hypothesis control, no stock injection',async()=>{
+ if(!process.env.ECON_GRAFT)return;
+ const {fixtures,trial}=await import('./ooze-language.mjs');const {compare}=await import('./ooze.mjs');
+ const f=fixtures(),r=await compare({left:f.west,right:f.east});
+ assert.ok(r.onlyLeft.includes('skill-session/slot'));assert.ok(r.onlyRight.includes('public-table/slot'));
+ const a=await trial(f.trial);assert.equal(a.verdict,'SUPPORTS_BOUNDED_REACHABILITY');assert.ok(a.gained.includes('open-method/slot'));assert.equal(a.actualRecipeAdmitted,false);
+ assert.deepEqual(a.variant.fixture.inventory,f.west.fixture.inventory);
+ const b=structuredClone(f.trial);b.spec.fixture.inventory=b.spec.fixture.inventory.filter(x=>x.resource!=='paper');assert.equal((await trial(b)).verdict,'HOLD_OR_REFUSED');
+});
