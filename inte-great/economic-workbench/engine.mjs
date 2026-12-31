@@ -1,3 +1,4 @@
+import {speciesCatalog,humPreview,crossingProposal} from './species.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {resolve,dirname} from 'node:path';
@@ -7,6 +8,7 @@ import {tmpdir} from 'node:os';
 const HERE=dirname(fileURLToPath(import.meta.url)), ROOT=resolve(HERE,'../..');
 const TREASURY='66837f2f50f8084ed23f6bb1b0676f696e15e9a2';
 const GRAFT='b89f737490cea77869e18b85602b33f06a4e51c9';
+const PENNY='a36777cb87bcfb6b7706b910ba18c4c4b24c73a3';
 const NURSERY='94a49c4e28e4d49d4b7f80ee5ecb78f28c1334c9';
 const CARPSTEM='906518c0f90fc1d4006284b47ccf943e72093623';
 const TISSUE='5eb0021a65eb3593a05c52a0fdfcc08ef69e936278e833d4b5d14960a0889a16';
@@ -151,6 +153,12 @@ async function capabilityBrief(a){
  return {schema:'jubilee.capability-development-brief/v1',mode:'SYNTHETIC_RESEARCH',sourceFixtureHash:h.sourceFixtureHash,planHash:h.planHash,candidate,deliverable:{kind:'bounded-production-method',inputs:'To be proposed with explicit quantities, units and source rights',output:candidate.desiredOutput},testContract:{control:'Original scenario',experiment:'Independent variant with candidate method',falsifier:'No added target coverage, displaced goals hidden, invented stock or invalid conservation'},receiver:'GRAFT or an explicitly selected suitable constructor; no automatic method selection',authority:'none',status:'HOLD'};
 }
 const tools=[
+ {name:'species_catalog',description:'Discover distinct economic species, owner rules, provenance and unresolved contracts.',inputSchema:blank,example:{},sources:[t('inte-great/README.md')],call:async()=>speciesCatalog()},
+ {name:'species_crossing',description:'Compose an explicitly held proposal with independently typed economic legs; no conversion, authorization or settlement.',inputSchema:objSchema({legs:{type:'array',items:jsonObject,minItems:2,maxItems:8}},['legs']),example:{legs:[{id:'a',species:'PENNY',quantity:1,unit:'penny-unit',sourceRef:'fictional-box',from:'A',to:'B'},{id:'b',species:'MATTER',quantity:1,unit:'bundle',sourceRef:'fictional-wood',from:'B',to:'A'}]},sources:[t('inte-great/README.md')],call:async a=>crossingProposal(a)},
+ {name:'hum_preview',description:'Preview pinned Android local HUM rules via JS projection; not native wallet execution or issuance.',inputSchema:objSchema({previousMask:{type:'integer',minimum:0,maximum:15},qualifiedTodayMs:{type:'integer',minimum:0},currentSingle:{type:'boolean'}},['previousMask','qualifiedTodayMs']),example:{previousMask:0,qualifiedTodayMs:1800000},sources:[source('HUMKIN','b1a08b1e29879b90575a4722ede186bb36d860e2','apps/android/app/src/main/java/org/abundent/humkinradio/HumEconomy.java')],call:async a=>humPreview(a)},
+ {name:'puddle_plan',description:'Native PUDDLE tender feasibility for reported fictional balances; no account access or payment.',inputSchema:objSchema({amountCents:{type:'integer',minimum:1},sources:{type:'array',items:jsonObject,minItems:1,maxItems:40},merchant:jsonObject},['amountCents','sources','merchant']),example:{amountCents:200,sources:[{id:'a',balanceCents:120,canTenderHere:true},{id:'b',balanceCents:80,canTenderHere:true}],merchant:{allowsSplitTender:true}},sources:[t('labs/puddle-001/planner.mjs')],call:async a=>(await local('labs/puddle-001/planner.mjs')).planPurchase(a)},
+ {name:'penny_rehearse',description:'Native signed synthetic PENNY work, backing, release, transfer, redemption and audit demonstration. No real coins or keys returned.',inputSchema:blank,example:{},sources:[source('Jubilee-treasury',PENNY,'src/penny-work-matter-demo-014.mjs')],call:async()=>{const m=await native(donor('ECON_PENNY',PENNY),'src/penny-work-matter-demo-014.mjs');const r=m.demo();return {schema:r.schema,stages:r.stages,finalStateHead:r.finalStateHead,note:r.note,actualIssued:0};}},
+
  {name:'treasury_rehearse',description:'Run the original INTE-GREAT five-engine synthetic rehearsal (ANGEL, ANCHOR, QUESTION, CONCORD, EXODUS).',inputSchema:blank,example:{},sources:[t('inte-great/run.mjs')],call:async()=>{const m=await local('inte-great/run.mjs');return m.run();}},
  {name:'concord_fixture',description:'Return native editable CONCORD agreement cards. All actors and offers must remain fictional.',inputSchema:blank,example:{},sources:[t('labs/penny-puddle-014/composer.mjs')],call:async()=>{const m=await local('labs/penny-puddle-014/composer.mjs');return m.makeAgreementFixture();}},
  {name:'concord_plan',description:'Find conditional multilateral agreements from first-person offer cards. Never a binding agreement.',inputSchema:objSchema({fixture:jsonObject}),example:{},sources:[t('labs/penny-puddle-014/composer.mjs')],call:async a=>{const m=await local('labs/penny-puddle-014/composer.mjs');return m.synthesizeAgreements(a.fixture??m.makeAgreementFixture());}},
@@ -169,7 +177,7 @@ const tools=[
  {name:'matter_idea_compose',description:'Native Mattercraft/Ideacraft distinction: consumptive material and nonconsumptive creative descent. Does not create rights, inventory or currency.',inputSchema:objSchema({profileId:{type:'string'},topic:{type:'string',maxLength:240},claimedWood:{type:'integer'},observedWood:{type:'integer'},proposedBurn:{type:'integer'},expression:{type:'string'}}),example:{claimedWood:42,observedWood:39,proposedBurn:4,expression:'panels'},sources:[w('bridge/harmony/craft-economy.mjs')],call:async a=>(await webz()).composeMatterIdeaCraft(a)},
  {name:'matter_idea_verify',description:'Verify the native craft candidate hash; integrity only, not actual production or rights.',inputSchema:objSchema({candidate:jsonObject},['candidate']),example:{},sources:[w('bridge/harmony/craft-economy.mjs')],call:async a=>({valid:await (await webz()).verifyMatterIdeaCraft(a.candidate)})}
 ];
-export function catalog(){return {schema:'jubilee.economic-workbench.catalog/v1',mode:'SYNTHETIC_RESEARCH',instruments:tools.map(({call,...x})=>({...x,requires:x.name==='nursery_cycle'?'ECON_NURSERY + ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.name==='nursery_rehearse'?'ECON_NURSERY':['carpstem_build','carrier_descend'].includes(x.name)?'ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.name==='carrier_inspect'?'No external donor required':x.sources[0].repo==='GRAFT'?'ECON_GRAFT':x.sources[0].repo==='webZ'?'ECON_WEBZ':'Treasury checkout',authority:'none'})),threads:[
+export function catalog(){return {schema:'jubilee.economic-workbench.catalog/v1',mode:'SYNTHETIC_RESEARCH',instruments:tools.map(({call,...x})=>({...x,requires:x.name==='penny_rehearse'?'ECON_PENNY': ['species_catalog','species_crossing','hum_preview'].includes(x.name)?'No external donor required':x.name==='nursery_cycle'?'ECON_NURSERY + ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.name==='nursery_rehearse'?'ECON_NURSERY':['carpstem_build','carrier_descend'].includes(x.name)?'ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.name==='carrier_inspect'?'No external donor required':x.sources[0].repo==='GRAFT'?'ECON_GRAFT':x.sources[0].repo==='webZ'?'ECON_WEBZ':'Treasury checkout',authority:'none'})),threads:[
  {name:'PENNY / PUDDLE',kind:'conservation and circulation',state:'native research engines',source:t('labs/penny-puddle-008/README.md')},
  {name:'Mattercraft / Ideacraft',kind:'material and cultural transformation',state:'native proposal adapter',source:w('docs/HARMONY-MATTER-IDEA-CRAFT-004.md')},
  {name:'UNFUTURES',kind:'productive metabolism',state:'native planner adapter',source:g('docs/UNFUTURES-003.md')},
@@ -182,7 +190,7 @@ export function catalog(){return {schema:'jubilee.economic-workbench.catalog/v1'
 function validate(schema,a){
  if(!object(a))throw Error('Arguments must be an object');
  for(const k of Object.keys(a)){if(!Object.hasOwn(schema.properties,k))throw Error('Unknown input: '+k);const p=schema.properties[k],v=a[k];
- if(p.type==='object'&&!object(v)||p.type==='array'&&!Array.isArray(v)||p.type==='string'&&typeof v!=='string'||p.type==='integer'&&!Number.isSafeInteger(v))throw Error('Invalid input: '+k);
+ if(p.type==='object'&&!object(v)||p.type==='array'&&!Array.isArray(v)||p.type==='boolean'&&typeof v!=='boolean'||p.type==='string'&&typeof v!=='string'||p.type==='integer'&&!Number.isSafeInteger(v))throw Error('Invalid input: '+k);
  if(p.minItems!==undefined&&v.length<p.minItems||p.maxItems!==undefined&&v.length>p.maxItems||p.minimum!==undefined&&v<p.minimum||p.maximum!==undefined&&v>p.maximum||p.maxLength!==undefined&&v.length>p.maxLength)throw Error('Input outside bounds: '+k);}
  for(const k of schema.required??[])if(!Object.hasOwn(a,k))throw Error('Missing input: '+k);
 }
