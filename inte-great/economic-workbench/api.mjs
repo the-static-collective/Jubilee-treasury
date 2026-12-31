@@ -8,6 +8,7 @@ import {metabolize} from './metabolism.mjs';
 import {cultureMetabolism} from './culture-metabolism.mjs';
 import {atlas,routes} from './ecology.mjs';
 import {openHome,readHome,updateHome,listHomes,navigateHome} from './home.mjs';
+import {prepare,takeStep} from './agency.mjs';
 import {workspace} from './workspace.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
@@ -41,6 +42,8 @@ export const extraTools=[
  {name:'home_update',description:'Save explicit participant changes as a descendant revision; competing branches are preserved.',inputSchema:schema({recordId:{type:'string'},events:{type:'array',items:{type:'object'}}},['recordId','events'])},
  {name:'home_list',description:'Discover locally observed participant home heads, including divergent revisions.',inputSchema:schema()},
  {name:'home_navigate',description:'Discover possible economic routes from inspected home references and explicitly declared additional types.',inputSchema:schema({recordId:{type:'string'},goal:{type:'string'},additionalTypes:{type:'array',items:{type:'string'}},maxDepth:{type:'integer'}},['recordId','goal'])},
+ {name:'agency_prepare',description:'Prepare a bounded research plan for an existing participant project.',inputSchema:schema({recordId:{type:'string'},projectId:{type:'string'},goal:{type:'string'},additionalTypes:{type:'array',items:{type:'string'}},maxDepth:{type:'integer'}},['recordId','projectId','goal'])},
+ {name:'agency_step',description:'Execute one explicitly confirmed allowlisted research operation and preserve its result in a descendant home.',inputSchema:schema({plan:{type:'object'},edgeId:{type:'string'},args:{type:'object'},confirm:{type:'boolean'}},['plan','edgeId','args','confirm'])},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -81,6 +84,8 @@ export async function dispatch(name,args={}){
  case 'home_update':return updateHome(args);
  case 'home_list':return listHomes();
  case 'home_navigate':return navigateHome(args,toolList());
+ case 'agency_prepare':return prepare(args,toolList());
+ case 'agency_step':return takeStep(args,toolList());
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
