@@ -1,10 +1,10 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {call,workflow,verify,examples} from './engine.mjs';import {workspace} from './workspace.mjs';import {toolList} from './api.mjs';import {spawnSync} from 'node:child_process';
-test('catalog unique tools',()=>assert.equal(new Set(toolList().map(x=>x.name)).size,43));
+test('catalog unique tools',()=>assert.equal(new Set(toolList().map(x=>x.name)).size,46));
 test('native concord pipeline',async()=>{const r=await workflow(examples.concord);assert.equal(r.status,'COMPUTED');assert.equal(r.steps.length,2);assert.ok(verify(r));assert.ok(r.steps.every(s=>verify(s.receipt)));});
 test('refusal and tamper',async()=>{const r=await call('concord_fixture',{unknown:true});assert.equal(r.status,'REFUSED');assert.ok(verify(r));assert.equal(verify({...r,status:'COMPUTED'}),false);});
 test('workflow refuses forward reference',async()=>{const r=await workflow({steps:[{id:'a',tool:'concord_plan',args:{fixture:{$ref:'b'}}}]});assert.equal(r.status,'REFUSED');});
 test('workspace round trip and corruption',async()=>{const dir=mkdtempSync(join(tmpdir(),'econ-'));try{const w=workspace(dir);const r=await call('concord_fixture');const s=w.save('receipt',r,'fixture');assert.deepEqual(w.read(s.id),s);assert.equal(w.save('receipt',r,'fixture').id,s.id);assert.equal(w.list().length,1);assert.throws(()=>w.read('../bad'));writeFileSync(join(dir,s.id.slice(7)+'.json'),'{}');assert.throws(()=>w.read(s.id));}finally{rmSync(dir,{recursive:true,force:true});}});
-test('stdio MCP negotiation and call',()=>{const msgs=[{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'test',version:'1'}}},{jsonrpc:'2.0',method:'notifications/initialized'},{jsonrpc:'2.0',id:2,method:'tools/list'},{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'concord_fixture',arguments:{}}}];const r=spawnSync(process.execPath,[new URL('./mcp.mjs',import.meta.url).pathname],{input:msgs.map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8',timeout:30000});assert.equal(r.status,0,r.stderr);const rows=r.stdout.trim().split('\n').map(JSON.parse);assert.equal(rows.length,3);assert.equal(rows[1].result.tools.length,43);assert.equal(rows[2].result.isError,false);});
+test('stdio MCP negotiation and call',()=>{const msgs=[{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'test',version:'1'}}},{jsonrpc:'2.0',method:'notifications/initialized'},{jsonrpc:'2.0',id:2,method:'tools/list'},{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'concord_fixture',arguments:{}}}];const r=spawnSync(process.execPath,[new URL('./mcp.mjs',import.meta.url).pathname],{input:msgs.map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8',timeout:30000});assert.equal(r.status,0,r.stderr);const rows=r.stdout.trim().split('\n').map(JSON.parse);assert.equal(rows.length,3);assert.equal(rows[1].result.tools.length,46);assert.equal(rows[2].result.isError,false);});
 test('native donor production',async()=>{const r=await workflow(examples.production);assert.equal(r.status,process.env.ECON_GRAFT?'COMPUTED':'UNAVAILABLE');});
 test('native donor craft',async()=>{const r=await workflow(examples.craft);assert.equal(r.status,process.env.ECON_WEBZ?'COMPUTED':'UNAVAILABLE');if(process.env.ECON_WEBZ)assert.equal(r.steps[1].receipt.result.valid,true);});
 
@@ -98,4 +98,31 @@ test('NuCARP: separate corpus, finite access, transfer, use, expiry and refusals
  const bad=structuredClone(s);bad.events[3].quantity=3;assert.throws(()=>replay(bad));
  const close=structuredClone(s);close.events.push({id:'close',type:'CLOSE',offer:'print-session',acknowledgedExpiry:true});const c=replay(close);assert.equal(c.offers[0].expired,4);assert.equal(c.offers[0].outstanding,0);
  const api=await import('./api.mjs');assert.deepEqual(await api.dispatch('nucarp_replay',s),r);
+});
+
+test('segregated reserve: conservation, unique intake, shortage freeze and isolated fabrication',async()=>{
+ const {reserveReplay}=await import('./photosynthesis.mjs');
+ const events=[{id:'in',type:'INTAKE',externalReceipt:'sha256:'+'a'.repeat(64),amountCents:1600,corpusCents:1000,backingCents:300,projectCents:300},{id:'lock',type:'ENCUMBER',claim:'claim-a',amountCents:200},{id:'build',type:'FABRICATE',project:'tool',amountCents:200,creator:'maker',sponsor:'sponsor'}];
+ const a=reserveReplay({events});assert.equal(a.corpusCents,1000);assert.equal(a.projectRemainingCents,100);assert.equal(a.uncommittedBackingCents,100);
+ const short=[...events,{id:'loss',type:'LOSS',amountCents:150,reviewer:'reviewer'}];const b=reserveReplay({events:short});assert.equal(b.backingFrozen,true);assert.equal(b.shortfallCents,50);assert.equal(b.liabilitiesCents,200);
+ assert.throws(()=>reserveReplay({events:[...short,{id:'redeem',type:'REDEEM',claim:'claim-a',amountCents:1,holderAccepts:true,stewardAccepts:true}]}));
+ assert.throws(()=>reserveReplay({events:[...events,{...events[0],id:'duplicate'}]}));
+ assert.throws(()=>reserveReplay({events:[...events,{id:'over',type:'FABRICATE',project:'extra',amountCents:101,creator:'maker',sponsor:'sponsor'}]}));
+ const recovered=reserveReplay({events:[...short,{id:'new',type:'INTAKE',externalReceipt:'sha256:'+'b'.repeat(64),amountCents:50,corpusCents:0,backingCents:50,projectCents:0},{id:'redeem',type:'REDEEM',claim:'claim-a',amountCents:10,holderAccepts:true,stewardAccepts:true}]});
+ assert.equal(recovered.backingFrozen,false);assert.equal(recovered.backingCents,190);assert.equal(recovered.liabilitiesCents,190);assert.equal(recovered.corpusCents,1000);assert.equal(recovered.actualFundsMoved,0);
+ const api=await import('./api.mjs');assert.deepEqual(await api.dispatch('reserve_replay',{events}),a);
+});
+test('photosynthesis: fresh native GRAFT artifact to bounded access and local response bytes',async()=>{
+ if(!process.env.ECON_NURSERY)return;
+ const {plant}=await import('./nursery.mjs');const {fixture,photosynthesis}=await import('./photosynthesis.mjs');
+ const dir=mkdtempSync(join(tmpdir(),'photo-'));
+ try{const store=workspace(dir);const r=await call('nursery_rehearse');assert.equal(r.status,'COMPUTED',r.error);const p=await plant({receipt:r,kind:'artifact'},store);
+ const spec=fixture(p.recordId),out=await photosynthesis(spec,store);
+ assert.equal(out.reserve.corpusCents,1000);assert.equal(out.reserve.backingCents,300);assert.equal(out.reserve.projectRemainingCents,100);
+ assert.equal(out.nucarp.offers[0].outstanding,4);assert.equal(out.nucarp.offers[0].used,1);assert.equal(out.manifestations[0].nativeArtifactRebuilt,true);assert.equal(out.deliveries[0].html,r.result.packet.html);assert.equal(out.actualCurrencyIssued,0);
+ const dup=structuredClone(spec);dup.reserveEvents.push({id:'extra',type:'FABRICATE',project:'copy',amountCents:50,creator:'maker',sponsor:'sponsor'});dup.offerings.push({...dup.offerings[0],project:'copy',offer:'copy-access'});await assert.rejects(()=>photosynthesis(dup,store),/twice/);
+ const over=structuredClone(spec);over.offerings[0].creatorUnits=20;await assert.rejects(()=>photosynthesis(over,store));
+ const fake=structuredClone(spec);fake.activity.push({id:'bad',type:'MANIFEST'});await assert.rejects(()=>photosynthesis(fake,store));
+ const env=process.env.ECON_WORKSPACE;process.env.ECON_WORKSPACE=dir;try{const api=await import('./api.mjs');assert.deepEqual(await api.dispatch('photosynthesis_fixture',{recordId:p.recordId}),spec);const apiOut=await api.dispatch('photosynthesis_replay',spec);assert.equal(apiOut.deliveries[0].html,out.deliveries[0].html);}finally{if(env===undefined)delete process.env.ECON_WORKSPACE;else process.env.ECON_WORKSPACE=env;}
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });
