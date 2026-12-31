@@ -2,6 +2,7 @@ import {catalog,call,workflow,verify,examples} from './engine.mjs';
 import {plant,readAsset,listAssets,descendAsset} from './nursery.mjs';
 import {offer,discover,exportAssets,receive} from './carpollination.mjs';
 import {observe,compare,stress} from './ggc.mjs';
+import {replay as nucarpReplay,fixture as nucarpFixture} from './nucarp.mjs';
 import {workspace} from './workspace.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
@@ -21,6 +22,8 @@ export const extraTools=[
  {name:'ggc_observe',description:'Observe six separate GGC evidence dimensions against an explicit synthetic scenario and held nursery inventory. No scalar or issuance.',inputSchema:schema({settlement:{type:'string'},fixture:{type:'object'},exclude:{type:'array',items:{type:'string'}}},['settlement','fixture'])},
  {name:'ggc_compare',description:'Compare two same-scope content-hashed capacity cuts, including lost capabilities; not an authenticated history.',inputSchema:schema({before:{type:'object'},after:{type:'object'}},['before','after'])},
  {name:'ggc_stress',description:'Compare available records against an explicit simulated record-loss set; not an actual recovery trial.',inputSchema:schema({settlement:{type:'string'},fixture:{type:'object'},exclude:{type:'array',items:{type:'string'}}},['settlement','fixture','exclude'])},
+ {name:'nucarp_fixture',description:'Retrieve editable synthetic seasonal production and access issuance scenario.',inputSchema:schema()},
+ {name:'nucarp_replay',description:'Replay bounded offer-specific access issuance, transfer, use and expiry with separate corpus and fabrication budget. No real money or rights.',inputSchema:schema({season:{type:'string'},corpusCents:{type:'integer'},projectBudgetCents:{type:'integer'},events:{type:'array',items:{type:'object'}}},['season','corpusCents','projectBudgetCents','events'])},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -47,6 +50,8 @@ export async function dispatch(name,args={}){
  case 'ggc_observe':return observe(args);
  case 'ggc_compare':return compare(args);
  case 'ggc_stress':return stress(args);
+ case 'nucarp_fixture':return nucarpFixture();
+ case 'nucarp_replay':return nucarpReplay(args);
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
