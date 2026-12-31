@@ -1,0 +1,48 @@
+name: Economic Workbench 001
+on:
+  pull_request:
+    paths:
+      - 'inte-great/economic-workbench/**'
+      - '.github/workflows/economic-workbench-001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Local tests
+        run: node --test inte-great/economic-workbench/test.mjs
+      - name: Pin external native sources
+        run: |
+          git clone https://github.com/the-static-collective/GRAFT.git "$RUNNER_TEMP/graft"
+          git -C "$RUNNER_TEMP/graft" checkout --detach b89f737490cea77869e18b85602b33f06a4e51c9
+          git clone https://github.com/the-static-collective/webZ.git "$RUNNER_TEMP/webz"
+          git -C "$RUNNER_TEMP/webz" checkout --detach 3720a970df15e1a955c129c73bbc37cea6685028
+      - name: Native donor tests
+        run: |
+          export ECON_GRAFT="$RUNNER_TEMP/graft"
+          export ECON_WEBZ="$RUNNER_TEMP/webz"
+          node --test inte-great/economic-workbench/test.mjs
+      - name: Browser service smoke
+        run: |
+          export ECON_WORKSPACE="$RUNNER_TEMP/workbench-records"
+          node inte-great/economic-workbench/server.mjs > "$RUNNER_TEMP/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8765/session > "$RUNNER_TEMP/session.json"; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8765/ > "$RUNNER_TEMP/index.html"
+          token=$(node -p "JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/session.json')).token")
+          curl -fsS -H 'Origin: http://127.0.0.1:8765' -H "X-Workbench-Token: $token" -H 'Content-Type: application/json' -d '{"name":"concord_fixture"}' http://127.0.0.1:8765/invoke > "$RUNNER_TEMP/result.json"
+          node -e "if(JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/result.json')).status!=='COMPUTED')process.exit(1)"
