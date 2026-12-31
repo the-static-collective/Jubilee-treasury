@@ -2,10 +2,14 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 const HERE=dirname(fileURLToPath(import.meta.url)), ROOT=resolve(HERE,'../..');
 const TREASURY='66837f2f50f8084ed23f6bb1b0676f696e15e9a2';
 const GRAFT='b89f737490cea77869e18b85602b33f06a4e51c9';
+const NURSERY='94a49c4e28e4d49d4b7f80ee5ecb78f28c1334c9';
+const CARPSTEM='906518c0f90fc1d4006284b47ccf943e72093623';
+const TISSUE='5eb0021a65eb3593a05c52a0fdfcc08ef69e936278e833d4b5d14960a0889a16';
 const WEBZ='3720a970df15e1a955c129c73bbc37cea6685028';
 const github=(r,sha,path)=>'https://github.com/the-static-collective/'+r+'/blob/'+sha+'/'+path;
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
@@ -73,6 +77,52 @@ async function harvestProduction(a){
   capabilityCandidates:unmet.map(u=>({id:'candidate-'+u.goalId,desiredOutput:u.requirement,town:u.town,existingRecipeIds:u.existingRecipeIds,question:u.question,requiredEvidence:['explicit inputs and units','finite resource availability','independent reviewer','control and falsifier','owner admission'],authority:'none',status:'HOLD'})),
   actualProduced:0,actualInventoryAdded:0,actualCapabilitiesAdmitted:0};
 }
+const nurserySources=[t('labs/penny-puddle-015/capability.mjs'),source('GRAFT',NURSERY,'experiments/capability-015/compiler.mjs')];
+const stemSources=[source('static-os',CARPSTEM,'scripts/carpstem-differentiate.py'),source('static-os',CARPSTEM,'carpstem/tissue/manifest.json')];
+async function nurseryRehearse(){
+ const j=await local('labs/penny-puddle-015/capability.mjs');
+ const g=await native(donor('ECON_NURSERY',NURSERY),'experiments/capability-015/compiler.mjs');
+ const gap=j.findMissingCapability(),request=j.makeGraftRequest(),packet=g.buildLocalCandidate(request);
+ const verified=j.verifyGraftLocalProof(request,packet),returned=j.composeWithGraftProof(request,packet);
+ if(!verified.canProposeTechnique||returned.originalRoutes!==0||returned.conditionalRoutes!==1)throw Error('Native nursery crossing failed expected control');
+ const control=j.composeWithGraftProof(request,{...packet,html:packet.html+'tampered'});
+ if(control.conditionalRoutes!==0||control.realSettlementCents!==0)throw Error('Corruption control failed');
+ return {schema:'jubilee.nursery-crossing/v1',mode:'SYNTHETIC_RESEARCH',gap,request,packet,verified,returned,corruptionControl:control,actualSettlementCents:0,authority:'none',disposition:'HOLD'};
+}
+function stemBuild(a){
+ if(process.env.ECON_ENABLE_FABRICATION!=='1')throw new Unavailable('Set ECON_ENABLE_FABRICATION=1 in trusted local runtime to allow temporary native compilation');
+ const root=donor('ECON_STATIC_OS',CARPSTEM);
+ if(!object(a.program)||!Array.isArray(a.examples)||a.examples.length<2||a.examples.length>16)throw Error('Provide a typed CARPSTEM program and 2–16 independent expected examples');
+ if(new Set(a.examples.map(e=>canonical(e.values))).size!==a.examples.length)throw Error('Examples must have distinct inputs');
+ const request={program:a.program,examples:a.examples};bounded(request,30000);
+ const tmp=mkdtempSync(resolve(tmpdir(),'econ-carpstem-'));
+ try{
+ const input=resolve(tmp,'request.json'),output=resolve(tmp,'carrier');writeFileSync(input,JSON.stringify(request),{flag:'wx',mode:0o600});
+ const argv=['-I','-B',resolve(root,'scripts/carpstem-differentiate.py'),resolve(root,'carpstem/tissue'),TISSUE,input,output,'--allow-effect','LOCAL_READ','--allow-effect','LOCAL_COMPUTE','--allow-effect','CREATE_LOCAL_ARTIFACT','--allow-effect','COMPILE_SEED'];
+ const raw=execFileSync('python3',argv,{encoding:'utf8',timeout:120000,maxBuffer:1024*1024,stdio:['ignore','pipe','pipe'],cwd:tmp});
+ const proof=JSON.parse(raw);
+ if(proof.schema!=='carpstem.specialization-receipt/v1'||proof.manifest_sha256!==TISSUE||proof.authority!=='none'||proof.specimen.observations.length!==a.examples.length)throw Error('Unexpected native fabrication receipt');
+ const files={};for(const name of ['tool.c','tool','plan.json','receipt.json','tissue/manifest.json','tissue/grammar.py','tissue/interpreter.py','tissue/fabricator.py']){
+  const b=readFileSync(resolve(output,name));if(b.length>128*1024)throw Error('Carrier file budget');files[name]={sha256:sha(b),base64:b.toString('base64')};
+ }
+ if(files.tool.sha256!==proof.specimen.native_sha256||files['tool.c'].sha256!==proof.specimen.native_source_sha256||files['tissue/manifest.json'].sha256!==TISSUE)throw Error('Carrier receipt mismatch');
+ return {schema:'jubilee.carpstem-carrier/v1',mode:'SYNTHETIC_RESEARCH',authority:'none',disposition:'HOLD',platform:{os:process.platform,arch:process.arch},request,proof,files,nativeExecuted:true,admitted:false,notes:'Temporary native compile and independent examples; portable bytes only, never automatically installed or executed from an imported receipt.'};
+ }finally{rmSync(tmp,{recursive:true,force:true});}
+}
+async function nurseryCycle(){
+ const crossing=await nurseryRehearse();
+ const before=crossing.returned.originalRoutes,after=crossing.returned.conditionalRoutes;
+ // A signed difference, not a scalar value or a monetary gain.
+ const program={schema:'carpstem.program/v1',inputs:['int','int'],tokens:['arg1','arg0','sub']};
+ const carrier=stemBuild({program,examples:[{values:[before,after],expected:1},{values:[2,2],expected:0},{values:[3,1],expected:-2}]});
+ return {schema:'jubilee.nursery-cycle/v1',mode:'SYNTHETIC_RESEARCH',crossing,carrier,observedRouteDelta:carrier.proof.specimen.observations[0],actualMoneyMoved:0,actualProductionAdmitted:0,authority:'none',disposition:'HOLD'};
+}
+async function capabilityBrief(a){
+ const h=await harvestProduction(a);
+ const candidate=h.capabilityCandidates.find(c=>c.id===a.candidateId);
+ if(!candidate)throw Error('Candidate not found in recomputed harvest');
+ return {schema:'jubilee.capability-development-brief/v1',mode:'SYNTHETIC_RESEARCH',sourceFixtureHash:h.sourceFixtureHash,planHash:h.planHash,candidate,deliverable:{kind:'bounded-production-method',inputs:'To be proposed with explicit quantities, units and source rights',output:candidate.desiredOutput},testContract:{control:'Original scenario',experiment:'Independent variant with candidate method',falsifier:'No added target coverage, displaced goals hidden, invented stock or invalid conservation'},receiver:'GRAFT or an explicitly selected suitable constructor; no automatic method selection',authority:'none',status:'HOLD'};
+}
 const tools=[
  {name:'treasury_rehearse',description:'Run the original INTE-GREAT five-engine synthetic rehearsal (ANGEL, ANCHOR, QUESTION, CONCORD, EXODUS).',inputSchema:blank,example:{},sources:[t('inte-great/run.mjs')],call:async()=>{const m=await local('inte-great/run.mjs');return m.run();}},
  {name:'concord_fixture',description:'Return native editable CONCORD agreement cards. All actors and offers must remain fictional.',inputSchema:blank,example:{},sources:[t('labs/penny-puddle-014/composer.mjs')],call:async()=>{const m=await local('labs/penny-puddle-014/composer.mjs');return m.makeAgreementFixture();}},
@@ -83,10 +133,14 @@ const tools=[
  {name:'production_shadow',description:'Project only terminal hypothetical output from a native production plan; conflicting goal reservations stay explicit. Never stock.',inputSchema:objSchema({fixture:jsonObject,maxDepth:{type:'integer',minimum:0,maximum:8},maxNodes:{type:'integer',minimum:10,maximum:100000}}),example:{},sources:[g('unfutures/generator.mjs')],call:async a=>{const m=await graft();return m.shadowOffersForReactor(m.compilePossibilities(a.fixture??m.makeGenerativeFixture(),{maxDepth:a.maxDepth??6,maxNodes:a.maxNodes??20000}));}},
  {name:'production_compare',description:'Compare 2-4 independent hypothetical economies under the same search bounds; never sum competing outputs.',inputSchema:objSchema({variants:{type:'array',items:jsonObject,minItems:2,maxItems:4},maxDepth:{type:'integer',minimum:0,maximum:8},maxNodes:{type:'integer',minimum:10,maximum:100000}},['variants']),example:{variants:[]},sources:[g('unfutures/generator.mjs')],call:compareProduction},
  {name:'production_harvest',description:'Recompute a scenario and return terminal proposed outputs, unmet goals and held capability-development questions. No inventory or capability admission.',inputSchema:objSchema({fixture:jsonObject,maxDepth:{type:'integer',minimum:0,maximum:8},maxNodes:{type:'integer',minimum:10,maximum:100000}}),example:{},sources:[g('unfutures/generator.mjs')],call:harvestProduction},
+ {name:'capability_brief',description:'Recompute an unmet production goal and prepare a held capability-development brief for a human or AI; no automatic code generation.',inputSchema:objSchema({fixture:jsonObject,candidateId:{type:'string'},maxDepth:{type:'integer',minimum:0,maximum:8},maxNodes:{type:'integer',minimum:10,maximum:100000}},['candidateId']),example:{candidateId:'candidate-goal-table'},sources:[g('unfutures/generator.mjs')],call:capabilityBrief},
+ {name:'nursery_rehearse',description:'Run original Jubilee missing-verb detection, GRAFT artifact construction, native verification and CONCORD reentry, with corruption control.',inputSchema:blank,example:{},sources:nurserySources,call:nurseryRehearse},
+ {name:'carpstem_build',description:'Explicitly compile bounded typed arithmetic/Boolean program with original Static OS CARPSTEM, independent examples and portable carrier. Requires trusted local enablement; temporary filesystem and compiler effects.',inputSchema:objSchema({program:jsonObject,examples:{type:'array',items:jsonObject,minItems:2,maxItems:16}},['program','examples']),example:{program:{schema:'carpstem.program/v1',inputs:['int','int'],tokens:['arg1','arg0','sub']},examples:[{values:[0,1],expected:1},{values:[3,1],expected:-2}]},sources:stemSources,call:stemBuild},
+ {name:'nursery_cycle',description:'Native GRAFT artifact return opens a conditional CONCORD route; Static OS fabricates a reusable signed route-delta instrument and runs independent controls. Explicit fabrication opt-in required.',inputSchema:blank,example:{},sources:[...nurserySources,...stemSources],call:nurseryCycle},
  {name:'matter_idea_compose',description:'Native Mattercraft/Ideacraft distinction: consumptive material and nonconsumptive creative descent. Does not create rights, inventory or currency.',inputSchema:objSchema({profileId:{type:'string'},topic:{type:'string',maxLength:240},claimedWood:{type:'integer'},observedWood:{type:'integer'},proposedBurn:{type:'integer'},expression:{type:'string'}}),example:{claimedWood:42,observedWood:39,proposedBurn:4,expression:'panels'},sources:[w('bridge/harmony/craft-economy.mjs')],call:async a=>(await webz()).composeMatterIdeaCraft(a)},
  {name:'matter_idea_verify',description:'Verify the native craft candidate hash; integrity only, not actual production or rights.',inputSchema:objSchema({candidate:jsonObject},['candidate']),example:{},sources:[w('bridge/harmony/craft-economy.mjs')],call:async a=>({valid:await (await webz()).verifyMatterIdeaCraft(a.candidate)})}
 ];
-export function catalog(){return {schema:'jubilee.economic-workbench.catalog/v1',mode:'SYNTHETIC_RESEARCH',instruments:tools.map(({call,...x})=>({...x,requires:x.sources[0].repo==='GRAFT'?'ECON_GRAFT':x.sources[0].repo==='webZ'?'ECON_WEBZ':'Treasury checkout',authority:'none'})),threads:[
+export function catalog(){return {schema:'jubilee.economic-workbench.catalog/v1',mode:'SYNTHETIC_RESEARCH',instruments:tools.map(({call,...x})=>({...x,requires:x.name==='nursery_cycle'?'ECON_NURSERY + ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.name==='nursery_rehearse'?'ECON_NURSERY':x.name==='carpstem_build'?'ECON_STATIC_OS + ECON_ENABLE_FABRICATION':x.sources[0].repo==='GRAFT'?'ECON_GRAFT':x.sources[0].repo==='webZ'?'ECON_WEBZ':'Treasury checkout',authority:'none'})),threads:[
  {name:'PENNY / PUDDLE',kind:'conservation and circulation',state:'native research engines',source:t('labs/penny-puddle-008/README.md')},
  {name:'Mattercraft / Ideacraft',kind:'material and cultural transformation',state:'native proposal adapter',source:w('docs/HARMONY-MATTER-IDEA-CRAFT-004.md')},
  {name:'UNFUTURES',kind:'productive metabolism',state:'native planner adapter',source:g('docs/UNFUTURES-003.md')},
@@ -138,4 +192,4 @@ export async function workflow(spec){
  }
  return receipt({schema:'jubilee.economic-workbench.workflow/v1',mode:'SYNTHETIC_RESEARCH',authority:'none',input:spec,status,error,steps});
 }
-export const examples={craft:{steps:[{id:'craft',tool:'matter_idea_compose',args:{expression:'panels'}},{id:'verify',tool:'matter_idea_verify',args:{candidate:{$ref:'craft'}}}]},production:{steps:[{id:'fixture',tool:'production_fixture'},{id:'plan',tool:'production_plan',args:{fixture:{$ref:'fixture'}}},{id:'shadow',tool:'production_shadow',args:{fixture:{$ref:'fixture'}}}]},harvest:{steps:[{id:'fixture',tool:'production_fixture'},{id:'harvest',tool:'production_harvest',args:{fixture:{$ref:'fixture'}}}]},concord:{steps:[{id:'cards',tool:'concord_fixture'},{id:'plan',tool:'concord_plan',args:{fixture:{$ref:'cards'}}}]}};
+export const examples={nursery:{steps:[{id:'crossing',tool:'nursery_rehearse'}]},nativeNursery:{steps:[{id:'cycle',tool:'nursery_cycle'}]},craft:{steps:[{id:'craft',tool:'matter_idea_compose',args:{expression:'panels'}},{id:'verify',tool:'matter_idea_verify',args:{candidate:{$ref:'craft'}}}]},production:{steps:[{id:'fixture',tool:'production_fixture'},{id:'plan',tool:'production_plan',args:{fixture:{$ref:'fixture'}}},{id:'shadow',tool:'production_shadow',args:{fixture:{$ref:'fixture'}}}]},harvest:{steps:[{id:'fixture',tool:'production_fixture'},{id:'harvest',tool:'production_harvest',args:{fixture:{$ref:'fixture'}}}]},concord:{steps:[{id:'cards',tool:'concord_fixture'},{id:'plan',tool:'concord_plan',args:{fixture:{$ref:'cards'}}}]}};
