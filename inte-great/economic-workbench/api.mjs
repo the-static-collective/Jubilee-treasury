@@ -1,4 +1,5 @@
 import {catalog,call,workflow,verify,examples} from './engine.mjs';
+import {plant,readAsset,listAssets,descendAsset} from './nursery.mjs';
 import {workspace} from './workspace.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
@@ -7,6 +8,10 @@ export const extraTools=[
  {name:'workbench_workflow',description:'Compose 1–8 native instrument steps using prior result references.',inputSchema:schema({steps:{type:'array',items:{type:'object'}}},['steps'])},
  {name:'workbench_verify',description:'Check receipt content integrity, not truth or authority.',inputSchema:schema({receipt:{type:'object'}},['receipt'])},
  {name:'workbench_run_saved',description:'Run an explicitly selected saved synthetic workflow; never autosaves or grants authority.',inputSchema:schema({id:{type:'string'}},['id'])},
+ {name:'nursery_plant',description:'Save a held productive asset derived from a research receipt; no automatic admission.',inputSchema:schema({receipt:{type:'object'},kind:{type:'string',enum:['instrument','artifact','recipe','method']},selection:{type:'string'}},['receipt','kind'])},
+ {name:'nursery_list',description:'Search and verify locally held productive assets.',inputSchema:schema({kind:{type:'string'},query:{type:'string'}})},
+ {name:'nursery_read',description:'Reinspect a held productive asset and its source receipt.',inputSchema:schema({recordId:{type:'string'}},['recordId'])},
+ {name:'nursery_descend',description:'Explicitly fabricate from a saved verified carrier; local fabrication opt-in required.',inputSchema:schema({recordId:{type:'string'},program:{type:'object'},examples:{type:'array',items:{type:'object'}}},['recordId','program','examples'])},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -22,6 +27,10 @@ export async function dispatch(name,args={}){
  case 'workbench_workflow':return workflow(args);
  case 'workbench_verify':return {valid:verify(args.receipt)};
  case 'workbench_run_saved':{const r=workspace().read(args.id);if(r.body.kind!=='scenario')throw Error('Expected saved scenario');return workflow(r.body.value);}
+ case 'nursery_plant':return plant(args);
+ case 'nursery_list':return listAssets(args);
+ case 'nursery_read':return readAsset(args.recordId);
+ case 'nursery_descend':return descendAsset(args);
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
