@@ -3,6 +3,7 @@ import {plant,readAsset,listAssets,descendAsset} from './nursery.mjs';
 import {offer,discover,exportAssets,receive} from './carpollination.mjs';
 import {observe,compare,stress} from './ggc.mjs';
 import {replay as nucarpReplay,fixture as nucarpFixture} from './nucarp.mjs';
+import {reserveReplay,fixture as photosynthesisFixture,photosynthesis} from './photosynthesis.mjs';
 import {workspace} from './workspace.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
@@ -24,6 +25,9 @@ export const extraTools=[
  {name:'ggc_stress',description:'Compare available records against an explicit simulated record-loss set; not an actual recovery trial.',inputSchema:schema({settlement:{type:'string'},fixture:{type:'object'},exclude:{type:'array',items:{type:'string'}}},['settlement','fixture','exclude'])},
  {name:'nucarp_fixture',description:'Retrieve editable synthetic seasonal production and access issuance scenario.',inputSchema:schema()},
  {name:'nucarp_replay',description:'Replay bounded offer-specific access issuance, transfer, use and expiry with separate corpus and fabrication budget. No real money or rights.',inputSchema:schema({season:{type:'string'},corpusCents:{type:'integer'},projectBudgetCents:{type:'integer'},events:{type:'array',items:{type:'object'}}},['season','corpusCents','projectBudgetCents','events'])},
+ {name:'reserve_replay',description:'Replay fictional external intake, segregated corpus, backing commitments, losses, redemption and fabrication expenditure.',inputSchema:schema({events:{type:'array',items:{type:'object'}}},['events'])},
+ {name:'photosynthesis_fixture',description:'Prepare a synthetic production circuit using an explicitly selected saved native artifact record.',inputSchema:schema({recordId:{type:'string'}},['recordId'])},
+ {name:'photosynthesis_replay',description:'Rebuild the selected native artifact, compare bytes, replay reserve partition and NuCARP access, return local delivery bytes. No actual settlement.',inputSchema:schema({season:{type:'string'},reserveEvents:{type:'array',items:{type:'object'}},offerings:{type:'array',items:{type:'object'}},activity:{type:'array',items:{type:'object'}}},['season','reserveEvents','offerings','activity'])},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -52,6 +56,9 @@ export async function dispatch(name,args={}){
  case 'ggc_stress':return stress(args);
  case 'nucarp_fixture':return nucarpFixture();
  case 'nucarp_replay':return nucarpReplay(args);
+ case 'reserve_replay':return reserveReplay(args);
+ case 'photosynthesis_fixture':return photosynthesisFixture(args.recordId);
+ case 'photosynthesis_replay':return photosynthesis(args);
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
