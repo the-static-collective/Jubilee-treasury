@@ -27,10 +27,16 @@ jobs:
           git -C "$RUNNER_TEMP/graft" checkout --detach b89f737490cea77869e18b85602b33f06a4e51c9
           git clone https://github.com/the-static-collective/webZ.git "$RUNNER_TEMP/webz"
           git -C "$RUNNER_TEMP/webz" checkout --detach 3720a970df15e1a955c129c73bbc37cea6685028
+          git -C "$RUNNER_TEMP/graft" worktree add --detach "$RUNNER_TEMP/nursery" 94a49c4e28e4d49d4b7f80ee5ecb78f28c1334c9
+          git clone https://github.com/the-static-collective/static-os.git "$RUNNER_TEMP/static-os"
+          git -C "$RUNNER_TEMP/static-os" checkout --detach 906518c0f90fc1d4006284b47ccf943e72093623
       - name: Native donor tests
         run: |
           export ECON_GRAFT="$RUNNER_TEMP/graft"
           export ECON_WEBZ="$RUNNER_TEMP/webz"
+          export ECON_NURSERY="$RUNNER_TEMP/nursery"
+          export ECON_STATIC_OS="$RUNNER_TEMP/static-os"
+          export ECON_ENABLE_FABRICATION=1
           node --test inte-great/economic-workbench/test.mjs
       - name: Browser service smoke
         run: |
