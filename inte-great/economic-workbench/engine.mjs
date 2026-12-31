@@ -46,6 +46,33 @@ const source=(repo,commit,path)=>({repo,commit,path,url:github(repo,commit,path)
 const t=path=>source('Jubilee-treasury',TREASURY,path);
 const g=path=>source('GRAFT',GRAFT,path);
 const w=path=>source('webZ',WEBZ,path);
+// Independent scenarios, never additive portfolios. A harvest is a proposal, not inventory.
+async function compareProduction(a){
+ if(!Array.isArray(a.variants)||a.variants.length<2||a.variants.length>4)throw Error('Supply 2-4 independent variants');
+ const m=await graft(),seen=new Set(),variants=[];
+ for(const v of a.variants){
+  if(!object(v)||Object.keys(v).some(k=>!['id','fixture'].includes(k))||!id(v.id)||seen.has(v.id)||!object(v.fixture))throw Error('Invalid variant');
+  seen.add(v.id);
+  const compiled=m.compilePossibilities(v.fixture,{maxDepth:a.maxDepth??6,maxNodes:a.maxNodes??20000});
+  variants.push({id:v.id,baseline:compiled.baseline,result:compiled.result,proposal:compiled.proposal,search:compiled.search});
+ }
+ return {schema:'jubilee.production-comparison/v1',mode:'SYNTHETIC_RESEARCH',alternativesNotAdditive:true,variants,
+  deltas:variants.slice(1).map(v=>({id:v.id,relativeTo:variants[0].id,proposedGoalCountDelta:v.result.goalCount-variants[0].result.goalCount,addedGoals:v.result.goalIds.filter(x=>!variants[0].result.goalIds.includes(x)),lostGoals:variants[0].result.goalIds.filter(x=>!v.result.goalIds.includes(x))})),actualProduced:0};
+}
+async function harvestProduction(a){
+ const m=await graft(),fixture=a.fixture??m.makeGenerativeFixture();
+ const compiled=m.compilePossibilities(fixture,{maxDepth:a.maxDepth??6,maxNodes:a.maxNodes??20000});
+ const p=compiled.proposal;
+ const unmet=fixture.goals.filter(g=>p.unmet.includes(g.id)).map(g=>{
+  const need=g.requirements[0];
+  const recipes=fixture.recipes.filter(r=>r.town===g.town&&r.outputs.some(o=>o.resource===need.resource&&o.unit===need.unit));
+  const unallocated=p.remainingStock.reduce((n,l)=>n+(l.town===g.town&&l.resource===need.resource&&l.unit===need.unit?l.quantity:0),0);
+  return {goalId:g.id,requirement:need,town:g.town,alternativeStockBeforeGoalAllocation:unallocated,existingRecipeIds:recipes.map(r=>r.id),question:recipes.length?'Which prerequisite, competing allocation or production method could unlock this goal?':'Which bounded production method could yield this typed resource?',disposition:'HOLD'};
+ });
+ return {schema:'jubilee.production-harvest/v1',mode:'SYNTHETIC_RESEARCH',sourceFixtureHash:sha(canonical(fixture)),planHash:sha(canonical(compiled)),proposedGoals:compiled.result.goalIds,unmet,terminalCandidates:m.shadowOffersForReactor(compiled),
+  capabilityCandidates:unmet.map(u=>({id:'candidate-'+u.goalId,desiredOutput:u.requirement,town:u.town,existingRecipeIds:u.existingRecipeIds,question:u.question,requiredEvidence:['explicit inputs and units','finite resource availability','independent reviewer','control and falsifier','owner admission'],authority:'none',status:'HOLD'})),
+  actualProduced:0,actualInventoryAdded:0,actualCapabilitiesAdmitted:0};
+}
 const tools=[
  {name:'treasury_rehearse',description:'Run the original INTE-GREAT five-engine synthetic rehearsal (ANGEL, ANCHOR, QUESTION, CONCORD, EXODUS).',inputSchema:blank,example:{},sources:[t('inte-great/run.mjs')],call:async()=>{const m=await local('inte-great/run.mjs');return m.run();}},
  {name:'concord_fixture',description:'Return native editable CONCORD agreement cards. All actors and offers must remain fictional.',inputSchema:blank,example:{},sources:[t('labs/penny-puddle-014/composer.mjs')],call:async()=>{const m=await local('labs/penny-puddle-014/composer.mjs');return m.makeAgreementFixture();}},
@@ -53,7 +80,9 @@ const tools=[
  {name:'angel_rehearse',description:'Run native gift-forward and replenishment conservation example, fictional money only.',inputSchema:blank,example:{},sources:[t('labs/penny-puddle-008/demo.mjs')],call:async()=>{const m=await local('labs/penny-puddle-008/demo.mjs');return m.runAngelCycle();}},
  {name:'production_fixture',description:'Get editable native UNFUTURES inventory, typed recipes and goals. Requires pinned GRAFT checkout.',inputSchema:blank,example:{},sources:[g('unfutures/generator.mjs')],call:async()=>{const m=await graft();return m.makeGenerativeFixture();}},
  {name:'production_plan',description:'Native bounded recursive production planning. Explicit units, locations, stock, recipes and goal priorities; returns proposed output, not stock.',inputSchema:objSchema({fixture:jsonObject,maxDepth:{type:'integer',minimum:0,maximum:8},maxNodes:{type:'integer',minimum:10,maximum:100000}}),example:{maxDepth:6,maxNodes:20000},sources:[g('unfutures/generator.mjs')],call:async a=>{const m=await graft();return m.compilePossibilities(a.fixture??m.makeGenerativeFixture(),{maxDepth:a.maxDepth??6,maxNodes:a.maxNodes??20000});}},
- {name:'production_shadow',description:'Project only terminal hypothetical output from a native production plan; conflicting goal reservations stay explicit. Never stock.',inputSchema:objSchema({compiled:jsonObject},['compiled']),example:{},sources:[g('unfutures/generator.mjs')],call:async a=>{const m=await graft();return m.shadowOffersForReactor(a.compiled);}},
+ {name:'production_shadow',description:'Project only terminal hypothetical output from a native production plan; conflicting goal reservations stay explicit. Never stock.',inputSchema:objSchema({fixture:jsonObject,maxDepth:{type:'integer',minimum:0,maximum:8},maxNodes:{type:'integer',minimum:10,maximum:100000}}),example:{},sources:[g('unfutures/generator.mjs')],call:async a=>{const m=await graft();return m.shadowOffersForReactor(m.compilePossibilities(a.fixture??m.makeGenerativeFixture(),{maxDepth:a.maxDepth??6,maxNodes:a.maxNodes??20000}));}},
+ {name:'production_compare',description:'Compare 2-4 independent hypothetical economies under the same search bounds; never sum competing outputs.',inputSchema:objSchema({variants:{type:'array',items:jsonObject,minItems:2,maxItems:4},maxDepth:{type:'integer',minimum:0,maximum:8},maxNodes:{type:'integer',minimum:10,maximum:100000}},['variants']),example:{variants:[]},sources:[g('unfutures/generator.mjs')],call:compareProduction},
+ {name:'production_harvest',description:'Recompute a scenario and return terminal proposed outputs, unmet goals and held capability-development questions. No inventory or capability admission.',inputSchema:objSchema({fixture:jsonObject,maxDepth:{type:'integer',minimum:0,maximum:8},maxNodes:{type:'integer',minimum:10,maximum:100000}}),example:{},sources:[g('unfutures/generator.mjs')],call:harvestProduction},
  {name:'matter_idea_compose',description:'Native Mattercraft/Ideacraft distinction: consumptive material and nonconsumptive creative descent. Does not create rights, inventory or currency.',inputSchema:objSchema({profileId:{type:'string'},topic:{type:'string',maxLength:240},claimedWood:{type:'integer'},observedWood:{type:'integer'},proposedBurn:{type:'integer'},expression:{type:'string'}}),example:{claimedWood:42,observedWood:39,proposedBurn:4,expression:'panels'},sources:[w('bridge/harmony/craft-economy.mjs')],call:async a=>(await webz()).composeMatterIdeaCraft(a)},
  {name:'matter_idea_verify',description:'Verify the native craft candidate hash; integrity only, not actual production or rights.',inputSchema:objSchema({candidate:jsonObject},['candidate']),example:{},sources:[w('bridge/harmony/craft-economy.mjs')],call:async a=>({valid:await (await webz()).verifyMatterIdeaCraft(a.candidate)})}
 ];
@@ -70,8 +99,8 @@ export function catalog(){return {schema:'jubilee.economic-workbench.catalog/v1'
 function validate(schema,a){
  if(!object(a))throw Error('Arguments must be an object');
  for(const k of Object.keys(a)){if(!Object.hasOwn(schema.properties,k))throw Error('Unknown input: '+k);const p=schema.properties[k],v=a[k];
- if(p.type==='object'&&!object(v)||p.type==='string'&&typeof v!=='string'||p.type==='integer'&&!Number.isSafeInteger(v))throw Error('Invalid input: '+k);
- if(p.minimum!==undefined&&v<p.minimum||p.maximum!==undefined&&v>p.maximum||p.maxLength!==undefined&&v.length>p.maxLength)throw Error('Input outside bounds: '+k);}
+ if(p.type==='object'&&!object(v)||p.type==='array'&&!Array.isArray(v)||p.type==='string'&&typeof v!=='string'||p.type==='integer'&&!Number.isSafeInteger(v))throw Error('Invalid input: '+k);
+ if(p.minItems!==undefined&&v.length<p.minItems||p.maxItems!==undefined&&v.length>p.maxItems||p.minimum!==undefined&&v<p.minimum||p.maximum!==undefined&&v>p.maximum||p.maxLength!==undefined&&v.length>p.maxLength)throw Error('Input outside bounds: '+k);}
  for(const k of schema.required??[])if(!Object.hasOwn(a,k))throw Error('Missing input: '+k);
 }
 function receipt(body){return {...body,receiptId:'sha256:'+sha(canonical(body))};}
@@ -109,4 +138,4 @@ export async function workflow(spec){
  }
  return receipt({schema:'jubilee.economic-workbench.workflow/v1',mode:'SYNTHETIC_RESEARCH',authority:'none',input:spec,status,error,steps});
 }
-export const examples={craft:{steps:[{id:'craft',tool:'matter_idea_compose',args:{expression:'panels'}},{id:'verify',tool:'matter_idea_verify',args:{candidate:{$ref:'craft'}}}]},production:{steps:[{id:'fixture',tool:'production_fixture'},{id:'plan',tool:'production_plan',args:{fixture:{$ref:'fixture'}}},{id:'shadow',tool:'production_shadow',args:{compiled:{$ref:'plan'}}}]},concord:{steps:[{id:'cards',tool:'concord_fixture'},{id:'plan',tool:'concord_plan',args:{fixture:{$ref:'cards'}}}]}};
+export const examples={craft:{steps:[{id:'craft',tool:'matter_idea_compose',args:{expression:'panels'}},{id:'verify',tool:'matter_idea_verify',args:{candidate:{$ref:'craft'}}}]},production:{steps:[{id:'fixture',tool:'production_fixture'},{id:'plan',tool:'production_plan',args:{fixture:{$ref:'fixture'}}},{id:'shadow',tool:'production_shadow',args:{fixture:{$ref:'fixture'}}}]},harvest:{steps:[{id:'fixture',tool:'production_fixture'},{id:'harvest',tool:'production_harvest',args:{fixture:{$ref:'fixture'}}}]},concord:{steps:[{id:'cards',tool:'concord_fixture'},{id:'plan',tool:'concord_plan',args:{fixture:{$ref:'cards'}}}]}};
