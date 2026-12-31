@@ -11,7 +11,7 @@ export function workspace(dir=process.env.ECON_WORKSPACE){
  const key=x=>{if(typeof x!=='string'||!/^sha256:[a-f0-9]{64}$/.test(x))throw Error('Invalid record ID');return join(root,x.slice(7)+'.json');};
  function read(id){const p=key(id),s=lstatSync(p);if(!s.isFile()||s.size>MAX)throw Error('Invalid record file');const text=readFileSync(p,'utf8'),r=JSON.parse(text);if(r.id!==id||'sha256:'+digest(canonical(r.body))!==id)throw Error('Record integrity failure');return r;}
  function save(kind,value,title='Untitled'){
-  if(!['scenario','receipt','nursery'].includes(kind)||typeof title!=='string'||title.length>120)throw Error('Invalid record metadata');
+  if(!['scenario','receipt','nursery','crossing'].includes(kind)||typeof title!=='string'||title.length>120)throw Error('Invalid record metadata');
   if(kind==='receipt'&&!verify(value))throw Error('Receipt integrity failure');
   if(kind==='scenario'&&(!value||typeof value!=='object'||Array.isArray(value)))throw Error('Scenario must be an object');
   const body={schema:'jubilee.workbench.workspace/v1',kind,title,value},text=canonical(body);
