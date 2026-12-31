@@ -54,3 +54,46 @@ jobs:
           token=$(node -p "JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/session.json')).token")
           curl -fsS -H 'Origin: http://127.0.0.1:8765' -H "X-Workbench-Token: $token" -H 'Content-Type: application/json' -d '{"name":"concord_fixture"}' http://127.0.0.1:8765/invoke > "$RUNNER_TEMP/result.json"
           node -e "if(JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/result.json')).status!=='COMPUTED')process.exit(1)"
+      - name: Habitation HTTP cycle and cold restart
+        run: |
+          export ECON_WORKSPACE="$RUNNER_TEMP/home-smoke"
+          node inte-great/economic-workbench/server.mjs > "$RUNNER_TEMP/home-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8765/session > /dev/null; then break; fi
+            sleep 1
+          done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {writeFileSync} from 'node:fs';
+          const base='http://127.0.0.1:8765';
+          const page=await fetch(base).then(r=>r.text());
+          assert.ok(page.includes('id="homeOpen"')&&page.includes('/habitation.js'));
+          assert.ok((await fetch(base+'/habitation.js')).ok);
+          const session=await fetch(base+'/session').then(r=>r.json());
+          async function api(name,args={}){const r=await fetch(base+'/invoke',{method:'POST',headers:{Origin:base,'X-Workbench-Token':session.token,'Content-Type':'application/json'},body:JSON.stringify({name,args})});const j=await r.json();assert.ok(r.ok,j.error);return j;}
+          const home=await api('home_open',{participant:'Workshop',settlement:'Local',role:'human'});
+          const next=await api('home_update',{recordId:home.id,events:[{id:'project',kind:'project',op:'put',entry:{id:'p',label:'Workshop',goal:'Explore agreements',status:'active'}}]});
+          const plan=await api('agency_prepare',{recordId:next.id,projectId:'p',goal:'agreement-candidates',additionalTypes:['offer-cards'],maxDepth:1});
+          const result=await api('agency_step',{plan,edgeId:'agreement',args:{},confirm:true});
+          assert.equal(result.receipt.status,'COMPUTED');
+          writeFileSync(process.env.RUNNER_TEMP+'/home-recovery.json',JSON.stringify(result.descendantHome));
+          JS
+          kill "$pid"
+          wait "$pid" || true
+          node inte-great/economic-workbench/server.mjs > "$RUNNER_TEMP/home-restart.log" 2>&1 &
+          pid=$!
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8765/session > /dev/null; then break; fi
+            sleep 1
+          done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const base='http://127.0.0.1:8765',session=await fetch(base+'/session').then(r=>r.json());
+          const recordId=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/home-recovery.json','utf8'));
+          const r=await fetch(base+'/invoke',{method:'POST',headers:{Origin:base,'X-Workbench-Token':session.token,'Content-Type':'application/json'},body:JSON.stringify({name:'home_read',args:{recordId}})});
+          assert.ok(r.ok);const home=await r.json();
+          assert.equal(home.home.state.harvests.length,1);assert.equal(home.home.state.projects[0].status,'active');assert.equal(home.ancestry.length,3);
+          JS
