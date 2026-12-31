@@ -1,5 +1,6 @@
 import {catalog,call,workflow,verify,examples} from './engine.mjs';
 import {plant,readAsset,listAssets,descendAsset} from './nursery.mjs';
+import {offer,discover,exportAssets,receive} from './carpollination.mjs';
 import {workspace} from './workspace.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
@@ -12,6 +13,10 @@ export const extraTools=[
  {name:'nursery_list',description:'Search and verify locally held productive assets.',inputSchema:schema({kind:{type:'string'},query:{type:'string'}})},
  {name:'nursery_read',description:'Reinspect a held productive asset and its source receipt.',inputSchema:schema({recordId:{type:'string'}},['recordId'])},
  {name:'nursery_descend',description:'Explicitly fabricate from a saved verified carrier; local fabrication opt-in required.',inputSchema:schema({recordId:{type:'string'},program:{type:'object'},examples:{type:'array',items:{type:'object'}}},['recordId','program','examples'])},
+ {name:'carpollination_offer',description:'Advertise selected held nursery assets without publishing full source receipts.',inputSchema:schema({settlement:{type:'string'},recordIds:{type:'array',items:{type:'string'}}},['settlement','recordIds'])},
+ {name:'carpollination_discover',description:'Compare explicit capability needs against a received offer; matches remain hypotheses.',inputSchema:schema({offer:{type:'object'},needs:{type:'array',items:{type:'object'}}},['offer','needs'])},
+ {name:'carpollination_export',description:'Create a portable packet containing explicitly selected research assets and receipts.',inputSchema:schema({offer:{type:'object'},recordIds:{type:'array',items:{type:'string'}},destination:{type:'string'}},['offer','recordIds','destination'])},
+ {name:'carpollination_receive',description:'Independently verify a selected transfer packet and preserve held assets and a local crossing receipt.',inputSchema:schema({packet:{type:'object'},settlement:{type:'string'}},['packet','settlement'])},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -31,6 +36,10 @@ export async function dispatch(name,args={}){
  case 'nursery_list':return listAssets(args);
  case 'nursery_read':return readAsset(args.recordId);
  case 'nursery_descend':return descendAsset(args);
+ case 'carpollination_offer':return offer(args);
+ case 'carpollination_discover':return discover(args);
+ case 'carpollination_export':return exportAssets(args);
+ case 'carpollination_receive':return receive(args);
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
