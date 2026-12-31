@@ -81,6 +81,11 @@ async function harvestProduction(a){
 }
 const nurserySources=[t('labs/penny-puddle-015/capability.mjs'),source('GRAFT',NURSERY,'experiments/capability-015/compiler.mjs')];
 const stemSources=[source('static-os',CARPSTEM,'scripts/carpstem-differentiate.py'),source('static-os',CARPSTEM,'carpstem/tissue/manifest.json')];
+// Native renderer for bounded synthetic descendants; callers must preserve source lineage.
+export async function renderNativeStory(request){
+ const g=await native(donor('ECON_NURSERY',NURSERY),'experiments/capability-015/compiler.mjs');
+ return g.buildLocalCandidate(request);
+}
 async function nurseryRehearse(){
  const j=await local('labs/penny-puddle-015/capability.mjs');
  const g=await native(donor('ECON_NURSERY',NURSERY),'experiments/capability-015/compiler.mjs');
