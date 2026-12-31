@@ -1,6 +1,7 @@
 import {catalog,call,workflow,verify,examples} from './engine.mjs';
 import {plant,readAsset,listAssets,descendAsset} from './nursery.mjs';
 import {offer,discover,exportAssets,receive} from './carpollination.mjs';
+import {observe,compare,stress} from './ggc.mjs';
 import {workspace} from './workspace.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
@@ -17,6 +18,9 @@ export const extraTools=[
  {name:'carpollination_discover',description:'Compare explicit capability needs against a received offer; matches remain hypotheses.',inputSchema:schema({offer:{type:'object'},needs:{type:'array',items:{type:'object'}}},['offer','needs'])},
  {name:'carpollination_export',description:'Create a portable packet containing explicitly selected research assets and receipts.',inputSchema:schema({offer:{type:'object'},recordIds:{type:'array',items:{type:'string'}},destination:{type:'string'}},['offer','recordIds','destination'])},
  {name:'carpollination_receive',description:'Independently verify a selected transfer packet and preserve held assets and a local crossing receipt.',inputSchema:schema({packet:{type:'object'},settlement:{type:'string'}},['packet','settlement'])},
+ {name:'ggc_observe',description:'Observe six separate GGC evidence dimensions against an explicit synthetic scenario and held nursery inventory. No scalar or issuance.',inputSchema:schema({settlement:{type:'string'},fixture:{type:'object'},exclude:{type:'array',items:{type:'string'}}},['settlement','fixture'])},
+ {name:'ggc_compare',description:'Compare two same-scope content-hashed capacity cuts, including lost capabilities; not an authenticated history.',inputSchema:schema({before:{type:'object'},after:{type:'object'}},['before','after'])},
+ {name:'ggc_stress',description:'Compare available records against an explicit simulated record-loss set; not an actual recovery trial.',inputSchema:schema({settlement:{type:'string'},fixture:{type:'object'},exclude:{type:'array',items:{type:'string'}}},['settlement','fixture','exclude'])},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -40,6 +44,9 @@ export async function dispatch(name,args={}){
  case 'carpollination_discover':return discover(args);
  case 'carpollination_export':return exportAssets(args);
  case 'carpollination_receive':return receive(args);
+ case 'ggc_observe':return observe(args);
+ case 'ggc_compare':return compare(args);
+ case 'ggc_stress':return stress(args);
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
