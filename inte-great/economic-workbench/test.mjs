@@ -1,10 +1,10 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {call,workflow,verify,examples} from './engine.mjs';import {workspace} from './workspace.mjs';import {toolList} from './api.mjs';import {spawnSync} from 'node:child_process';
-test('catalog unique tools',()=>assert.equal(new Set(toolList().map(x=>x.name)).size,46));
+test('catalog unique tools',()=>assert.equal(new Set(toolList().map(x=>x.name)).size,toolList().length));
 test('native concord pipeline',async()=>{const r=await workflow(examples.concord);assert.equal(r.status,'COMPUTED');assert.equal(r.steps.length,2);assert.ok(verify(r));assert.ok(r.steps.every(s=>verify(s.receipt)));});
 test('refusal and tamper',async()=>{const r=await call('concord_fixture',{unknown:true});assert.equal(r.status,'REFUSED');assert.ok(verify(r));assert.equal(verify({...r,status:'COMPUTED'}),false);});
 test('workflow refuses forward reference',async()=>{const r=await workflow({steps:[{id:'a',tool:'concord_plan',args:{fixture:{$ref:'b'}}}]});assert.equal(r.status,'REFUSED');});
 test('workspace round trip and corruption',async()=>{const dir=mkdtempSync(join(tmpdir(),'econ-'));try{const w=workspace(dir);const r=await call('concord_fixture');const s=w.save('receipt',r,'fixture');assert.deepEqual(w.read(s.id),s);assert.equal(w.save('receipt',r,'fixture').id,s.id);assert.equal(w.list().length,1);assert.throws(()=>w.read('../bad'));writeFileSync(join(dir,s.id.slice(7)+'.json'),'{}');assert.throws(()=>w.read(s.id));}finally{rmSync(dir,{recursive:true,force:true});}});
-test('stdio MCP negotiation and call',()=>{const msgs=[{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'test',version:'1'}}},{jsonrpc:'2.0',method:'notifications/initialized'},{jsonrpc:'2.0',id:2,method:'tools/list'},{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'concord_fixture',arguments:{}}}];const r=spawnSync(process.execPath,[new URL('./mcp.mjs',import.meta.url).pathname],{input:msgs.map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8',timeout:30000});assert.equal(r.status,0,r.stderr);const rows=r.stdout.trim().split('\n').map(JSON.parse);assert.equal(rows.length,3);assert.equal(rows[1].result.tools.length,46);assert.equal(rows[2].result.isError,false);});
+test('stdio MCP negotiation and call',()=>{const msgs=[{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'test',version:'1'}}},{jsonrpc:'2.0',method:'notifications/initialized'},{jsonrpc:'2.0',id:2,method:'tools/list'},{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'concord_fixture',arguments:{}}}];const r=spawnSync(process.execPath,[new URL('./mcp.mjs',import.meta.url).pathname],{input:msgs.map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8',timeout:30000});assert.equal(r.status,0,r.stderr);const rows=r.stdout.trim().split('\n').map(JSON.parse);assert.equal(rows.length,3);assert.deepEqual(rows[1].result.tools,toolList());assert.equal(rows[2].result.isError,false);});
 test('native donor production',async()=>{const r=await workflow(examples.production);assert.equal(r.status,process.env.ECON_GRAFT?'COMPUTED':'UNAVAILABLE');});
 test('native donor craft',async()=>{const r=await workflow(examples.craft);assert.equal(r.status,process.env.ECON_WEBZ?'COMPUTED':'UNAVAILABLE');if(process.env.ECON_WEBZ)assert.equal(r.steps[1].receipt.result.valid,true);});
 
@@ -124,5 +124,55 @@ test('photosynthesis: fresh native GRAFT artifact to bounded access and local re
  const over=structuredClone(spec);over.offerings[0].creatorUnits=20;await assert.rejects(()=>photosynthesis(over,store));
  const fake=structuredClone(spec);fake.activity.push({id:'bad',type:'MANIFEST'});await assert.rejects(()=>photosynthesis(fake,store));
  const env=process.env.ECON_WORKSPACE;process.env.ECON_WORKSPACE=dir;try{const api=await import('./api.mjs');assert.deepEqual(await api.dispatch('photosynthesis_fixture',{recordId:p.recordId}),spec);const apiOut=await api.dispatch('photosynthesis_replay',spec);assert.equal(apiOut.deliveries[0].html,out.deliveries[0].html);}finally{if(env===undefined)delete process.env.ECON_WORKSPACE;else process.env.ECON_WORKSPACE=env;}
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('ecology routes respect conjunction and unresolved owner gates',async()=>{
+ const {atlas,routes}=await import('./ecology.mjs');
+ const t=toolList(),a=atlas(t);assert.equal(a.transformations.length,23);
+ assert.ok(a.transformations.filter(x=>x.tool).every(x=>x.state==='REGISTERED_RESEARCH_TOOL'));
+ const r=routes({available:['held-artifact','transform-sequence'],goal:'descendant-artifact',maxDepth:1},t);
+ assert.equal(r.routes[0].steps[0].tool,'metabolism_run');assert.equal(r.actualExecution,false);
+ assert.equal(routes({available:['held-artifact'],goal:'descendant-artifact',maxDepth:1},t).routes.length,0);
+ assert.equal(routes({available:['editorial-hold','authenticated-rights','editorial-approval'],goal:'public-edition'},t).routes.length,0);
+});
+test('habitation: cold replay, divergent revisions, explicit agency and refusal',async()=>{
+ const {openHome,readHome,updateHome,listHomes,navigateHome}=await import('./home.mjs');
+ const {prepare,takeStep}=await import('./agency.mjs');
+ const dir=mkdtempSync(join(tmpdir(),'habitation-'));
+ try{
+ const store=workspace(dir),h=openHome({participant:'Lumi-fixture',settlement:'Mirage-fixture',role:'ai'},store);
+ const event={id:'project-event',kind:'project',op:'put',entry:{id:'p',label:'Workshop',goal:'Inspect agreements',status:'active'}};
+ const a=await updateHome({recordId:h.id,events:[event]},store);
+ const b=await updateHome({recordId:h.id,events:[{id:'resource-event',kind:'resource',op:'put',entry:{id:'wood',label:'Wood',quantity:3,unit:'bundle',source:'fictional declaration'}}]},store);
+ assert.equal(listHomes(workspace(dir)).heads.length,2);
+ assert.equal(readHome(a.id,workspace(dir)).home.state.projects[0].id,'p');
+ assert.equal(readHome(b.id,store).home.state.resources[0].quantity,3);
+ await assert.rejects(()=>updateHome({recordId:a.id,events:[event]},store),/Duplicate/);
+ const plan=await prepare({recordId:a.id,projectId:'p',goal:'agreement-candidates',additionalTypes:['offer-cards'],maxDepth:1},toolList(),store);
+ assert.equal(plan.choices[0].tool,'concord_plan');
+ await assert.rejects(()=>takeStep({plan,edgeId:'agreement',args:{},confirm:false},toolList(),store));
+ await assert.rejects(()=>takeStep({plan:{...plan,projectGoal:'changed'},edgeId:'agreement',args:{},confirm:true},toolList(),store));
+ const r=await takeStep({plan,edgeId:'agreement',args:{},confirm:true},toolList(),store);
+ assert.equal(r.receipt.status,'COMPUTED',r.receipt.error);
+ const returned=readHome(r.descendantHome,workspace(dir));
+ assert.equal(returned.home.state.harvests[0].recordId,r.receiptRecordId);
+ assert.equal(returned.home.state.projects[0].status,'active');
+ assert.equal(listHomes(store).heads.length,2);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('metabolism: real descendant bytes and source lineage',async()=>{
+ if(!process.env.ECON_NURSERY)return;
+ const {plant}=await import('./nursery.mjs');const {metabolize,extractCaptions}=await import('./metabolism.mjs');
+ const dir=mkdtempSync(join(tmpdir(),'metabolism-'));
+ try{const store=workspace(dir),r=await call('nursery_rehearse');assert.equal(r.status,'COMPUTED',r.error);
+ const p=await plant({receipt:r,kind:'artifact'},store);
+ const m=await metabolize({recordId:p.recordId,steps:['reverse','annotate']},store);
+ assert.equal(m.editions.length,2);assert.equal(m.editions[1].parentArtifact,m.editions[0].artifactId);
+ assert.deepEqual(m.editions[0].inputCaptions,extractCaptions(r.result.packet.html));
+ assert.deepEqual(m.editions[1].inputCaptions,m.editions[0].outputCaptions);
+ assert.equal(m.originalConsumed,false);assert.equal(m.actualCurrencyIssued,0);
+ assert.deepEqual(await metabolize({recordId:p.recordId,steps:['reverse','annotate']},store),m);
+ await assert.rejects(()=>metabolize({recordId:p.recordId,steps:['execute']},store));
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
