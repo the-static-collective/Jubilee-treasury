@@ -1,10 +1,10 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {call,workflow,verify,examples} from './engine.mjs';import {workspace} from './workspace.mjs';import {toolList} from './api.mjs';import {spawnSync} from 'node:child_process';
-test('catalog unique tools',()=>assert.equal(new Set(toolList().map(x=>x.name)).size,36));
+test('catalog unique tools',()=>assert.equal(new Set(toolList().map(x=>x.name)).size,43));
 test('native concord pipeline',async()=>{const r=await workflow(examples.concord);assert.equal(r.status,'COMPUTED');assert.equal(r.steps.length,2);assert.ok(verify(r));assert.ok(r.steps.every(s=>verify(s.receipt)));});
 test('refusal and tamper',async()=>{const r=await call('concord_fixture',{unknown:true});assert.equal(r.status,'REFUSED');assert.ok(verify(r));assert.equal(verify({...r,status:'COMPUTED'}),false);});
 test('workflow refuses forward reference',async()=>{const r=await workflow({steps:[{id:'a',tool:'concord_plan',args:{fixture:{$ref:'b'}}}]});assert.equal(r.status,'REFUSED');});
 test('workspace round trip and corruption',async()=>{const dir=mkdtempSync(join(tmpdir(),'econ-'));try{const w=workspace(dir);const r=await call('concord_fixture');const s=w.save('receipt',r,'fixture');assert.deepEqual(w.read(s.id),s);assert.equal(w.save('receipt',r,'fixture').id,s.id);assert.equal(w.list().length,1);assert.throws(()=>w.read('../bad'));writeFileSync(join(dir,s.id.slice(7)+'.json'),'{}');assert.throws(()=>w.read(s.id));}finally{rmSync(dir,{recursive:true,force:true});}});
-test('stdio MCP negotiation and call',()=>{const msgs=[{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'test',version:'1'}}},{jsonrpc:'2.0',method:'notifications/initialized'},{jsonrpc:'2.0',id:2,method:'tools/list'},{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'concord_fixture',arguments:{}}}];const r=spawnSync(process.execPath,[new URL('./mcp.mjs',import.meta.url).pathname],{input:msgs.map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8',timeout:30000});assert.equal(r.status,0,r.stderr);const rows=r.stdout.trim().split('\n').map(JSON.parse);assert.equal(rows.length,3);assert.equal(rows[1].result.tools.length,36);assert.equal(rows[2].result.isError,false);});
+test('stdio MCP negotiation and call',()=>{const msgs=[{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'test',version:'1'}}},{jsonrpc:'2.0',method:'notifications/initialized'},{jsonrpc:'2.0',id:2,method:'tools/list'},{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'concord_fixture',arguments:{}}}];const r=spawnSync(process.execPath,[new URL('./mcp.mjs',import.meta.url).pathname],{input:msgs.map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8',timeout:30000});assert.equal(r.status,0,r.stderr);const rows=r.stdout.trim().split('\n').map(JSON.parse);assert.equal(rows.length,3);assert.equal(rows[1].result.tools.length,43);assert.equal(rows[2].result.isError,false);});
 test('native donor production',async()=>{const r=await workflow(examples.production);assert.equal(r.status,process.env.ECON_GRAFT?'COMPUTED':'UNAVAILABLE');});
 test('native donor craft',async()=>{const r=await workflow(examples.craft);assert.equal(r.status,process.env.ECON_WEBZ?'COMPUTED':'UNAVAILABLE');if(process.env.ECON_WEBZ)assert.equal(r.steps[1].receipt.result.valid,true);});
 
@@ -79,4 +79,23 @@ test('GGC six dimensions, stable cuts, same-scope comparison and no fabricated a
  assert.equal(loss.after.dimensions.resilience.coldRecovery,null);
  }
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('CARPCOIN native adapters and species boundaries',async()=>{
+ const r=await call('species_catalog');assert.equal(r.status,'COMPUTED',r.error);assert.equal(r.result.species.length,14);
+ const p=await call('puddle_plan',{amountCents:200,sources:[{id:'a',balanceCents:120,canTenderHere:true},{id:'b',balanceCents:80,canTenderHere:true}],merchant:{allowsSplitTender:true}});assert.equal(p.status,'COMPUTED',p.error);assert.equal(p.result.status,'split');assert.equal(p.result.actualPaymentMade,false);
+ const h=await call('hum_preview',{previousMask:1,qualifiedTodayMs:4800000,currentSingle:true});assert.equal(h.status,'COMPUTED',h.error);assert.equal(h.result.newAwards,3);assert.equal(h.result.price,2);
+ const penny=await call('penny_rehearse');assert.equal(penny.status,process.env.ECON_PENNY?'COMPUTED':'UNAVAILABLE',penny.error);if(process.env.ECON_PENNY){assert.equal(penny.result.stages.work.pending,100);assert.equal(penny.result.stages.audited.active,93);assert.equal(penny.result.stages.audited.bookCoins,93);}
+ const crossing=await call('species_crossing',{legs:[{id:'a',species:'HUM',quantity:1,unit:'local-HUM',sourceRef:'a',from:'A',to:'B'},{id:'b',species:'MATTER',quantity:1,unit:'bundle',sourceRef:'b',from:'B',to:'A'}]});assert.equal(crossing.status,'REFUSED');
+});
+test('NuCARP: separate corpus, finite access, transfer, use, expiry and refusals',async()=>{
+ const {replay,fixture}=await import('./nucarp.mjs');const s=fixture(),r=replay(s);
+ assert.equal(r.corpusCents,1000);assert.equal(r.projectSpentCents,200);assert.equal(r.projectRemainingCents,100);assert.equal(r.offers[0].issued,5);assert.equal(r.offers[0].outstanding,4);assert.equal(r.offers[0].used,1);assert.equal(r.actualCurrencyIssued,0);
+ assert.deepEqual(replay(s),r);
+ const over=structuredClone(s);over.events[2].creatorUnits=6;assert.throws(()=>replay(over));
+ const spend=structuredClone(s);spend.events[0].costCents=301;assert.throws(()=>replay(spend));
+ const dup=structuredClone(s);dup.events.push({...dup.events[1],id:'duplicate',offer:'another'});assert.throws(()=>replay(dup));
+ const bad=structuredClone(s);bad.events[3].quantity=3;assert.throws(()=>replay(bad));
+ const close=structuredClone(s);close.events.push({id:'close',type:'CLOSE',offer:'print-session',acknowledgedExpiry:true});const c=replay(close);assert.equal(c.offers[0].expired,4);assert.equal(c.offers[0].outstanding,0);
+ const api=await import('./api.mjs');assert.deepEqual(await api.dispatch('nucarp_replay',s),r);
 });
