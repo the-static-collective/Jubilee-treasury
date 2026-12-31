@@ -6,6 +6,7 @@ export const extraTools=[
  {name:'workbench_examples',description:'Retrieve runnable workflow examples.',inputSchema:schema()},
  {name:'workbench_workflow',description:'Compose 1–8 native instrument steps using prior result references.',inputSchema:schema({steps:{type:'array',items:{type:'object'}}},['steps'])},
  {name:'workbench_verify',description:'Check receipt content integrity, not truth or authority.',inputSchema:schema({receipt:{type:'object'}},['receipt'])},
+ {name:'workbench_run_saved',description:'Run an explicitly selected saved synthetic workflow; never autosaves or grants authority.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -20,6 +21,7 @@ export async function dispatch(name,args={}){
  case 'workbench_examples':return examples;
  case 'workbench_workflow':return workflow(args);
  case 'workbench_verify':return {valid:verify(args.receipt)};
+ case 'workbench_run_saved':{const r=workspace().read(args.id);if(r.body.kind!=='scenario')throw Error('Expected saved scenario');return workflow(r.body.value);}
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
