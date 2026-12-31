@@ -9,6 +9,7 @@ import {cultureMetabolism} from './culture-metabolism.mjs';
 import {atlas,routes} from './ecology.mjs';
 import {openHome,readHome,updateHome,listHomes,navigateHome} from './home.mjs';
 import {prepare,takeStep} from './agency.mjs';
+import {fixtures as oozeFixtures,explore as oozeExplore,compare as oozeCompare,preserve as oozePreserve,reenter as oozeReenter} from './ooze.mjs';
 import {workspace} from './workspace.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
@@ -44,6 +45,11 @@ export const extraTools=[
  {name:'home_navigate',description:'Discover possible economic routes from inspected home references and explicitly declared additional types.',inputSchema:schema({recordId:{type:'string'},goal:{type:'string'},additionalTypes:{type:'array',items:{type:'string'}},maxDepth:{type:'integer'}},['recordId','goal'])},
  {name:'agency_prepare',description:'Prepare a bounded research plan for an existing participant project.',inputSchema:schema({recordId:{type:'string'},projectId:{type:'string'},goal:{type:'string'},additionalTypes:{type:'array',items:{type:'string'}},maxDepth:{type:'integer'}},['recordId','projectId','goal'])},
  {name:'agency_step',description:'Execute one explicitly confirmed allowlisted research operation and preserve its result in a descendant home.',inputSchema:schema({plan:{type:'object'},edgeId:{type:'string'},args:{type:'object'},confirm:{type:'boolean'}},['plan','edgeId','args','confirm'])},
+ {name:'ooze_fixtures',description:'Retrieve two invented local ecologies with identical recipe vocabulary but different resources.',inputSchema:schema()},
+ {name:'ooze_explore',description:'Probe locally declared transformations without prescribing a final form. Protect explicit resource floors and existing goals.',inputSchema:schema({place:{type:'string'},conditions:{type:'array'},fixture:{type:'object'},protectedLots:{type:'array'},protectedGoals:{type:'array'},hypotheses:{type:'array'}},['place','conditions','fixture','protectedLots','protectedGoals','hypotheses'])},
+ {name:'ooze_compare',description:'Recompute two independent local developmental fields and compare reachable forms without pooling stocks.',inputSchema:schema({left:{type:'object'},right:{type:'object'}},['left','right'])},
+ {name:'ooze_preserve',description:'Explicitly preserve a synthetic developmental field and its native computation for later reentry.',inputSchema:schema({spec:{type:'object'},confirm:{type:'boolean'}},['spec','confirm'])},
+ {name:'ooze_reenter',description:'Cold-replay a stored field against pinned native machinery.',inputSchema:schema({recordId:{type:'string'}},['recordId'])},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -86,6 +92,11 @@ export async function dispatch(name,args={}){
  case 'home_navigate':return navigateHome(args,toolList());
  case 'agency_prepare':return prepare(args,toolList());
  case 'agency_step':return takeStep(args,toolList());
+ case 'ooze_fixtures':return oozeFixtures();
+ case 'ooze_explore':return oozeExplore(args);
+ case 'ooze_compare':return oozeCompare(args);
+ case 'ooze_preserve':return oozePreserve(args);
+ case 'ooze_reenter':return oozeReenter(args);
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
