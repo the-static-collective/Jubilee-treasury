@@ -10,6 +10,7 @@ import {atlas,routes} from './ecology.mjs';
 import {openHome,readHome,updateHome,listHomes,navigateHome} from './home.mjs';
 import {prepare,takeStep} from './agency.mjs';
 import {fixtures as oozeFixtures,explore as oozeExplore,compare as oozeCompare,preserve as oozePreserve,reenter as oozeReenter} from './ooze.mjs';
+import {intake as oozeIntake,trial as oozeTrial,rotation as oozeRotation,preserve as oozeLanguageSave,fixtures as oozeCommonsFixtures} from './ooze-language.mjs';
 import {workspace} from './workspace.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
@@ -50,6 +51,11 @@ export const extraTools=[
  {name:'ooze_compare',description:'Recompute two independent local developmental fields and compare reachable forms without pooling stocks.',inputSchema:schema({left:{type:'object'},right:{type:'object'}},['left','right'])},
  {name:'ooze_preserve',description:'Explicitly preserve a synthetic developmental field and its native computation for later reentry.',inputSchema:schema({spec:{type:'object'},confirm:{type:'boolean'}},['spec','confirm'])},
  {name:'ooze_reenter',description:'Cold-replay a stored field against pinned native machinery.',inputSchema:schema({recordId:{type:'string'}},['recordId'])},
+ {name:'ooze_language',description:'Preserve exact informal language and caller-supplied interpretations with source spans; no inferred facts or consent.',inputSchema:schema({text:{type:'string'},sourceRef:{type:'string'},readings:{type:'array'}},['text','sourceRef','readings'])},
+ {name:'ooze_trial',description:'Test one new transformation hypothesis against an unchanged local control, protected resources and needs.',inputSchema:schema({spec:{type:'object'},language:{type:'object'},readingId:{type:'string'},recipe:{type:'object'},hypothesis:{type:'object'}},['spec','language','readingId','recipe','hypothesis'])},
+ {name:'ooze_rotation',description:'Explore independent synthetic host availability without booking venues or inferring consent.',inputSchema:schema({days:{type:'array'},hosts:{type:'array'},requireAccess:{type:'boolean'}},['days','hosts'])},
+ {name:'ooze_language_save',description:'Explicitly save a local source-span interpretation specimen.',inputSchema:schema({text:{type:'string'},sourceRef:{type:'string'},readings:{type:'array'},confirm:{type:'boolean'}},['text','sourceRef','readings','confirm'])},
+ {name:'ooze_commons_fixtures',description:'Synthetic East and West Bank, rotating church and novel transformation controls.',inputSchema:schema()},
  {name:'workspace_list',description:'List saved local synthetic scenarios and receipts.',inputSchema:schema()},
  {name:'workspace_read',description:'Read and verify a local workspace record.',inputSchema:schema({id:{type:'string'}},['id'])},
  {name:'workspace_save',description:'Explicitly save a synthetic scenario or receipt to configured local workspace. No external effects.',inputSchema:schema({kind:{type:'string',enum:['scenario','receipt']},value:{type:'object'},title:{type:'string'}},['kind','value'])}
@@ -97,6 +103,11 @@ export async function dispatch(name,args={}){
  case 'ooze_compare':return oozeCompare(args);
  case 'ooze_preserve':return oozePreserve(args);
  case 'ooze_reenter':return oozeReenter(args);
+ case 'ooze_language':return oozeIntake(args);
+ case 'ooze_trial':return oozeTrial(args);
+ case 'ooze_rotation':return oozeRotation(args);
+ case 'ooze_language_save':return oozeLanguageSave(args);
+ case 'ooze_commons_fixtures':return oozeCommonsFixtures();
  case 'workspace_list':return workspace().list();
  case 'workspace_read':return workspace().read(args.id);
  case 'workspace_save':return workspace().save(args.kind,args.value,args.title);
