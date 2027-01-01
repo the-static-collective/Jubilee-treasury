@@ -217,3 +217,88 @@ test('OOZE 002: new hypothesis control, no stock injection',async()=>{
  assert.deepEqual(a.variant.fixture.inventory,f.west.fixture.inventory);
  const b=structuredClone(f.trial);b.spec.fixture.inventory=b.spec.fixture.inventory.filter(x=>x.resource!=='paper');assert.equal((await trial(b)).verdict,'HOLD_OR_REFUSED');
 });
+
+
+// FIRST FRUIT 001: one synthetic bench proposal through existing instruments.
+// No physical fabrication, measured stock, financial activity, or admission.
+test('FIRST FRUIT 001: corpus remains untouched and backing shortage stays visible',async()=>{
+ const {reserveReplay}=await import('./photosynthesis.mjs');
+ const input={events:[
+ {id:'intake',type:'INTAKE',externalReceipt:'sha256:'+'1'.repeat(64),amountCents:110000,corpusCents:80000,backingCents:20000,projectCents:10000},
+ {id:'commit',type:'ENCUMBER',claim:'fixture-claim',amountCents:12000},
+ {id:'plan',type:'FABRICATE',project:'bench-method',amountCents:2000,creator:'maker',sponsor:'sponsor'}
+ ]};
+ const r=reserveReplay(input);
+ assert.equal(r.corpusCents,80000);assert.equal(r.projectRemainingCents,8000);
+ assert.equal(r.uncommittedBackingCents,8000);assert.equal(r.actualFundsMoved,0);
+ assert.throws(()=>reserveReplay({events:[...input.events,{id:'overspend',type:'FABRICATE',project:'extra',amountCents:8001,creator:'maker',sponsor:'sponsor'}]}));
+ const loss=[...input.events,{id:'loss',type:'LOSS',amountCents:10000,reviewer:'reviewer'}];
+ const l=reserveReplay({events:loss});
+ assert.equal(l.shortfallCents,2000);assert.equal(l.backingFrozen,true);assert.equal(l.corpusCents,80000);
+ assert.throws(()=>reserveReplay({events:[...loss,{id:'redeem',type:'REDEEM',claim:'fixture-claim',amountCents:1,holderAccepts:true,stewardAccepts:true}]}));
+ console.log('FIRST_FRUIT_RESERVE '+JSON.stringify({scenarioId:r.scenarioId,corpusCents:r.corpusCents,projectRemainingCents:r.projectRemainingCents,lossShortfallCents:l.shortfallCents,actualFundsMoved:0}));
+});
+
+test('FIRST FRUIT 001: native bench hypothesis to independent held recipe inheritance',{skip:!process.env.ECON_GRAFT},async()=>{
+ const {intake,trial}=await import('./ooze-language.mjs');
+ const {plant,readAsset}=await import('./nursery.mjs');
+ const {offer,discover,exportAssets,receive}=await import('./carpollination.mjs');
+ const {replay}=await import('./nucarp.mjs');
+ const {reserveReplay}=await import('./photosynthesis.mjs');
+ const {canonical}=await import('./engine.mjs');
+ const {createHash}=await import('node:crypto');
+ const quote='One thing through everything.';
+ const language=intake({text:quote,sourceRef:'conversation:2027-01-01:first-fruit-approval',readings:[{id:'bench',start:0,end:quote.length,quote,kind:'proposal',interpretation:'Carry one garden bench proposal through native planning, preservation and independent reception.',question:'Can a bench recipe become reachable without consuming protected stock or displacing existing care?',falsifier:'Missing timber, displaced care, or failed independent receipt verification.'}]});
+ const place='Waseca-fixture';
+ const io=(resource,unit,quantity=1)=>({resource,unit,quantity});
+ const care={id:'care',town:place,inputs:[io('heat','slot'),io('shelter','slot')],outputs:[io('safe-room','slot')],steward:'care-maker',reviewer:'care-reviewer'};
+ const recipe={id:'first-bench',town:place,inputs:[io('timber','lot'),io('tool-access','slot'),io('work-time','slot')],outputs:[io('garden-bench','piece')],steward:'bench-maker',reviewer:'bench-reviewer'};
+ const stocks=[io('heat','slot'),io('shelter','slot'),io('timber','lot',2),io('tool-access','slot'),io('work-time','slot')];
+ const spec={place,conditions:[{id:'scope',statement:'Invented resources, not actual Waseca inventory or a construction drawing.',sourceRef:language.cutId}],fixture:{label:'SYNTHETIC_ONLY',towns:[place],inventory:stocks.map(v=>({id:'lot-'+v.resource,town:place,owner:'fixture-'+v.resource,...v})),recipes:[care],goals:[{id:'existing-care',town:place,requester:'existing-participant',priority:10,requirements:[io('safe-room','slot')]}]},protectedLots:[{lotId:'lot-timber',quantity:1,reason:'Existing protected material floor'}],protectedGoals:['existing-care'],hypotheses:[{recipeId:'care',sourceRef:language.cutId,question:'Preserve existing care?',falsifier:'Care cannot be served'}]};
+ const input={spec,language,readingId:'bench',recipe,hypothesis:{recipeId:recipe.id,sourceRef:language.cutId,question:'Does the proposed recipe unlock a bench?',falsifier:'Missing material or displacement'}};
+ const result=await trial(input);
+ assert.equal(result.verdict,'SUPPORTS_BOUNDED_REACHABILITY');
+ assert.ok(result.gained.includes('garden-bench/piece'));assert.deepEqual(result.lost,[]);
+ assert.deepEqual(result.variant.fixture.inventory,spec.fixture.inventory);
+ const missing=structuredClone(input);missing.spec.fixture.inventory.find(x=>x.id==='lot-timber').quantity=1;
+ assert.equal((await trial(missing)).verdict,'HOLD_OR_REFUSED');
+ const fixture=structuredClone(result.variant.fixture);
+ // Apply the same protected floor before a separate explicit goal plan.
+ fixture.inventory=fixture.inventory.map(x=>({...x,quantity:x.quantity-(spec.protectedLots.find(p=>p.lotId===x.id)?.quantity??0)})).filter(x=>x.quantity>0);
+ fixture.goals.push({id:'bench-goal',town:place,requester:'fixture-neighbor',priority:1,requirements:[io('garden-bench','piece')]});
+ const plan=await call('production_plan',{fixture,maxDepth:6,maxNodes:20000});
+ assert.equal(plan.status,'COMPUTED',plan.error);
+ assert.ok(plan.result.result.goalIds.includes('bench-goal'));assert.ok(plan.result.result.goalIds.includes('existing-care'));
+ assert.ok(verify(plan));
+ const dirA=mkdtempSync(join(tmpdir(),'first-fruit-a-')),dirB=mkdtempSync(join(tmpdir(),'first-fruit-b-'));
+ try{
+ const a=workspace(dirA),b=workspace(dirB);
+ const planted=await plant({receipt:plan,kind:'recipe',selection:recipe.id},a);
+ const advertised=await offer({settlement:'Waseca-fixture',recordIds:[planted.recordId]},a);
+ const discovery=await discover({offer:advertised,needs:[{id:'bench',kind:'recipe',query:'garden-bench'}]},b);
+ assert.equal(discovery.matches.length,1);
+ const packet=await exportAssets({offer:advertised,recordIds:[planted.recordId],destination:'Mirage-fixture'},a);
+ await assert.rejects(()=>receive({packet,settlement:'Wrong'},b));
+ const corrupt=structuredClone(packet);corrupt.entries[0].asset.description='forged';
+ const {packetId,...body}=corrupt;corrupt.packetId='sha256:'+createHash('sha256').update(canonical(body)).digest('hex');
+ await assert.rejects(()=>receive({packet:corrupt,settlement:'Mirage-fixture'},b));assert.equal(b.list().length,0);
+ const received=await receive({packet,settlement:'Mirage-fixture'},b);
+ const cold=workspace(dirB);
+ const inherited=await readAsset(received.receipt.imported[0].recordId,cold);
+ assert.equal(inherited.asset.assetId,planted.asset.assetId);
+ assert.equal((await receive({packet,settlement:'Mirage-fixture'},cold)).recordId,received.recordId);
+ // A separate modeled offer of access to the held digital recipe, NOT a physical bench.
+ // A hash and fictional reviewer cannot establish real admission or entitlement.
+ const reserve=reserveReplay({events:[{id:'intake',type:'INTAKE',externalReceipt:'sha256:'+'2'.repeat(64),amountCents:110000,corpusCents:80000,backingCents:20000,projectCents:10000},{id:'design',type:'FABRICATE',project:'bench-method',amountCents:2000,creator:'maker',sponsor:'sponsor'}]});
+ const scenario={season:'first-fruit-001',corpusCents:reserve.corpusCents,projectBudgetCents:10000,events:[
+ {id:'design',type:'FABRICATE',project:'bench-method',costCents:2000,creator:'maker',sponsor:'sponsor'},
+ {id:'manifest',type:'MANIFEST',project:'bench-method',offer:'recipe-access',capacityKey:'bench-recipe-access',evidenceRef:inherited.asset.assetId,resource:'bench-method',unit:'access-slot',quantity:2,provider:'fixture-workshop',reviewer:'fixture-reviewer'},
+ {id:'spawn',type:'SPAWN',offer:'recipe-access',creatorUnits:1,sponsorUnits:1},
+ {id:'give',type:'CIRCULATE',offer:'recipe-access',from:'sponsor',to:'neighbor',quantity:1,senderAccepts:true,recipientAccepts:true},
+ {id:'use',type:'USE',offer:'recipe-access',holder:'neighbor',quantity:1,providerAccepts:true,holderAccepts:true}]};
+ const access=replay(scenario);assert.equal(access.corpusCents,reserve.corpusCents);assert.equal(access.projectRemainingCents,reserve.projectRemainingCents);
+ assert.equal(access.offers[0].outstanding,1);assert.equal(access.actualCurrencyIssued,0);assert.equal(access.actualPhysicalOutput,0);
+ const over=structuredClone(scenario);over.events[2].creatorUnits=2;assert.throws(()=>replay(over));
+ console.log('FIRST_FRUIT_NATIVE '+JSON.stringify({languageId:language.cutId,trialId:result.cutId,planReceiptId:plan.receiptId,recipeAssetId:planted.asset.assetId,transferId:packet.packetId,receptionId:received.receipt.packetId,accessScenarioId:access.scenarioId,gained:result.gained,protectedGoals:spec.protectedGoals,corpusCents:reserve.corpusCents,projectRemainingCents:reserve.projectRemainingCents,actualPhysicalOutput:0,actualCurrencyIssued:0,authority:'none',disposition:'HOLD'}));
+ }finally{rmSync(dirA,{recursive:true,force:true});rmSync(dirB,{recursive:true,force:true});}
+});
