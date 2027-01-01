@@ -299,6 +299,66 @@ test('FIRST FRUIT 001: native bench hypothesis to independent held recipe inheri
  const access=replay(scenario);assert.equal(access.corpusCents,reserve.corpusCents);assert.equal(access.projectRemainingCents,reserve.projectRemainingCents);
  assert.equal(access.offers[0].outstanding,1);assert.equal(access.actualCurrencyIssued,0);assert.equal(access.actualPhysicalOutput,0);
  const over=structuredClone(scenario);over.events[2].creatorUnits=2;assert.throws(()=>replay(over));
+
+ // FIRST FRUIT 002: witness this exact computed recipe and reception using
+ // unmodified, blob-pinned Jubilochain source. No live network or real operators.
+ const {execFileSync}=await import('node:child_process');
+ const {readFileSync,mkdirSync}=await import('node:fs');
+ const {pathToFileURL}=await import('node:url');
+ const jubiloCommit='c95d99f8165f05010ebb2b1a9219570f87090167';
+ const jubiloPath='experiments/jubilochain-001/jubilochain.mjs';
+ const jubiloBlob='78146f282c98db1825a7ec675eefb606e7ef7418';
+ const nativeBytes=execFileSync('git',['show',jubiloCommit+':'+jubiloPath]);
+ assert.equal(execFileSync('git',['hash-object','--stdin'],{input:nativeBytes,encoding:'utf8'}).trim(),jubiloBlob);
+ const nativeFile=join(dirA,'jubilochain-native.mjs');
+ writeFileSync(nativeFile,nativeBytes);
+ const J=await import(pathToFileURL(nativeFile).href);
+ const h=x=>createHash('sha256').update(canonical(x)).digest('hex');
+ const bare=x=>{assert.match(x,/^sha256:[a-f0-9]{64}$/);return x.slice(7);};
+ const subject=bare(inherited.asset.assetId);
+ assert.equal(subject,'80839b005a1df3f70d6f084525f1a196fe293352435595b7cd40a61e1fd28ecc');
+ const nodes=Array.from({length:5},()=>J.identity());
+ const genesis=J.genesis(nodes),network=h(genesis);
+ const born=J.event(nodes[0],network,'RECOVER',subject,bare(plan.receiptId),'reported');
+ const first=J.block(genesis,[],[born]);
+ const votes=nodes.slice(0,4).map((n,i)=>J.vote(genesis,[],first,n,join(dirA,'vote-'+i)));
+ const chain=[{block:first,votes}];
+ assert.equal(J.validateChain(genesis,chain),true);
+ assert.throws(()=>J.validateChain(genesis,[{block:first,votes:votes.slice(0,3)}]),/quorum/);
+ const conflict=J.block(genesis,[],[J.event(nodes[1],network,'RECOVER',subject,'0'.repeat(64),'reported')]);
+ assert.throws(()=>J.vote(genesis,[],conflict,nodes[0],join(dirA,'vote-0')),/double vote/);
+ const traveled=J.event(nodes[1],network,'PROPAGATE',subject,bare(received.receipt.packetId),'reported');
+ const next=J.block(genesis,chain,[traveled]);
+ const nextVotes=nodes.slice(1).map((n,i)=>J.vote(genesis,chain,next,n,join(dirA,'vote-'+(i+1))));
+ const bundle={genesis,chain:[...chain,{block:next,votes:nextVotes}]};
+ assert.equal(J.validateChain(genesis,bundle.chain),true);
+ assert.throws(()=>J.restore(bundle,'0'.repeat(64)),/untrusted genesis/);
+ const bad=structuredClone(bundle);bad.chain[1].block.events[0].body.evidence='0'.repeat(64);
+ assert.throws(()=>J.restore(bad,network));
+ const publicDir=join(dirA,'public');mkdirSync(publicDir);
+ for(let i=0;i<5;i++) {
+  const garden=join(publicDir,'garden-'+i);
+  J.publish(bundle,network,garden,'garden-'+i+'.example');
+  assert.deepEqual(J.restore(JSON.parse(readFileSync(join(garden,'seed.json'),'utf8')),network),bundle);
+ }
+ const lineage={schema:'jubilee.first-fruit.receipt/v1',mode:'SYNTHETIC_RESEARCH',authority:'none',disposition:'HOLD',source:{workbenchParent:'8a18a2be0d2eec8facda4aa413b23f518fa1d817',jubiloCommit,jubiloBlob},trustedGenesisHash:network,recipeAssetId:inherited.asset.assetId,planReceiptId:plan.receiptId,transfer:packet,reception:received.receipt,checkpoint:bundle,actualPhysicalOutput:0,actualCurrencyIssued:0,actualFundsMoved:0};
+ const bytes=JSON.stringify(lineage);
+ assert.ok(!bytes.includes('PRIVATE KEY'));
+ writeFileSync(join(publicDir,'first-fruit-lineage.json'),bytes);
+ const restored=JSON.parse(readFileSync(join(publicDir,'first-fruit-lineage.json'),'utf8'));
+ const independentlyRestored=J.restore(restored.checkpoint,network);
+ assert.equal(independentlyRestored.chain[0].block.events[0].body.subject,bare(restored.recipeAssetId));
+ assert.equal(independentlyRestored.chain[0].block.events[0].body.evidence,bare(restored.planReceiptId));
+ assert.equal(independentlyRestored.chain[1].block.events[0].body.evidence,bare(restored.reception.packetId));
+ const third=workspace(join(dirB,'third-cold-workspace'));
+ const thirdReception=await receive({packet:restored.transfer,settlement:'Mirage-fixture'},third);
+ assert.equal(thirdReception.receipt.packetId,restored.reception.packetId);
+ assert.equal((await readAsset(thirdReception.receipt.imported[0].recordId,third)).asset.assetId,restored.recipeAssetId);
+ if(process.env.FIRST_FRUIT_OUTPUT){
+  const {cpSync}=await import('node:fs');
+  cpSync(publicDir,process.env.FIRST_FRUIT_OUTPUT,{recursive:true,errorOnExist:true,force:false});
+ }
+ console.log('FIRST_FRUIT_JUBILO '+JSON.stringify({recipeAssetId:restored.recipeAssetId,genesisHash:network,lineageDigest:h(lineage),heights:bundle.chain.length,signaturesPerHeight:bundle.chain.map(c=>c.votes.length),mirrors:5,founderAbsentSecond:true,thirdWorkspaceRecovered:true,authority:'none',disposition:'HOLD'}));
  console.log('FIRST_FRUIT_NATIVE '+JSON.stringify({languageId:language.cutId,trialId:result.cutId,planReceiptId:plan.receiptId,recipeAssetId:planted.asset.assetId,transferId:packet.packetId,receptionId:received.receipt.packetId,accessScenarioId:access.scenarioId,gained:result.gained,protectedGoals:spec.protectedGoals,corpusCents:reserve.corpusCents,projectRemainingCents:reserve.projectRemainingCents,actualPhysicalOutput:0,actualCurrencyIssued:0,authority:'none',disposition:'HOLD'}));
  }finally{rmSync(dirA,{recursive:true,force:true});rmSync(dirB,{recursive:true,force:true});}
 });
