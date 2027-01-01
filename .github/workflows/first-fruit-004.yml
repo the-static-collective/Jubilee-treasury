@@ -1,0 +1,82 @@
+name: FIRST FRUIT 004 - Shrine Seed
+on:
+  pull_request:
+    paths:
+      - 'inte-great/economic-workbench/shrine/**'
+      - '.github/workflows/first-fruit-004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Assemble exact-source carrier
+        shell: bash
+        run: |
+          set -euo pipefail
+          kit="$RUNNER_TEMP/FIRST-FRUIT-004"
+          mkdir -p "$kit/runtime"
+          cp inte-great/economic-workbench/shrine/{restore.mjs,README.md,first-fruit-root.json} "$kit/"
+          for name in engine species workspace nursery carpollination; do
+            cp "inte-great/economic-workbench/$name.mjs" "$kit/runtime/"
+          done
+          git show c95d99f8165f05010ebb2b1a9219570f87090167:experiments/jubilochain-001/jubilochain.mjs > "$kit/runtime/jubilochain.mjs"
+          test "$(git hash-object "$kit/runtime/jubilochain.mjs")" = 78146f282c98db1825a7ec675eefb606e7ef7418
+          git init "$kit/graft"
+          git -C "$kit/graft" config core.autocrlf false
+          git -C "$kit/graft" fetch --no-tags --depth=1 https://github.com/the-static-collective/GRAFT.git b89f737490cea77869e18b85602b33f06a4e51c9
+          git -C "$kit/graft" checkout --detach FETCH_HEAD
+          test "$(git -C "$kit/graft" rev-parse HEAD)" = b89f737490cea77869e18b85602b33f06a4e51c9
+          test -z "$(git -C "$kit/graft" remote)"
+          test -z "$(git -C "$kit/graft" status --porcelain --untracked-files=all)"
+          mkdir -p "$RUNNER_TEMP/carrier"
+          cd "$RUNNER_TEMP"
+          zip -q -r -y carrier/FIRST-FRUIT-004-SHRINE-SEED.zip FIRST-FRUIT-004
+          test "$(stat -c %s carrier/FIRST-FRUIT-004-SHRINE-SEED.zip)" -lt 134217728
+          cd carrier
+          sha256sum FIRST-FRUIT-004-SHRINE-SEED.zip > FIRST-FRUIT-004-SHRINE-SEED.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shrine-carrier-004
+          path: ${{ runner.temp }}/carrier
+          if-no-files-found: error
+          retention-days: 30
+  cold-recovery:
+    needs: assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: shrine-carrier-004
+          path: carrier
+      - name: Independently restore with no checkout, credentials, or network
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd carrier
+          sha256sum -c FIRST-FRUIT-004-SHRINE-SEED.zip.sha256
+          unzip -q FIRST-FRUIT-004-SHRINE-SEED.zip
+          test ! -d .git
+          cd FIRST-FRUIT-004
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env PATH="$PATH" HOME="$HOME" sh -ec '
+            test "$(ip -o link show | wc -l)" -eq 1
+            ip -o link show lo
+            node restore.mjs "$1"
+          ' sh "$RUNNER_TEMP/recovered-shrine"
+          test -f "$RUNNER_TEMP/recovered-shrine/restore-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shrine-cold-recovery-004
+          path: ${{ runner.temp }}/recovered-shrine
+          if-no-files-found: error
+          retention-days: 30

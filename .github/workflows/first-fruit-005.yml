@@ -1,0 +1,107 @@
+name: FIRST FRUIT 005 - Pocket Shrine
+on:
+  pull_request:
+    paths:
+      - 'inte-great/economic-workbench/shrine/pocket/**'
+      - '.github/workflows/first-fruit-005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recover pinned native root and static Pocket adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          kit="$RUNNER_TEMP/pocket"
+          cp -r inte-great/economic-workbench/shrine/pocket "$kit"
+          root="$kit/root/FIRST-FRUIT-004"
+          mkdir -p "$root/runtime"
+          cp inte-great/economic-workbench/shrine/{restore.mjs,README.md,first-fruit-root.json} "$root/"
+          for name in engine species workspace nursery carpollination; do
+            cp "inte-great/economic-workbench/$name.mjs" "$root/runtime/"
+          done
+          git show c95d99f8165f05010ebb2b1a9219570f87090167:experiments/jubilochain-001/jubilochain.mjs > "$root/runtime/jubilochain.mjs"
+          git init "$root/graft"
+          git -C "$root/graft" config core.autocrlf false
+          git -C "$root/graft" config core.filemode false
+          git -C "$root/graft" fetch --no-tags --depth=1 https://github.com/the-static-collective/GRAFT.git b89f737490cea77869e18b85602b33f06a4e51c9
+          git -C "$root/graft" checkout --detach FETCH_HEAD
+          test -z "$(git -C "$root/graft" remote)"
+          python3 "$kit/build.py"
+          cd "$RUNNER_TEMP"
+          zip -q -r -y pocket.zip pocket
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocket-carrier
+          path: ${{ runner.temp }}/pocket.zip
+          if-no-files-found: error
+  platforms:
+    needs: assemble
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocket-carrier
+          path: carrier
+      - name: Restore only from portable archive; generate for another platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd carrier
+          python -m zipfile -e pocket.zip .
+          cd pocket
+          node --test core-test.mjs
+          node shrine.mjs grow root reclaimed-timber browser first.json
+          node shrine.mjs grow first.json cedar-offcut windows second.json
+          node shrine.mjs verify second.json verified.json
+          node shrine.mjs html second.json child.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocket-${{ matrix.os }}
+          path: |
+            carrier/pocket/verified.json
+            carrier/pocket/second.json
+            carrier/pocket/child.html
+          if-no-files-found: error
+  cross-receive:
+    needs: platforms
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocket-carrier
+          path: carrier
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pocket-*-latest
+          path: descendants
+      - name: Receive independent OS-generated descendants on fresh runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m zipfile -e carrier/pocket.zip carrier
+          cd carrier/pocket
+          for target in ubuntu-latest windows-latest macos-latest; do
+            test -f "../../descendants/pocket-$target/second.json"
+            node shrine.mjs verify "../../descendants/pocket-$target/second.json" "$target-received.json"
+          done
