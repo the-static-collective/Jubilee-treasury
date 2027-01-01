@@ -1,0 +1,103 @@
+name: FIRST FRUIT 003 - Wandering Seed
+on:
+  pull_request:
+    paths:
+      - 'inte-great/economic-workbench/first-fruit-003.mjs'
+      - '.github/workflows/first-fruit-003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows-birth:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: first-fruit-002-public-seed
+          run-id: 53180587352
+          github-token: ${{ github.token }}
+          path: incoming
+      - name: Pin GRAFT
+        shell: bash
+        run: |
+          git clone https://github.com/the-static-collective/GRAFT.git "$RUNNER_TEMP/graft"
+          git -C "$RUNNER_TEMP/graft" checkout --detach b89f737490cea77869e18b85602b33f06a4e51c9
+      - name: Windows inherits and adapts
+        shell: pwsh
+        run: |
+          $env:ECON_GRAFT = Join-Path $env:RUNNER_TEMP "graft"
+          node inte-great/economic-workbench/first-fruit-003.mjs windows incoming/first-fruit-lineage.json outgoing
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wandering-windows
+          path: outgoing/lineage.json
+          if-no-files-found: error
+  mac-descendant:
+    needs: windows-birth
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: wandering-windows
+          path: incoming
+      - name: Pin GRAFT and independently replay
+        shell: bash
+        run: |
+          git clone https://github.com/the-static-collective/GRAFT.git "$RUNNER_TEMP/graft"
+          git -C "$RUNNER_TEMP/graft" checkout --detach b89f737490cea77869e18b85602b33f06a4e51c9
+          export ECON_GRAFT="$RUNNER_TEMP/graft"
+          node inte-great/economic-workbench/first-fruit-003.mjs mac incoming/lineage.json outgoing
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wandering-mac
+          path: outgoing/lineage.json
+          if-no-files-found: error
+  windows-return:
+    needs: mac-descendant
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: wandering-mac
+          path: incoming
+      - name: Pin GRAFT
+        shell: bash
+        run: |
+          git clone https://github.com/the-static-collective/GRAFT.git "$RUNNER_TEMP/graft"
+          git -C "$RUNNER_TEMP/graft" checkout --detach b89f737490cea77869e18b85602b33f06a4e51c9
+      - name: Verify entire ancestry on fresh Windows runner
+        shell: pwsh
+        run: |
+          $env:ECON_GRAFT = Join-Path $env:RUNNER_TEMP "graft"
+          node inte-great/economic-workbench/first-fruit-003.mjs return incoming/lineage.json outgoing
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wandering-seed-return
+          path: outgoing
+          if-no-files-found: error
+          retention-days: 30
