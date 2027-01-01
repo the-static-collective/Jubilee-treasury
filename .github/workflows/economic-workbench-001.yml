@@ -39,7 +39,16 @@ jobs:
           export ECON_STATIC_OS="$RUNNER_TEMP/static-os"
           export ECON_ENABLE_FABRICATION=1
           export ECON_PENNY="$RUNNER_TEMP/penny"
+          export FIRST_FRUIT_OUTPUT="$RUNNER_TEMP/first-fruit-public"
+          git cat-file -e c95d99f8165f05010ebb2b1a9219570f87090167^{commit}
           node --test inte-great/economic-workbench/test.mjs
+      - name: Preserve First Fruit synthetic public lineage
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-fruit-002-public-seed
+          path: ${{ runner.temp }}/first-fruit-public
+          if-no-files-found: error
+          retention-days: 30
       - name: Browser service smoke
         run: |
           export ECON_WORKSPACE="$RUNNER_TEMP/workbench-records"
