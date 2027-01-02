@@ -39,7 +39,7 @@ function plan(input){
  if(borrower.consent!==true&&minimum>0)reasons.add('BORROWER_CONSENT_REQUIRED');
  const capacity=lenders.map((l,i)=>{
   // Do not rely on any future repayment to protect lender liquidity.
-  const headroom=Math.min(...base.map(b=>Math.min(...b.lenders[i].rows.filter(r=>r.day>=start).map(r=>r.balance-b.scenario.lenders[l.id].reserve))));
+  const headroom=Math.min(...base.map(b=>Math.min(...b.lenders[i].rows.filter(r=>r.day>=start).map(r=>r.balance-(b.scenario.lenders[l.id].reserve??0)))));
   const baselineGap=base.some(b=>b.lenders[i].maximumGap>0);
   return {id:l.id,cents:l.consent===true&&l.latestDue>=due&&!baselineGap?Math.max(0,Math.min(headroom,l.maxExposure)):0};
  });
@@ -59,7 +59,7 @@ function plan(input){
    const result=forecast(s.lenders[l.id],days,delta);
    return {id:l.id,baselineGap:b.lenders[i].maximumGap,afterGap:result.maximumGap,finalBalance:result.finalBalance};
   });
-  return {id:s.id,repaymentDay:repayment,baselineGap:b.borrower.maximumGap,afterGap:after.maximumGap,baselineShortfallDays:b.borrower.shortfallDays,afterShortfallDays:after.shortfallDays,horizons:after.horizons,outstandingPrincipal:repayment===null?total:0,lenderResults};
+  return {id:s.id,repaymentDay:repayment,baselineGap:b.borrower.maximumGap,afterGap:after.maximumGap,baselineShortfallDays:b.borrower.shortfallDays,afterShortfallDays:after.shortfallDays,horizons:after.horizons,outstandingPrincipal:repayment===null?total:0,contractualDueDay:due,lateOrMissingRepayment:total>0&&(repayment===null||repayment>due),lenderResults};
  });
  return {status:!candidate?'HOLD':minimum===0?'NO_BRIDGE_NEEDED':'CANDIDATE_REVIEW',minimumCents:minimum,unallocatedCents:left,reasons:[...reasons],allocations:actual,results,interestCents:0,authority:'none',realSettlement:false,publicProjection:{mode:'synthetic-only',individualAmounts:false,recipientRecords:false}};
 }
