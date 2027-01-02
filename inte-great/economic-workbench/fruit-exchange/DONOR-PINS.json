@@ -1,0 +1,128 @@
+[
+  {
+    "name": "engine.mjs",
+    "remote": "inte-great/economic-workbench/engine.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "a36670d6326fcf651a053c0c00203a7690e767ea"
+  },
+  {
+    "name": "workspace.mjs",
+    "remote": "inte-great/economic-workbench/workspace.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "b948f148c491c6468ecead0bd9e4c7efde968bec"
+  },
+  {
+    "name": "species.mjs",
+    "remote": "inte-great/economic-workbench/species.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "fd8ee19fcea8b090c4186b9326afc13cbe20233a"
+  },
+  {
+    "name": "api.mjs",
+    "remote": "inte-great/economic-workbench/api.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "16cd2c67e1ca2710806409e5738ccc977e5b1a8e"
+  },
+  {
+    "name": "nursery.mjs",
+    "remote": "inte-great/economic-workbench/nursery.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "568063ef96f11a7f0e506fb77ce1ceaeaddac310"
+  },
+  {
+    "name": "carpollination.mjs",
+    "remote": "inte-great/economic-workbench/carpollination.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "c6691e2026297584a6debe0e177e460f82fd7add"
+  },
+  {
+    "name": "ggc.mjs",
+    "remote": "inte-great/economic-workbench/ggc.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "3212fd7e1917f9981c5f3f6be05ffab3fa02cd56"
+  },
+  {
+    "name": "nucarp.mjs",
+    "remote": "inte-great/economic-workbench/nucarp.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "94805e98b756836c4a261866186dd756dec8b4ad"
+  },
+  {
+    "name": "photosynthesis.mjs",
+    "remote": "inte-great/economic-workbench/photosynthesis.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "eebc645520b71eefdb2ec17f61aff7c5c766df4b"
+  },
+  {
+    "name": "metabolism.mjs",
+    "remote": "inte-great/economic-workbench/metabolism.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "e040843602524b8e2c6e6d3a6aa83d2101a00b73"
+  },
+  {
+    "name": "culture-metabolism.mjs",
+    "remote": "inte-great/economic-workbench/culture-metabolism.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "891711a58c2f54c25299315a4ca7419d969064e6"
+  },
+  {
+    "name": "ecology.mjs",
+    "remote": "inte-great/economic-workbench/ecology.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "479805ce51c9d70523fa2bc1a4dc9441d8494263"
+  },
+  {
+    "name": "home.mjs",
+    "remote": "inte-great/economic-workbench/home.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "52af9bfe15519426fc88f0e2e13802bb2edb0983"
+  },
+  {
+    "name": "agency.mjs",
+    "remote": "inte-great/economic-workbench/agency.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "e96ff27f6fa16d9abcbdeaf35c90515e160c3a42"
+  },
+  {
+    "name": "ooze.mjs",
+    "remote": "inte-great/economic-workbench/ooze.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "f4375335d553a264cb9b46a4a8b2a264d57f9eb8"
+  },
+  {
+    "name": "ooze-language.mjs",
+    "remote": "inte-great/economic-workbench/ooze-language.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "b258fd27b39a47db131c69260a2b632e0f192618"
+  },
+  {
+    "name": "cli.mjs",
+    "remote": "inte-great/economic-workbench/cli.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "e0e4d3e4b8475f8ff71c279e3fb1eb191aad2f21"
+  },
+  {
+    "name": "mcp.mjs",
+    "remote": "inte-great/economic-workbench/mcp.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "96f8878d1998eb7a584705c9a55e32d325db93c8"
+  },
+  {
+    "name": "server.mjs",
+    "remote": "inte-great/economic-workbench/server.mjs",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "a41250bafe3811356978429d9524be3295845d80"
+  },
+  {
+    "name": "README.md",
+    "remote": "inte-great/economic-workbench/README.md",
+    "ref": "670171084545fe375261d90ea28d12456df4748f",
+    "sha": "37153ae5753784c2630ad9fb6c4fbd9e831dbea0"
+  },
+  {
+    "name": "fruit.mjs",
+    "remote": "experiments/quiet-ledger-001/holon-001/fruit.mjs",
+    "ref": "9afa0722fa92931674f7bc814c1f992f10a8180a",
+    "sha": "ca91f996d94ef94b3eaac5e1fa7c6749c4fb55f7"
+  }
+]
