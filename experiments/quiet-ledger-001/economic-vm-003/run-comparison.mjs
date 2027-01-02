@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {fixtures,caseDigest,reference,compare} from './fixtures.mjs';
+const dir=resolve(process.env.PUBLIC_RECEIPTS??'public-receipts');
+const read=async name=>JSON.parse(await readFile(join(dir,name),'utf8'));
+const native=await read('vm002-public.json'), zama=await read('zama-polyphonic.json');
+const upstream=process.env.RELATTE_ROOT;
+if(!upstream)throw Error('Pinned reLATTE checkout required');
+const {verifyVm004Offer,verifyVm004Ack,verifyVm004Grant,verifyVm004Usage,verifyWasmExecutionWitness}=await import(pathToFileURL(resolve(upstream,'src/index.ts')).href);
+const {wasm_base64,...carrier}=native.candidate;
+const candidate={...carrier,wasm_bytes:Buffer.from(wasm_base64,'base64')};
+assert.equal(candidate.wasm_bytes.toString('hex'),'0061736d0100000001070160027f7f017f03020100070801047374657000000a0e010c0020014100200120004d1b0b');
+assert.equal(native.settlement,false);assert.equal(zama.chainId,31337);
+assert.equal(zama.observations.length,fixtures.length);
+assert.equal(native.results.length,3);
+const labels=['hearth-host','control-host','overspend-host'];
+assert.deepEqual(native.results.map(r=>r.label).sort(),labels.sort());
+const verified=[];
+for(const r of native.results){
+ const lease={candidate,offer:r.offer,ack:r.ack,pins:r.pins,evidence:r.evidence,grant:r.grant};
+ assert.ok(await verifyVm004Offer(candidate,r.offer,r.pins));
+ assert.ok(await verifyVm004Ack(candidate,r.offer,r.ack,r.pins));
+ assert.ok(await verifyVm004Grant(lease));
+ assert.ok(await verifyWasmExecutionWitness({candidate,evidence:r.evidence,receipt:r.witness_receipt,pinned_witness_key:r.pinned_witness_key}));
+ assert.ok(await verifyVm004Usage({lease,receipt:r.usage_receipt,witness_receipt:r.witness_receipt,pinned_witness_key:r.pinned_witness_key}));
+ const w=r.witness_receipt.extensions.vm003;
+ assert.equal(r.result,w.observed_result);assert.equal(r.settlement,false);
+ verified.push({label:r.label,balance:w.input.left,request:w.input.right,result:w.observed_result,receipt:r.witness_receipt.receipt_id});
+}
+const a=verified.find(r=>r.label==='hearth-host'),b=verified.find(r=>r.label==='control-host');
+assert.deepEqual([a.balance,a.request,a.result],[b.balance,b.request,b.result]);assert.notEqual(a.receipt,b.receipt);
+const reports=fixtures.map(c=>{
+ const r=verified.find(r=>r.label===(c.id==='affordable'?'hearth-host':'overspend-host'));
+ assert.deepEqual([r.balance,r.request],[c.balance,c.request]);
+ const z=zama.observations.filter(o=>o.caseDigest===caseDigest(c));assert.equal(z.length,1);
+ return compare(c,[{target:'javascript',caseDigest:caseDigest(c),evidenceClass:'local-reference',result:reference(c)},{target:'relatte-vm004',caseDigest:caseDigest(c),evidenceClass:'verified-native-signatures',result:r.result},...z]);
+});
+await writeFile(join(dir,'polyphonic-report.json'),JSON.stringify({scope:'public synthetic single-runner comparison; pins supplied by local run, not external identity attestation',reports,authority:'none',settlement:false},null,2)+'\n');
+console.log(JSON.stringify(reports));
+assert.ok(reports.every(r=>r.outcome==='SUPPORTS'));
