@@ -1,0 +1,26 @@
+name: Carparts 004 white hole
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/carparts-004/**'
+      - '.github/workflows/carparts-004.yml'
+permissions:
+  contents: read
+jobs:
+  white-hole:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --input-type=module -e "import {verifyWhite,storageSensitivity} from './experiments/quiet-ledger-001/carparts-004/white-hole.mjs'; console.log(JSON.stringify({primary:verifyWhite(),sensitivity:storageSensitivity()},null,2))" > white-hole-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: white-hole-synthetic-receipt
+          path: white-hole-receipt.json
+          if-no-files-found: error
