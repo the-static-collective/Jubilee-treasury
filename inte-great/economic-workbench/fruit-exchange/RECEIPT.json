@@ -1,0 +1,81 @@
+{
+  "checks": 18,
+  "result": {
+    "schema": "jubilee.fruit-exchange-crossing/v1",
+    "mode": "SYNTHETIC_RESEARCH",
+    "authority": "none",
+    "disposition": "HOLD_PROPOSAL_ONLY",
+    "verifiedFixture": true,
+    "proof": "f428433090d3ad581aa4aba046999ddb0b9f975db115fc51ca1371eec92444c7",
+    "target": "612eb2941102a9a367ea585c50e395e1a4f1f0ac6d9832fa7e91cb5727d29d4e",
+    "nativeResult": "c8301022ce0ec9d823e986c0d587f6da1a8209fa88de5022f0ae26071143ad74",
+    "sourceBirth": "b67cde3cde78ccdc5611ed9988a783a02713b2d2d3d53bb8d76e8f2a34288461",
+    "materials": {
+      "incoming": 9600,
+      "stock": 9000,
+      "residual": 600,
+      "released": 0
+    },
+    "candidates": [
+      {
+        "id": "b67cde3cde78ccdc5611ed9988a783a02713b2d2d3d53bb8d76e8f2a34288461",
+        "kind": "jig",
+        "grams": 4200,
+        "role": "reusable-instrument",
+        "status": "HELD_FIXTURE",
+        "custody": "successor:612eb2941102a9a367ea585c50e395e1a4f1f0ac6d9832fa7e91cb5727d29d4e"
+      },
+      {
+        "id": "799019cab465b935b1b5635cb00c07ba9fdec4789763e87171c5723fbf5e42d2",
+        "kind": "pouch",
+        "grams": 1500,
+        "parents": [
+          "b67cde3cde78ccdc5611ed9988a783a02713b2d2d3d53bb8d76e8f2a34288461"
+        ],
+        "certificate": "b9462dbc60ad8ac1f1d4e03183d1394f02af8bb6b5d731075b88409349054d2e",
+        "role": "productive-output",
+        "status": "HOLD_CUSTODY_ADMISSION"
+      },
+      {
+        "id": "8aa7dd1762f2baab8d4293b8396e5dcd6ce95a713e62d54635c145072e37773d",
+        "kind": "pad",
+        "grams": 3300,
+        "parents": [
+          "b67cde3cde78ccdc5611ed9988a783a02713b2d2d3d53bb8d76e8f2a34288461"
+        ],
+        "certificate": "3a2387190b0bd553fae8401c9ed6f6f7ec55b494ed51f24e3f1a1c6d9d99d626",
+        "role": "productive-output",
+        "status": "HOLD_CUSTODY_ADMISSION"
+      }
+    ],
+    "holon": {
+      "nodes": [
+        {
+          "id": "b67cde3cde78ccdc5611ed9988a783a02713b2d2d3d53bb8d76e8f2a34288461",
+          "kind": "CAPABILITY"
+        },
+        {
+          "id": "799019cab465b935b1b5635cb00c07ba9fdec4789763e87171c5723fbf5e42d2",
+          "kind": "MATERIAL"
+        },
+        {
+          "id": "8aa7dd1762f2baab8d4293b8396e5dcd6ce95a713e62d54635c145072e37773d",
+          "kind": "MATERIAL"
+        }
+      ],
+      "claims": 0,
+      "lots": 0,
+      "obligations": 0,
+      "realSettlement": false
+    },
+    "actualInventoryAdded": 0,
+    "actualSettlementCents": 0,
+    "actualPeopleFed": 0,
+    "limits": [
+      "Historical snapshots of migrated custody may be stale",
+      "New children require independent custody admission",
+      "Synthetic reproduction is not evidence of real material production, use or funding"
+    ]
+  },
+  "recordId": "sha256:4fee6a61fbf43ff05ed12f41e560f5d1011640d7ef4cb725c7590bf59df3fe5f"
+}

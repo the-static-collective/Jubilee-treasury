@@ -12,8 +12,11 @@ import {prepare,takeStep} from './agency.mjs';
 import {fixtures as oozeFixtures,explore as oozeExplore,compare as oozeCompare,preserve as oozePreserve,reenter as oozeReenter} from './ooze.mjs';
 import {intake as oozeIntake,trial as oozeTrial,rotation as oozeRotation,preserve as oozeLanguageSave,fixtures as oozeCommonsFixtures} from './ooze-language.mjs';
 import {workspace} from './workspace.mjs';
+import {inspect as fruitInspect,preserve as fruitPreserve} from './fruit-exchange/bridge.mjs';
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 export const extraTools=[
+ {name:'fruit_exchange_inspect',description:'Replay the pinned synthetic Fruit Exchange 011 lineage, custody succession and native production. HOLD only; no financial issuance.',inputSchema:schema()},
+ {name:'fruit_exchange_preserve',description:'Explicitly preserve the exact independently replayed fixture as a held crossing in the native workbench.',inputSchema:schema({confirm:{type:'boolean'},expectedProof:{type:'string'}},['confirm','expectedProof'])},
  {name:'workbench_catalog',description:'Discover economic instruments, source coordinates and unresolved organs.',inputSchema:schema()},
  {name:'workbench_examples',description:'Retrieve runnable workflow examples.',inputSchema:schema()},
  {name:'workbench_workflow',description:'Compose 1–8 native instrument steps using prior result references.',inputSchema:schema({steps:{type:'array',items:{type:'object'}}},['steps'])},
@@ -66,6 +69,8 @@ export async function dispatch(name,args={}){
  const t=extraTools.find(x=>x.name===name);
  if(t){for(const k of Object.keys(args))if(!Object.hasOwn(t.inputSchema.properties,k))throw Error('Unexpected argument: '+k);for(const k of t.inputSchema.required??[])if(!Object.hasOwn(args,k))throw Error('Missing argument: '+k);}
  switch(name){
+ case 'fruit_exchange_inspect':return fruitInspect(args);
+ case 'fruit_exchange_preserve':return fruitPreserve(args);
  case 'workbench_catalog':return catalog();
  case 'workbench_examples':return examples;
  case 'workbench_workflow':return workflow(args);

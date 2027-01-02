@@ -1,0 +1,8 @@
+{
+  "sha256": "70399768d6f50887e9889eefc778e44fefda68046224d22e5061c0a27fd8077b",
+  "bytes": 242936,
+  "manifestSha256": "161c5a955432fb526ebe6541bae34d4d6829f213b202143a8bf2937813df11c1",
+  "originalArchiveSha256": "b056c88d277846e947ec2f9d2aee8bdc3d7186176dea74a944c4642c4de9e409",
+  "publicSourceMembers": 28,
+  "disposition": "exact computational closure + signed synthetic proof; omit unrelated archived logs and materials"
+}
