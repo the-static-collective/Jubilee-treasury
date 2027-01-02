@@ -1,0 +1,25 @@
+name: Liquidity 005 circulating layer
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/liquidity-005/**'
+      - '.github/workflows/liquidity-005.yml'
+permissions:
+  contents: read
+jobs:
+  circulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --input-type=module -e "import {verify} from './experiments/quiet-ledger-001/liquidity-005/circulate.mjs'; console.log(JSON.stringify(verify(),null,2))" > circulating-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: circulating-layer-synthetic-receipt
+          path: circulating-receipt.json

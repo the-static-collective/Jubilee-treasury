@@ -1,0 +1,25 @@
+name: Carparts 003 creative gravity
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/carparts-003/**'
+      - '.github/workflows/carparts-003.yml'
+permissions:
+  contents: read
+jobs:
+  gravity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --input-type=module -e "import {verify} from './experiments/quiet-ledger-001/carparts-003/gravity.mjs'; console.log(JSON.stringify(verify(),null,2))" > gravity-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: creative-gravity-synthetic-receipt
+          path: gravity-receipt.json

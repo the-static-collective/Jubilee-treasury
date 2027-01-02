@@ -1,0 +1,18 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {fixtures,caseDigest,reference,compare} from './fixtures.mjs';
+const c=fixtures[0];
+const o=(target,evidenceClass,result=300)=>({target,evidenceClass,result,caseDigest:caseDigest(c)});
+const js=o('javascript','local-reference');
+const r=o('relatte-vm004','verified-native-signatures');
+const z=o('zama-fhe-mock','local-mock-observation');
+test('all matching supports but conveys no authority',()=>assert.deepEqual([compare(c,[js,r,z]).outcome,compare(c,[js,r,z]).authority,compare(c,[js,r,z]).settlement],['SUPPORTS','none',false]));
+test('missing backend unresolved',()=>assert.equal(compare(c,[js,r]).outcome,'UNRESOLVED'));
+test('contradiction refuses even when another backend absent',()=>assert.equal(compare(c,[js,{...r,result:0}]).outcome,'REFUSE'));
+test('duplicate backend rejected',()=>assert.throws(()=>compare(c,[js,r,r])));
+test('foreign vector rejected',()=>assert.throws(()=>compare(c,[js,{...z,caseDigest:caseDigest(fixtures[1])}])));
+test('evidence type escalation rejected',()=>assert.throws(()=>compare(c,[js,{...z,evidenceClass:'verified-native-signatures'}])));
+test('private or arbitrary vector refused',()=>assert.throws(()=>reference({...c,privacy:'private'})));
+test('unbounded numeric output rejected',()=>assert.throws(()=>compare(c,[js,{...r,result:1001}])));
+test('overspend oracle',()=>assert.equal(reference(fixtures[1]),0));
+test('unknown backend rejected',()=>assert.throws(()=>compare(c,[js,{...r,target:'jubilochain'}])));

@@ -1,0 +1,26 @@
+name: Holon 002 vector economics
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/holon-002/**'
+      - '.github/workflows/holon-002.yml'
+permissions:
+  contents: read
+jobs:
+  vector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --input-type=module -e "import {verify} from './experiments/quiet-ledger-001/holon-002/vector.mjs'; console.log(JSON.stringify(verify(),null,2))" > vector-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: holon-vector-synthetic-receipt
+          path: vector-receipt.json
+          if-no-files-found: error

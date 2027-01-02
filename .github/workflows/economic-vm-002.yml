@@ -1,0 +1,36 @@
+name: Economic VM 002 native reLATTE
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/economic-vm-002/**'
+      - '.github/workflows/economic-vm-002.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/reLATTE
+          ref: b2cf5b917d5fa93a70764ab4eb94a246e98c2ed4
+          path: upstream-relatte
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+        working-directory: upstream-relatte
+      - run: node --experimental-strip-types experiments/quiet-ledger-001/economic-vm-002/native-vm004.mjs
+        env:
+          RELATTE_ROOT: upstream-relatte
+          PUBLIC_RECEIPTS: public-receipts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: economic-vm-002-public-evidence
+          path: public-receipts/vm002-public.json
+          if-no-files-found: error

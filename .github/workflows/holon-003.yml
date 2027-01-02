@@ -1,0 +1,27 @@
+name: Holon 003 economic canvas
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/holon-003/**'
+      - '.github/workflows/holon-003.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node experiments/quiet-ledger-001/holon-003/browser-test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: holon-canvas-browser-witness
+          path: holon-canvas-*.png
+          if-no-files-found: error

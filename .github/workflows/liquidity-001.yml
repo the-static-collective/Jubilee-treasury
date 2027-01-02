@@ -1,0 +1,24 @@
+name: Liquidity 001 temporal kernel
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/liquidity-001/**'
+      - '.github/workflows/liquidity-001.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node experiments/quiet-ledger-001/liquidity-001/kernel.mjs > liquidity-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: liquidity-synthetic-receipt
+          path: liquidity-receipt.json

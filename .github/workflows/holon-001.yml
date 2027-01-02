@@ -1,0 +1,26 @@
+name: Holon 001 fruit grammar
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/holon-001/**'
+      - '.github/workflows/holon-001.yml'
+permissions:
+  contents: read
+jobs:
+  fruit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --input-type=module -e "import {verify} from './experiments/quiet-ledger-001/holon-001/fruit.mjs'; console.log(JSON.stringify(verify(),null,2))" > holon-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: holon-fruit-synthetic-receipt
+          path: holon-receipt.json
+          if-no-files-found: error

@@ -1,0 +1,40 @@
+name: Carparts 002 regenerative ripple
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/carparts-002/**'
+      - '.github/workflows/carparts-002.yml'
+permissions:
+  contents: read
+jobs:
+  ripple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/JAR-VIS
+          ref: f8233b411f3ebc828f480f9471796a343393c7ec
+          path: upstream-jarvis
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --input-type=module -e "import {verifyRipple} from './experiments/quiet-ledger-001/carparts-002/ripple.mjs'; console.log(JSON.stringify(verifyRipple(),null,2))" > ripple-receipt.json
+      - run: node experiments/quiet-ledger-001/carparts-002/native-jarvis.mjs > native-proposal-receipt.json
+        env:
+          JARVIS_ROOT: upstream-jarvis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carparts-002-synthetic-receipts
+          path: |
+            ripple-receipt.json
+            native-proposal-receipt.json
+          if-no-files-found: error

@@ -1,0 +1,25 @@
+name: Liquidity 003 cultivation
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/liquidity-003/**'
+      - '.github/workflows/liquidity-003.yml'
+permissions:
+  contents: read
+jobs:
+  cultivation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --input-type=module -e "import {verify} from './experiments/quiet-ledger-001/liquidity-003/cultivate.mjs'; import {verifyGate} from './experiments/quiet-ledger-001/liquidity-003/portfolio.mjs'; console.log(JSON.stringify({laboratory:verify(),gate:verifyGate()},null,2))" > cultivation-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cultivation-synthetic-receipt
+          path: cultivation-receipt.json
