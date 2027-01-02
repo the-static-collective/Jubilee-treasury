@@ -1,0 +1,25 @@
+name: Liquidity 004 three reserves
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/liquidity-004/**'
+      - '.github/workflows/liquidity-004.yml'
+permissions:
+  contents: read
+jobs:
+  reserves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --input-type=module -e "import {verify,benchmark} from './experiments/quiet-ledger-001/liquidity-004/reserves.mjs'; console.log(JSON.stringify({primary:verify(),sensitivity:[[60,20,20],[75,15,10],[85,10,5],[90,10,0]].map(s=>{const {rows,comparisons,...r}=benchmark(16,30000,s);return r})},null,2))" > reserves-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: three-reserves-synthetic-receipt
+          path: reserves-receipt.json
