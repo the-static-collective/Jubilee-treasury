@@ -1,10 +1,11 @@
 // Synthetic-only native creative gravity feedback. No actual resource transfers.
 import {field} from '../carparts-003/gravity.mjs';
-function orbit(seed,shock,policy){
+function orbit(seed,shock,policy,storageMode='retain'){
  const ok=(v,m)=>{if(!v)throw Error(m)};
  const kinds=['tool','power','compute'];
  ok(Number.isSafeInteger(seed)&&seed>=0&&['ordinary','low-demand','fragile','scarce-input','refusal','cost-shock'].includes(shock)&&['BUY','RECOVER','WHITE','BLUE'].includes(policy),'INVALID_WORLD');
  const draw=(...args)=>{let h=2166136261;for(const c of [seed,shock,...args].join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>16;h=Math.imul(h,2246822507);return (h>>>0)/4294967296};
+ ok(['retain','bounded'].includes(storageMode),'INVALID_STORAGE_MODE');
  const grow=['WHITE','BLUE'].includes(policy),recover=policy!=='BUY',parts=[],journal=[],horizons=[];
  let cash=2500,spent=0,revenue=0,bought=0,rawBought=0,generated=0,failed=0,returned=0,lost=0,served=0,demandTotal=0,launches=0,usedGenerated=0,deepest=0,held=0,searchTruncated=0,initial=0;
  const floor=500,log=(round,type,data)=>journal.push({round,type,...data});
@@ -16,6 +17,11 @@ function orbit(seed,shock,policy){
  for(let round=1;round<=60;round++){
   const demand=Object.fromEntries(kinds.map(k=>[k,shock==='low-demand'?(draw('demand',round,k)<.25?1:0):Math.floor(draw('demand',round,k)*3)]));
   demandTotal+=Object.values(demand).reduce((s,n)=>s+n,0);
+  // Sensitivity: finite storage, with explicit disposal expense and loss.
+  if(storageMode==='bounded'){
+   const raw=active().filter(p=>p.kind==='raw').sort((a,b)=>a.quality-b.quality||a.born-b.born||a.id.localeCompare(b.id));
+   while(raw.length>4&&cash-floor>=5){const p=raw.shift();pay(5);p.state='lost';lost++;log(round,'STORAGE_RELEASE',{id:p.id,cents:5});}
+  }
   const purchaseCost=shock==='cost-shock'&&round>=16?320:180,rawCost=shock==='cost-shock'&&round>=16?75:35;
   // Same external acquisition rule and opportunities for every policy.
   // An absent capability may be bought; no projected proceeds fund a purchase.
@@ -65,7 +71,7 @@ function orbit(seed,shock,policy){
   ok(active().length<=12&&served<=demandTotal,'CAPACITY');
   if([12,36,60].includes(round))horizons.push({years:round/12,cash,revenue,spent,served,unmet:demandTotal-served,bought,rawBought,generated,usedGenerated,returned,lost,deepest});
  }
- return {seed,shock,policy,cash,spent,revenue,served,unmet:demandTotal-served,bought,rawBought,generated,usedGenerated,returned,lost,failed,launches,held,deepest,searchTruncated,horizons,journal,authority:'none',realSettlement:false};
+ return {seed,shock,policy,storageMode,cash,spent,revenue,served,unmet:demandTotal-served,bought,rawBought,generated,usedGenerated,returned,lost,failed,launches,held,deepest,searchTruncated,horizons,journal,authority:'none',realSettlement:false};
 }
 function verifyWhite(){
  let checks=0;const ok=(v,m)=>{if(!v)throw Error(m);checks++};
@@ -79,3 +85,10 @@ function verifyWhite(){
  return {checks,worlds:288,executions:rows.length,summary,contrasts,rows};
 }
 export {orbit,verifyWhite};
+
+function storageSensitivity(){
+ const rows=[];for(const shock of ['ordinary','low-demand','fragile','scarce-input','refusal','cost-shock'])for(let seed=61000;seed<61024;seed++)for(const policy of ['BUY','RECOVER','WHITE','BLUE'])for(const storageMode of ['retain','bounded']){const x=orbit(seed,shock,policy,storageMode);rows.push({seed,shock,policy,storageMode,served:x.served,spent:x.spent,bought:x.bought,lost:x.lost,generated:x.generated,unmet:x.unmet})}
+ const summary=[];for(const policy of ['BUY','RECOVER','WHITE','BLUE'])for(const storageMode of ['retain','bounded']){const sub=rows.filter(x=>x.policy===policy&&x.storageMode===storageMode);const o={policy,storageMode,runs:sub.length};for(const k of ['served','spent','bought','lost','generated','unmet'])o[k]=sub.reduce((s,x)=>s+x[k],0);summary.push(o)}
+ if(rows.length!==1152)throw Error('SENSITIVITY_COUNT');return {worlds:144,executions:rows.length,summary,rows};
+}
+export {storageSensitivity};
