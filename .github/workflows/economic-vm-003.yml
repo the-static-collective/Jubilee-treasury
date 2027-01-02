@@ -1,0 +1,51 @@
+name: Economic VM 003 polyphonic
+on:
+  push:
+    branches: [experiment/quiet-ledger-001]
+  pull_request:
+    paths:
+      - 'experiments/quiet-ledger-001/**'
+      - '.github/workflows/economic-vm-003.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUBLIC_RECEIPTS: ${{ github.workspace }}/public-receipts
+      RELATTE_ROOT: ${{ github.workspace }}/upstream-relatte
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/reLATTE
+          ref: b2cf5b917d5fa93a70764ab4eb94a246e98c2ed4
+          path: upstream-relatte
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+        working-directory: upstream-relatte
+      - run: node --test experiments/quiet-ledger-001/economic-vm-003/compare.test.mjs
+      - run: node --experimental-strip-types experiments/quiet-ledger-001/economic-vm-002/native-vm004.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm install --no-audit --no-fund
+        working-directory: experiments/quiet-ledger-001
+      - run: npm run compile && npm run test:fhe
+        working-directory: experiments/quiet-ledger-001
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --experimental-strip-types experiments/quiet-ledger-001/economic-vm-003/run-comparison.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polyphonic-public-evidence
+          path: public-receipts/*.json
+          if-no-files-found: warn
